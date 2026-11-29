@@ -83,7 +83,7 @@
       '</span><h2 id="task-dialog-title">' + escape(titleFor(task)) + '</h2><p class="dialog-instruction">“' + escape(task.instruction) +
       '”</p><div class="dialog-personas">' + task.personas.map((persona) => '<div class="dialog-persona"><span class="mono small-label">PERSONA ' + escape(persona.id) +
         '</span><p>' + escape(persona.description) + '</p></div>').join("") +
-      '</div><p class="dialog-note">These are authored, task-local persona cases. The scene image is a reference preview; it does not establish a completed policy rollout.' +
+      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the initial scene from the October 25 catalog.' +
       ([20, 21].includes(task.id) ? " This imported task has documented differences and incomplete validation; consult its package notes." : "") +
       '</p></div>';
     const dialog = $("#task-dialog");
@@ -578,7 +578,7 @@
         if (controls) controls.hidden = false;
         if (status) status.textContent = viewport.classList.contains("is-3d") ? "Drag to orbit · scroll / pinch to zoom" : "Static scene preview";
         if (note) note.textContent = view === "scene"
-          ? "Static initial scene. Choose a persona to watch that user's recorded Task 1 rollout."
+          ? "Task 1 before the November scene update. Choose a persona to watch the recorded rollout."
           : "That persona recording is not available yet.";
         return;
       }

@@ -1,6 +1,6 @@
 {
   "schema": "personarobotbench.website-leaderboard/1",
-  "updated": "2026-11-17",
+  "updated": "2026-11-26",
   "title": "Policy leaderboard",
   "description": "Reported performance of the evaluated persona-conditioned policy configurations.",
   "boards": [
@@ -13,7 +13,7 @@
         "Success requires the native persona goal, physical nonfixture evidence, valid and faithful execution, no timeout and no controller error.",
         "Trials are averaged within observed personas, personas within each task, and all 100 tasks equally. Infrastructure outcomes remain unscored.",
         "Trial counts, reasoning effort, budgets, harness revisions and recovery procedures differ; ordering is descriptive.",
-        "Point estimates follow the CVPR 2027 Stage 2 table (paper commit 7bbb55c, 2026-11-17). Per-policy protocols, trial counts and caveats are expanded below.",
+        "The November 26 release supplies the complete Opus API and CLI cohorts. The ten-seed Astra point follows the paper. The trials shown here predate the November scene update.",
         "At these trial counts an unclustered 95% binomial interval spans about ±1.5–3.6 percentage points, and task clustering widens it. Adjacent ranks are not separable at this sample size."
       ],
       "rows": [
@@ -39,19 +39,19 @@
           "id": "opus-api-high",
           "policy": "Opus 5.5",
           "variant": "API · high effort",
-          "scorePercent": 31.9,
-          "coverage": "2,050 / 2,170",
+          "scorePercent": 31.7,
+          "coverage": "2,170 / 2,170",
           "protocol": "High effort · 10 trials/persona · seeds 100–109 · Messages API · up to 10 decisions / 64 skills",
-          "notes": "682 strict successes / 2,050 scored; 120 infrastructure slots are unscored. Three personas have no scored trials and are excluded from observed means. This interface is retained from the archived strict evidence; the CVPR Stage 2 table reports the CLI interface."
+          "notes": "Rule A 31.73% / Rule B 30.38%. The completed cohort has 686 strict successes across 2,170 scored trials and all 217 persona cases."
         },
         {
           "id": "opus-cli-high",
           "policy": "Opus 5.5",
           "variant": "CLI · high effort",
           "scorePercent": 31.2,
-          "coverage": "2,138 / 2,170",
+          "coverage": "2,170 / 2,170",
           "protocol": "High effort · 10 trials/persona · seeds 100–109 · Claude Code · tools disabled · up to 10 decisions / 64 skills",
-          "notes": "Rule A 31.20% / Rule B 30.30%; persona gap 19.0 / 18.8 pp. Archived counts: 668 strict successes / 2,138 scored; 32 infrastructure slots are unscored and all 217 personas have at least one scored trial."
+          "notes": "Rule A 31.20% / Rule B 30.30%. The completed cohort has 670 strict successes across 2,170 scored trials and all 217 persona cases."
         },
         {
           "id": "astra-high",
@@ -60,7 +60,7 @@
           "scorePercent": 30.2,
           "coverage": "2,170 / 2,170",
           "protocol": "High reasoning · 10 trials/persona · seeds 100–109 · Codex CLI · 64 assisted actions",
-          "notes": "Rule A 30.23% / Rule B 29.73%; persona gap 19.7 / 19.5 pp. Pooled archive: 651 historical seed-100–102 records plus 1,519 CPU-continuation seed-103–109 records. The earlier 33.2% point on 651 trials is retained in the downloadable evidence."
+          "notes": "Rule A 30.23% / Rule B 29.73%; persona gap 19.7 / 19.5 pp. Pooled archive: 651 historical seed-100–102 records plus 1,519 CPU-continuation seed-103–109 records. The earlier 33.2% point on 651 trials is retained in the downloadable evidence. Within the seven-seed CPU continuation alone, Rule A was 30.26% and Rule B was 29.55% (1,519 scored trials)."
         },
         {
           "id": "astra-medium",
@@ -156,17 +156,19 @@
     "archivedFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
     "archivedFigureSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
     "evidenceSnapshot": "Derived counts are included in the public downloadable data; access to the private paper source is not required to inspect these counts.",
-    "sourceMethod": "Displayed point estimates follow the CVPR 2027 Stage 2 and Stage 1 tables at the named paper revision. Five archived strict report files were SHA-256-verified and their success counts and task-balanced means independently recomputed as archived evidence. Those archive checks do not independently recompute the paper's revised Astra, Gemini or Fable points; no matching current trial-count bundle is included for the table-only points.",
+    "sourceMethod": "Stage 1 and the pooled Astra High point follow the cited paper tables. The Opus API, Opus CLI, Gemini and Fable strict rates were recomputed from the November 26 release's per-persona counts. DeepSeek and the Astra pilot retain their archived strict evidence.",
     "rawSourceHashes": {
-      "Opus 5.5 (API; high)": "d3e76274c60cab5b2f16fa44c13ccd2f332a5e2ef8e02c9efe0ed65a30f1eee5",
-      "Opus 5.5 (CLI; high)": "a33f61c4c65b69b3b9559569f771c379053025dabdd11313c1bd746a49b217ec",
+      "Opus 5.5 (API; high)": "67da45a61a66f29af0b13dbe56b477967c4f73d4398cdf0dac73889ab36743b1",
+      "Opus 5.5 (CLI; high)": "f5f449b7512cc130ba06b75f8b53e7e4edab35c2390afd1e890d7582d1fc3ab9",
       "Astra (high)": "d2de8362288189b52debfd100e22a3e7a2db9c6d44f840b1c433c78c4b244f78",
       "Astra (medium)": "69fd9690c720945c4b5b6c0795742f8d4e2f60ddb7497403e85dbd3a80582548",
-      "DeepSeek V4.1 Flash (high)": "48180d10a87d8d82cf5fa440817022f54ad08680dd8ec3b99c5c92661659f995"
+      "DeepSeek V4.1 Flash (high)": "48180d10a87d8d82cf5fa440817022f54ad08680dd8ec3b99c5c92661659f995",
+      "Gemini 4 (Argon; medium)": "06d3a00b382ec995b7df0ddad6a5d59b99074cadba291967ebbc1d83e1b53e99",
+      "Fable 5.2 (medium)": "cc09c66617b0ddcc677d37d24787308a302704b3618228179952266eaf86627a"
     },
     "definition": "Native persona-goal success, physical nonfixture evidence, valid and faithful execution, no timeout and no controller error. Scored policy errors fail.",
     "aggregation": "Mean observed trials within each observed persona, then mean observed personas within each task, then mean of all 100 tasks. This differs from pooled episode success.",
-    "missingData": "Infrastructure errors remain unscored. Three entirely unobserved Opus API personas are excluded from the conditional task means; all 100 tasks have some observed data.",
+    "missingData": "Infrastructure failures are excluded from scored coverage. All 217 persona cases have a score in each completed Opus cohort.",
     "taskCount": 100,
     "personaCount": 217,
     "rounding": "Paper-display percentages are rounded to one decimal using decimal ROUND_HALF_UP; full precision and rational rates remain in evidence.",
@@ -174,11 +176,11 @@
     "strictRows": [
       {
         "id": "fable-high",
-        "strictSuccesses": null,
+        "strictSuccesses": 212,
         "scored": 651,
         "planned": 651,
         "observedPersonas": 217,
-        "status": "paper_table",
+        "status": "verified_strict",
         "trialsPerPersona": 3
       },
       {
@@ -191,16 +193,16 @@
       },
       {
         "id": "opus-api-high",
-        "strictSuccesses": 682,
-        "scored": 2050,
+        "strictSuccesses": 686,
+        "scored": 2170,
         "planned": 2170,
-        "observedPersonas": 214,
+        "observedPersonas": 217,
         "status": "verified_strict"
       },
       {
         "id": "opus-cli-high",
-        "strictSuccesses": 668,
-        "scored": 2138,
+        "strictSuccesses": 670,
+        "scored": 2170,
         "planned": 2170,
         "observedPersonas": 217,
         "status": "verified_strict"
@@ -223,11 +225,11 @@
       },
       {
         "id": "gemini4",
-        "strictSuccesses": null,
-        "scored": null,
+        "strictSuccesses": 700,
+        "scored": 2170,
         "planned": 2170,
-        "observedPersonas": null,
-        "status": "paper_table",
+        "observedPersonas": 217,
+        "status": "verified_strict",
         "trialsPerPersona": 10
       }
     ],

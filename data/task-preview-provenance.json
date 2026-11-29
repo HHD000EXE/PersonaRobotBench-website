@@ -3,7 +3,7 @@
   "updated": "2026-10-25",
   "sourceRepository": "HHD000EXE/PersonaRobotBench",
   "sourceRevision": "26cc1ccc3fd97bbcb834b550af11af0d2b1284ff",
-  "scope": "One static initial-scene illustration per release task. Backgrounds and task geometry come from the current benchmark sources. These images are not trajectories or success evidence.",
+  "scope": "One static initial-scene illustration per release task. Backgrounds and task geometry correspond to the October 25 sourceRevision recorded here. These images are not trajectories or success evidence.",
   "freshCaptures": 29,
   "verifiedExistingCaptures": 71,
   "notes": [

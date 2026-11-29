@@ -8,7 +8,7 @@ The public research website for the **100-task / 217-persona** benchmark.
 The benchmark repositories are currently private. The public site does not link to their code or documentation.
 
 This public repository contains the website, its complete task catalog,
-100 task-specific scene previews, and the policy leaderboard. The homepage
+100 task-specific scene previews, and the policy leaderboard. The previews and recorded episodes predate the November 26 update to all 100 rooms. The homepage
 features 34 curated task rollout groups (71 persona videos), with Task 1 shown first.
 Thirty-nine featured Astra high videos use display-only walking animation along
 their unchanged recorded base paths; each affected player links the original evidence.
@@ -140,7 +140,7 @@ checks every entry's video and poster hashes. Import-script tests:
 | `tools/build_concept_figure.py` | Rebuild both concept figures from a symmetric grid and the shared Task 1 initial layout |
 | `app.js` | Search, category filters, task details, tabs and video playback |
 | `data/tasks.json` | All 100 task descriptions and 217 task-local persona cases |
-| `assets/task-scenes/` | One current initial-scene preview for every task |
+| `assets/task-scenes/` | One initial-scene preview per task from the October 25 snapshot |
 | `data/task-preview-provenance.json` | Per-task source revision, scene layers, textures, renderer and image hashes |
 | `data/leaderboard.json` | Paper leaderboard points, policy settings, metric and coverage |
 | `data/leaderboard-results.json` | Downloadable result provenance and archived per-persona counts |
@@ -195,7 +195,7 @@ The broader preference dimensions are described in the figure caption.
 
 ## Policy leaderboard
 
-The leaderboard follows the CVPR 2027 paper snapshot and displays each evaluated
+The leaderboard combines the CVPR 2027 paper snapshot with completed execution cohorts from the November 26 benchmark release. It displays each evaluated
 policy configuration separately. Its metric is task-balanced strict success:
 average scored trials within each observed persona, then personas within each
 task, then all 100 tasks equally. Infrastructure outcomes remain unscored.
@@ -203,8 +203,7 @@ Coverage and trial budgets are recorded in the result data because the
 configurations use different protocols. The Stage 2 points follow the paper's
 Stage 2 table (Astra 30.23, Gemini 4 Argon 32.49, Opus CLI 31.20, Fable 5.2
 32.89, DeepSeek 14.85); the Stage 1 board reports the hard-tier within-task
-persona recall gap. Table-only points have no per-trial count bundle in this
-archive.
+persona recall gap. The Opus API and CLI each cover 2,170 scored trials. Their Rule A scores are 31.73% and 31.20%, respectively. The downloadable evidence includes per-persona counts for both interfaces, Gemini and Fable.
 
 Update `data/leaderboard.json` and `data/leaderboard-results.json` together when
 new results arrive. Preserve the paper revision, metric, settings, scored and
