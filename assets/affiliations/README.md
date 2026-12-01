@@ -23,13 +23,16 @@ Taken from the institution's own site:
 - `19-wisc.webp` — brand.wisc.edu, institutional logo
 - `26-matraix.webp` — matraix.ai, company logo
 
+Supplied by the author:
+
+- `18-cervo.webp` — CERVO TECHNOLOGY, company mark sent by Pengyi Liao
+  (a small raster; replace it if a vector or larger file becomes available)
+
 ## Typeset fallbacks
 
-Two affiliations have no reachable official mark, so their names are set
-in type rather than using an invented or unrelated logo:
+One affiliation has no reachable official mark, so its name is set in
+type rather than using an invented or unrelated logo:
 
-- Tundra Solutions — tundra.ca returns 404 over HTTP and presents a
-  certificate for a different host over HTTPS
 - University College London — ucl.ac.uk returns 403 to automated requests;
   the only free file on Commons is an explicitly unofficial coat of arms
 
