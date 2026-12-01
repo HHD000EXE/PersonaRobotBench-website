@@ -1015,8 +1015,7 @@ body{background:var(--paper)}
 .authors-count{margin:14px 0 0;text-align:center;color:var(--muted);font:500 10px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .authors-logos{display:flex;flex-wrap:wrap;justify-content:center;margin:26px 0 0;padding:0;list-style:none}
 .authors-logos li{flex:0 0 14.2857%;display:flex;align-items:center;justify-content:center;height:50px;padding:0 12px;box-sizing:border-box}
-.authors-logos img{max-width:100%;max-height:30px;width:auto;height:auto;opacity:.94;transition:opacity .2s ease}
-.authors-logos li:hover img{opacity:1}
+.authors-logos img{max-width:100%;max-height:30px;width:auto;height:auto}
 .authors-logos .has-label{gap:7px}
 .authors-logos .has-label img{flex:none}
 .authors-logos .has-label .is-wordmark{min-width:0;text-align:left}
