@@ -23,7 +23,7 @@ transparent canvases, preserving the proportions and colours of the artwork.
 | `12-illinois.webp` | Primary wordmark | [Institution page](https://brand.illinois.edu/visual-identity/wordmarks) · [Original artwork](https://brand.illinois.edu/wp-content/uploads/2024/02/Illinois_primary_wordmark_fullcolor_rgb-1-1.png) |
 | `13-unr.webp` | Interlocked UN with the university name | [Institution page](https://www.unr.edu/marketing-communications/brand/visual-identity/primary-logo) · [Original artwork](https://www.unr.edu/Assets/Icons/logos/university-wordmark-new.svg) |
 | `14-brown.webp` | Homepage signature with the Brown coat of arms | [Institution page](https://www.brown.edu/) · [Original artwork](https://www.brown.edu/themes/custom/brown/static/images/logo.svg) |
-| `15-nvidia.webp` | Horizontal corporate logo | [Institution page](https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/) · [Original artwork](https://www.nvidia.com/content/nvidiaGDC/us/en_US/about-nvidia/legal-info/logo-brand-usage/_jcr_content/root/responsivegrid/nv_container_392921705/nv_container_412055486/nv_image.coreimg.svg/1776076920317/nvidia-logo-horz.svg) |
+| `15-harvard.webp` | University signature listed in homepage publisher metadata | [Institution page](https://www.harvard.edu/) · [Original artwork](https://www.harvard.edu/wp-content/uploads/2020/10/logo-login.png) |
 | `16-tamu.webp` | Horizontal maroon lockup | [Institution page](https://marcomm.tamu.edu/creative-platform/logos/logo-guidelines/) · [Original artwork](https://files.marcomm.tamu.edu/marcomm/2025/06/23180002/TAM-Horz-Maroon.png) |
 | `17-ut-austin.webp` | Primary horizontal university logo | [Institution page](https://umac.utexas.edu/brand-center/visual-identity/) · [Original artwork](https://umac.utexas.edu/wp-content/themes/bellmont/dist/images/utexas-primary-horizontal-logo.svg) |
 | `18-cervo.webp` | Company icon listed in the homepage organization metadata | [Institution page](https://www.cervo-tech.com/) · [Original artwork](https://cervo-tech.com/assets/favicon-512.png) |
@@ -32,12 +32,10 @@ transparent canvases, preserving the proportions and colours of the artwork.
 | `21-uconn.webp` | Level-one horizontal wordmark from the official sample | [Institution page](https://brand.uconn.edu/visual-identity/university-logo-hierarchy/) · [Original artwork](https://brand.uconn.edu/wp-content/uploads/sites/17/2025/07/uconn-wordmarks-toplevel-1-scaled.png) |
 | `22-cmu-original.webp` | Horizontal university wordmark from the College of Engineering footer | [Institution page](https://engineering.cmu.edu/) · [Original SVG](https://engineering.cmu.edu/_files/images/svg/carnegie-mellon.svg) |
 | `24-caltech.webp` | Caltech identity toolkit logo | [Institution page](https://identity.caltech.edu/officiallogomarks) · [Original artwork](https://identity.caltech.edu/static/core/img/caltech-new-logo.png) |
-| `25-harvard.webp` | University signature listed in homepage publisher metadata | [Institution page](https://www.harvard.edu/) · [Original artwork](https://www.harvard.edu/wp-content/uploads/2020/10/logo-login.png) |
-| `26-matraix-original.webp` | Wordmark from the MatrAIx manuscript masthead | [Institution page](https://matraix.ai/) · manuscript artwork `MatrAIx-logo-PureText-black-vectorized.pdf` |
+| `25-matraix-original.webp` | Wordmark from the MatrAIx manuscript masthead | [Institution page](https://matraix.ai/) · manuscript artwork `MatrAIx-logo-PureText-black-vectorized.pdf` |
 
 The Michigan and UConn files use the individual marks shown in the official
-brand guides. The NVIDIA and Maryland files use artwork linked from their
-brand pages. The dark circle in the CERVO icon is part of the company artwork.
+brand guides. The Maryland file uses artwork linked from the university brand page. The dark circle in the CERVO icon is part of the company artwork.
 
 University College London is rendered as its written name. UCL provides logo
 artwork through its [brand request process](https://www.ucl.ac.uk/staff/task/download-and-use-brand-templates).
