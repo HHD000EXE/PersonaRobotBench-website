@@ -601,22 +601,20 @@ test('authors and affiliations name every institution with a local mark', async 
   const cells = [...authors.querySelectorAll('.authors-logos li')];
   assert.equal(cells.length, 25);
   const marks = cells.filter((li) => li.querySelector('img'));
-  assert.equal(marks.length, 24);
-  const nameOnly = cells.filter((li) => li.classList.contains('is-wordmark'));
-  assert.deepEqual(nameOnly.map((li) => li.textContent.trim()), ['University College London']);
+  assert.equal(marks.length, cells.length);
   assert.equal(cells[17].querySelector('.is-wordmark').textContent, 'CERVO Technology');
   for (const cell of marks) {
     const index = cells.indexOf(cell);
     const affiliation = legend[index].querySelector('span').textContent;
     const img = cell.querySelector('img');
     const number = String(index + 1).padStart(2, '0');
-    assert.match(img.getAttribute('src'), /^assets\/affiliations\/\d{2}-[a-z0-9-]+\.webp$/);
+    assert.match(img.getAttribute('src'), /^assets\/affiliations\/\d{2}-[a-z0-9-]+\.(webp|svg)$/);
     assert.ok(img.getAttribute('src').startsWith(`assets/affiliations/${number}-`));
     const label = cell.querySelector('.is-wordmark');
     assert.equal(label?.textContent ?? img.getAttribute('alt'), affiliation);
     assert.equal(img.getAttribute('alt'), label ? '' : affiliation);
     assert.equal(img.getAttribute('loading'), 'lazy');
-    assert.equal(Number(img.getAttribute('height')), 72);
+    assert.ok(Number(img.getAttribute('height')) > 0);
     assert.ok(Number(img.getAttribute('width')) > 0);
   }
   ctx.window.close();

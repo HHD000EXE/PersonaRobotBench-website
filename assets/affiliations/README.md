@@ -2,8 +2,8 @@
 
 The authors section displays institution marks in author superscript order. Each
 image is sourced from the named institution’s site or a file it publishes
-through its asset host. The site stores local 72-pixel-high WebP copies on
-transparent canvases, preserving the proportions and colours of the artwork.
+through its asset host. The site stores original SVGs and 72-pixel-high WebP
+copies on transparent canvases, preserving the proportions and colours of the artwork.
 
 ## Source files
 
@@ -31,11 +31,9 @@ transparent canvases, preserving the proportions and colours of the artwork.
 | `20-ucla-original.webp` | Unboxed campus wordmark in UCLA Blue | [Institution logo guide](https://brand.ucla.edu/identity/logos-and-marks/campus-logo) · [Original PNG](https://samueli.ucla.edu/wp-content/uploads/samueli/logo_UCLA_blue.png) |
 | `21-uconn.webp` | Level-one horizontal wordmark from the official sample | [Institution page](https://brand.uconn.edu/visual-identity/university-logo-hierarchy/) · [Original artwork](https://brand.uconn.edu/wp-content/uploads/sites/17/2025/07/uconn-wordmarks-toplevel-1-scaled.png) |
 | `22-cmu-original.webp` | Horizontal university wordmark from the College of Engineering footer | [Institution page](https://engineering.cmu.edu/) · [Original SVG](https://engineering.cmu.edu/_files/images/svg/carnegie-mellon.svg) |
+| `23-ucl.svg` | Single-colour dark purple university logo | [Institution logo guide](https://www.ucl.ac.uk/brand-and-experience/brand/visual-guidelines/logo/logo-guidelines) · [Original SVG](https://cdn.ucl.ac.uk/logos/ucl/ucl-logo--secondary.svg) |
 | `24-caltech.webp` | Caltech identity toolkit logo | [Institution page](https://identity.caltech.edu/officiallogomarks) · [Original artwork](https://identity.caltech.edu/static/core/img/caltech-new-logo.png) |
 | `25-matraix-original.webp` | Wordmark from the MatrAIx manuscript masthead | [Institution page](https://matraix.ai/) · manuscript artwork `MatrAIx-logo-PureText-black-vectorized.pdf` |
 
 The Michigan and UConn files use the individual marks shown in the official
 brand guides. The Maryland file uses artwork linked from the university brand page. The dark circle in the CERVO icon is part of the company artwork.
-
-University College London is rendered as its written name. UCL provides logo
-artwork through its [brand request process](https://www.ucl.ac.uk/staff/task/download-and-use-brand-templates).
