@@ -602,6 +602,7 @@ test('authors and affiliations name every institution with a local mark', async 
   assert.equal(marks.length, 25);
   const nameOnly = cells.filter((li) => li.classList.contains('is-wordmark'));
   assert.deepEqual(nameOnly.map((li) => li.textContent.trim()), ['University College London']);
+  assert.equal(cells[17].querySelector('.is-wordmark').textContent, 'CERVO Technology');
   for (const cell of marks) {
     const index = cells.indexOf(cell);
     const affiliation = legend[index].querySelector('span').textContent;
@@ -609,7 +610,9 @@ test('authors and affiliations name every institution with a local mark', async 
     const number = String(index + 1).padStart(2, '0');
     assert.match(img.getAttribute('src'), /^assets\/affiliations\/\d{2}-[a-z0-9-]+\.webp$/);
     assert.ok(img.getAttribute('src').startsWith(`assets/affiliations/${number}-`));
-    assert.equal(img.getAttribute('alt'), affiliation);
+    const label = cell.querySelector('.is-wordmark');
+    assert.equal(label?.textContent ?? img.getAttribute('alt'), affiliation);
+    assert.equal(img.getAttribute('alt'), label ? '' : affiliation);
     assert.equal(img.getAttribute('loading'), 'lazy');
     assert.equal(Number(img.getAttribute('height')), 72);
     assert.ok(Number(img.getAttribute('width')) > 0);

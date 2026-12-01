@@ -9,7 +9,7 @@ through its asset host. The site stores local 72-pixel-high WebP copies.
 | Local image | Institutional mark | Source |
 |---|---|---|
 | `01-usc.webp` | Informal logotype | [Institution page](https://identity.usc.edu/identity/logos-marks/) · [Original artwork](https://identity.usc.edu/wp-content/uploads/2022/09/InformalLogotype_v2.png) |
-| `02-northeastern.webp` | Website wordmark on black | [Institution page](https://www.northeastern.edu/) · [Original artwork](https://www.northeastern.edu/wp-content/uploads/wordmark.png) |
+| `02-northeastern-dark.webp` | Horizontal black university wordmark | [Institution page](https://www.northeastern.edu/) · [Original artwork](https://www.northeastern.edu/wp-content/uploads/NU_K100_wordmark_h.png) |
 | `03-mgh.webp` | Hospital signature from the Executive Committee on Research site | [Institution page](https://ecor.mgh.harvard.edu/) · [Original artwork](https://ecor.mgh.harvard.edu/public/img/mgh-logo.png) |
 | `04-uga.webp` | Extreme horizontal academic signature | [Institution page](https://brand.uga.edu/visual-identity/logos/) · [Original artwork](https://brand.uga.edu/wp-content/uploads/BrandSiteGraphics_Logo_ExtremeHorizontal-2.png) |
 | `05-michigan.webp` | Horizontal signature from page 5 of the brand guide | [Institution page](https://brand.umich.edu/) · [Original artwork](https://brand.umich.edu/wp-content/uploads/2025/02/250027-U-M-Style-Guide-February2025.pdf) |
@@ -36,7 +36,7 @@ through its asset host. The site stores local 72-pixel-high WebP copies.
 
 The Michigan and UConn files use the individual logo shown in the official
 multi-mark guide. The NVIDIA and Maryland files use artwork linked from their
-brand pages. The Northeastern, Toronto and UCLA versions display the light mark
+brand pages. The Toronto and UCLA versions display the light mark
 on the institution’s dark background colour.
 
 University College London is rendered as its written name. UCL provides logo
