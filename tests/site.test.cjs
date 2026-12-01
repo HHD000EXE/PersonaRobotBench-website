@@ -599,12 +599,17 @@ test('authors and affiliations name every institution with a local mark', async 
   const cells = [...authors.querySelectorAll('.authors-logos li')];
   assert.equal(cells.length, 26);
   const marks = cells.filter((li) => li.querySelector('img'));
-  assert.equal(marks.length, 24);
-  assert.equal(cells.filter((li) => li.classList.contains('is-wordmark')).length, 2);
+  assert.equal(marks.length, 25);
+  const nameOnly = cells.filter((li) => li.classList.contains('is-wordmark'));
+  assert.deepEqual(nameOnly.map((li) => li.textContent.trim()), ['University College London']);
   for (const cell of marks) {
+    const index = cells.indexOf(cell);
+    const affiliation = legend[index].querySelector('span').textContent;
     const img = cell.querySelector('img');
+    const number = String(index + 1).padStart(2, '0');
     assert.match(img.getAttribute('src'), /^assets\/affiliations\/\d{2}-[a-z0-9-]+\.webp$/);
-    assert.ok(img.getAttribute('alt'), 'every institutional mark needs alt text');
+    assert.ok(img.getAttribute('src').startsWith(`assets/affiliations/${number}-`));
+    assert.equal(img.getAttribute('alt'), affiliation);
     assert.equal(img.getAttribute('loading'), 'lazy');
     assert.equal(Number(img.getAttribute('height')), 72);
     assert.ok(Number(img.getAttribute('width')) > 0);
