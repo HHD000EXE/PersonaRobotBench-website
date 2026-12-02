@@ -635,6 +635,21 @@
     return { catalog: true, gemini };
   }
 
+  const copyCitation = $("#copy-citation");
+  if (copyCitation && navigator.clipboard?.writeText) {
+    const citation = $("#citation-bibtex");
+    const status = $("#citation-copy-status");
+    copyCitation.hidden = false;
+    copyCitation.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        status.textContent = "BibTeX copied.";
+      } catch {
+        status.textContent = "Select the BibTeX text to copy.";
+      }
+    });
+  }
+
   const gallery = loadGallery();
   window.prbReady = gallery.then((result) => result.catalog);
   window.prbLeaderboardReady = loadLeaderboard();

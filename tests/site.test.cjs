@@ -55,6 +55,7 @@ const gemini4Fixture = {
 async function boot(options = {}) {
   const dom = new JSDOM(html, { url: options.url || 'https://benchmark.test/', runScripts: 'outside-only', pretendToBeVisual: true });
   const { window } = dom;
+  if (options.clipboard) Object.defineProperty(window.navigator, 'clipboard', { value: options.clipboard });
   const pausedVideos = [];
   window.HTMLMediaElement.prototype.pause = function () { pausedVideos.push(this); };
   const requests = [];
@@ -83,9 +84,28 @@ function input(context, value) {
 function assertPublicGitHubLink(ctx) {
   const links = ctx.$$('a[href]').filter((link) => /(^|\.)github\.com$/i.test(new URL(link.href).hostname));
   assert.equal(links.length, 1);
-  assert.equal(links[0], ctx.$('.site-header .nav-github'));
+  assert.equal(links[0], ctx.$('.hero-actions a[href^="https://github.com/"]'));
   assert.equal(links[0].href, 'https://github.com/MatrAIx-ai/PersonaRobotBench-release');
 }
+
+test('hero links to the public project and copies its published arXiv citation', async () => {
+  const copied = [];
+  const ctx = await boot({ clipboard: { writeText: async (text) => copied.push(text) } });
+  assertPublicGitHubLink(ctx);
+  assert.deepEqual(ctx.$$('.hero-actions > a').map((link) => link.getAttribute('href')), [
+    '#tasks', '#leaderboard', 'https://github.com/MatrAIx-ai/PersonaRobotBench-release', 'https://arxiv.org/abs/2612.01475'
+  ]);
+  const bibtex = ctx.$('#citation-bibtex').textContent;
+  assert.match(bibtex, /eprint=\{2612\.01475\}/);
+  assert.match(bibtex, /primaryClass=\{cs\.RO\}/);
+  assert.equal(bibtex.match(/author=\{([^}]+)\}/)[1].split(/\s+and\s+/).length, 29);
+  assert.equal(ctx.$('#copy-citation').hidden, false);
+  ctx.$('#copy-citation').click();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(copied, [bibtex]);
+  assert.equal(ctx.$('#citation-copy-status').textContent, 'BibTeX copied.');
+  ctx.window.close();
+});
 
 test('release catalog boots with six featured cards and correct total', async () => {
   const ctx = await boot();
