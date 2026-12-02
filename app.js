@@ -472,7 +472,9 @@
     }
     const description = $("#leaderboard-description");
     if (description) description.textContent = data.description || "Reported policy evaluations, with scoring criteria and coverage shown alongside each result.";
-    $("#leaderboard-boards").innerHTML = data.boards.map((board, index) => {
+    const stage1 = data.boards.find((board) => board.id === "stage1");
+    const boards = stage1 ? [stage1, ...data.boards.filter((board) => board !== stage1)] : data.boards;
+    $("#leaderboard-boards").innerHTML = boards.map((board, index) => {
       // A recall gap is a defect: the board that reports one must sort ascending.
       const lowerIsBetter = board.lowerIsBetter === true;
       const direction = lowerIsBetter ? 1 : -1;

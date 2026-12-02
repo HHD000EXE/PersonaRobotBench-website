@@ -552,9 +552,12 @@ test('leaderboard policy labels and board descriptions are escaped before render
 test('published policy snapshot renders reported scores without settings panels or special Astra labeling', async () => {
   const ctx = await boot({ leaderboard: shippedLeaderboard });
   assert.equal(ctx.leaderboardReady, true);
-  assert.equal(ctx.$$('.leaderboard-board').length, shippedLeaderboard.boards.length);
-  for (const [index, board] of shippedLeaderboard.boards.entries()) {
-    const section = ctx.$$('.leaderboard-board')[index];
+  const sections = ctx.$$('.leaderboard-board');
+  const orderedBoards = ['stage1', 'strict'].map((id) => shippedLeaderboard.boards.find((board) => board.id === id));
+  assert.equal(sections.length, shippedLeaderboard.boards.length);
+  assert.deepEqual(sections.map((section) => section.querySelector('h3').textContent), orderedBoards.map((board) => board.title));
+  for (const [index, board] of orderedBoards.entries()) {
+    const section = sections[index];
     const expected = [...board.rows].sort((a, b) => {
       if (a.scorePercent === null) return 1;
       if (b.scorePercent === null) return -1;
@@ -576,7 +579,7 @@ test('published policy snapshot renders reported scores without settings panels 
     assert.equal(Boolean(section.querySelector('.leaderboard-direction')), board.lowerIsBetter === true);
   }
   // A recall gap is a defect: the lowest gap leads and the board says so.
-  const stage1 = ctx.$$('.leaderboard-board')[1];
+  const stage1 = sections[0];
   assert.equal(stage1.querySelector('.leaderboard-bars > li .leaderboard-policy').textContent, 'Gemini 4');
   assert.equal(stage1.querySelector('.leaderboard-direction').textContent, 'Lower is better');
   assert.match(stage1.querySelector('.leaderboard-bars > li').dataset.policy, /gemini-stage1/);
@@ -663,7 +666,8 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
 
 test('published Astra and Gemini bars share a zero-based scale', async () => {
   const ctx = await boot({ leaderboard: shippedLeaderboard });
-  const chart = ctx.$('.leaderboard-chart');
+  const stage2 = ctx.$('[data-policy="astra-high"]').closest('.leaderboard-board');
+  const chart = stage2.querySelector('.leaderboard-chart');
   assert.equal(chart.dataset.axisMax, '40');
   const ticks = [...chart.querySelectorAll('.leaderboard-axis-track > span')];
   assert.deepEqual(ticks.map((tick) => tick.textContent), ['0%', '10%', '20%', '30%', '40%']);
@@ -676,7 +680,7 @@ test('published Astra and Gemini bars share a zero-based scale', async () => {
   assert.equal(gemini.querySelector('.leaderboard-bar-fill').style.width, '81.25%');
   assert.equal(gemini.querySelector('.leaderboard-score').textContent, '32.5%');
   assert.doesNotMatch(gemini.textContent, /pending|author.reported|not independently|not recomputed|unverified/i);
-  assert.deepEqual([...ctx.$$('.leaderboard-board')[0].querySelectorAll('.leaderboard-bars > li')].map((row) => row.dataset.policy), ['fable-high', 'gemini4', 'opus-api-high', 'opus-cli-high', 'astra-high', 'astra-medium', 'deepseek-high']);
+  assert.deepEqual([...stage2.querySelectorAll('.leaderboard-bars > li')].map((row) => row.dataset.policy), ['fable-high', 'gemini4', 'opus-api-high', 'opus-cli-high', 'astra-high', 'astra-medium', 'deepseek-high']);
   assert.equal(ctx.$('details.leaderboard-protocols > summary'), null);
   ctx.window.close();
 });
