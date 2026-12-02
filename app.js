@@ -501,12 +501,12 @@
       const notes = (Array.isArray(board.notes) ? board.notes : []).filter(Boolean);
       const rowNotes = rows.filter((row) => row.notes);
       const notesBlock = (notes.length || rowNotes.length)
-        ? '<div class="leaderboard-notes">' +
+        ? '<details class="leaderboard-notes"><summary>Scoring and protocol notes</summary><div class="leaderboard-note-content">' +
           (notes.length ? '<ul>' + notes.map((note) => '<li>' + escape(note) + '</li>').join('') + '</ul>' : '') +
-          (rowNotes.length ? '<details class="leaderboard-row-notes"><summary>Per-policy protocol notes</summary><dl>' +
+          (rowNotes.length ? '<dl class="leaderboard-row-notes">' +
             rowNotes.map((row) => '<dt>' + escape(row.policy) + (row.variant ? ' · ' + escape(row.variant) : '') + '</dt><dd>' + escape(row.notes) + '</dd>').join('') +
-            '</dl></details>' : '') +
-          '</div>'
+            '</dl>' : '') +
+          '</div></details>'
         : '';
       const directionBadge = lowerIsBetter ? '<span class="leaderboard-direction">Lower is better</span>' : '';
       return '<section class="leaderboard-board" aria-labelledby="' + titleId + '"><div class="leaderboard-board-heading"><div class="leaderboard-board-title"><h3 id="' + titleId + '">' + escape(board.title) +

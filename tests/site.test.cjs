@@ -593,9 +593,13 @@ test('published policy snapshot renders reported scores without settings panels 
       assert.equal(actual[i].querySelector('.leaderboard-coverage').textContent, row.coverage);
     }
     assert.equal(section.querySelector('.leaderboard-protocols'), null);
-    // Every board states its own scoring and protocol caveats on the page.
-    assert.deepEqual([...section.querySelectorAll('.leaderboard-notes > ul > li')].map((li) => li.textContent), board.notes);
-    assert.equal(Boolean(section.querySelector('.leaderboard-row-notes')), board.rows.some((row) => row.notes));
+    const notes = section.querySelector('details.leaderboard-notes');
+    assert.equal(notes.open, false);
+    assert.equal(notes.querySelector('summary').textContent, 'Scoring and protocol notes');
+    assert.deepEqual([...notes.querySelectorAll('ul > li')].map((li) => li.textContent), board.notes);
+    assert.deepEqual([...notes.querySelectorAll('.leaderboard-row-notes > dd')].map((dd) => dd.textContent), expected.filter((row) => row.notes).map((row) => row.notes));
+    notes.querySelector('summary').click();
+    assert.equal(notes.open, true);
     assert.equal(Boolean(section.querySelector('.leaderboard-direction')), board.lowerIsBetter === true);
   }
   // A recall gap is a defect: the lowest gap leads and the board says so.
