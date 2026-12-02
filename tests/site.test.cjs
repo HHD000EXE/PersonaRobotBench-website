@@ -80,16 +80,17 @@ function input(context, value) {
   context.$('#task-search').dispatchEvent(new context.window.Event('input', { bubbles: true }));
 }
 
-function assertNoGitHubLinks(ctx) {
-  for (const link of ctx.$$('a[href]')) {
-    assert.equal(/(^|\.)github\.com$/i.test(new URL(link.href).hostname), false, link.href);
-  }
+function assertPublicGitHubLink(ctx) {
+  const links = ctx.$$('a[href]').filter((link) => /(^|\.)github\.com$/i.test(new URL(link.href).hostname));
+  assert.equal(links.length, 1);
+  assert.equal(links[0], ctx.$('.site-header .nav-github'));
+  assert.equal(links[0].href, 'https://github.com/MatrAIx-ai/PersonaRobotBench-release');
 }
 
 test('release catalog boots with six featured cards and correct total', async () => {
   const ctx = await boot();
   assert.equal(ctx.ready, true);
-  assertNoGitHubLinks(ctx);
+  assertPublicGitHubLink(ctx);
   assert.equal(tasks.length, 100);
   assert.equal(tasks.reduce((sum, task) => sum + task.personaCount, 0), 217);
   assert.equal(ctx.$$('.task-card').length, 6);
@@ -162,7 +163,7 @@ test('all 100 task cards and dialogs use their own initial scene preview', async
     button.click();
     assert.equal(ctx.$('.dialog-cover img').src, 'https://benchmark.test/' + task.preview.image);
     assert.equal(ctx.$('.dialog-cover img').alt, task.preview.alt);
-    assertNoGitHubLinks(ctx);
+    assertPublicGitHubLink(ctx);
     ctx.$('.dialog-close').click();
   }
   assert.equal(imagePaths.size, 100);
@@ -179,7 +180,7 @@ test('task dialog displays every authored persona and closes with Escape', async
   assert.equal(ctx.$$('.dialog-persona').length, task.personaCount);
   for (const persona of task.personas) assert.ok(ctx.$('#task-dialog-content').textContent.includes(persona.description));
   assert.equal(ctx.$('#task-dialog-content a'), null);
-  assertNoGitHubLinks(ctx);
+  assertPublicGitHubLink(ctx);
   ctx.document.dispatchEvent(new ctx.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(ctx.$('#task-dialog').hasAttribute('open'), false);
   assert.equal(ctx.document.body.classList.contains('dialog-open'), false);
@@ -433,7 +434,7 @@ test('fetch failures show clear recovery copy without repository links', async (
   assert.ok(ctx.$('#rollout-pair').textContent.includes('Task rollouts are temporarily unavailable'));
   assert.equal(ctx.$('#task-grid a'), null);
   assert.equal(ctx.$('#rollout-pair a'), null);
-  assertNoGitHubLinks(ctx);
+  assertPublicGitHubLink(ctx);
   ctx.window.close();
 });
 
@@ -976,7 +977,7 @@ test('the curated task rollout gallery omits withdrawn demos and private-reposit
   assert.equal(ctx.$('#copy-code'), null);
   assert.equal(ctx.$('a[href="#evaluation"]'), null);
   assert.equal(ctx.$('a[href="#resources"]'), null);
-  assertNoGitHubLinks(ctx);
+  assertPublicGitHubLink(ctx);
   ctx.window.close();
 });
 
