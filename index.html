@@ -13,9 +13,9 @@
   <title>PersonaRobotBench — A Benchmark for Personalized Robotics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=balanced-leaderboards-20261201">
+  <link rel="stylesheet" href="styles.css?v=rollout-picker-20261209">
   <link rel="stylesheet" href="assets/v2d/section.css?v=20261119c">
-  <script src="app.js?v=balanced-leaderboards-20261201" defer></script>
+  <script src="app.js?v=rollout-picker-20261209" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,9 +100,32 @@
       <div class="task-footer"><p>Each image shows the starting scene captured for the October 25 catalog.</p><button id="show-more" class="button button-outline" type="button" hidden>Show more tasks <span aria-hidden="true">↓</span></button></div>
       <noscript><p>Enable JavaScript to browse the 100 tasks, filter categories and view persona details.</p></noscript>
     </div></section>
-    <section id="rollouts" class="rollout-section section-pad wrap" aria-labelledby="rollouts-title"><div class="section-heading"><div><h2 id="rollouts-title">Task rollout gallery</h2><p>These episodes were recorded before the November 26 scene update and are grouped by the policy that produced them. Choose a task to compare its personas side by side.</p></div></div>
-      <div id="rollout-groups" class="rollout-groups"></div>
-      <div id="rollout-panel" class="rollout-panel" role="tabpanel" aria-labelledby="example-tab-18"><div class="rollout-info"><span id="rollout-id" class="mono small-label">TASK 018 · BEVERAGE SELECTION</span><h3 id="rollout-instruction">“Get me a bottle of something to drink from the fridge.”</h3><span id="rollout-model" class="rollout-model mono"></span><span class="video-status"><i></i> Loading task rollouts…</span></div><div id="rollout-pair" class="rollout-pair"></div><div id="rollout-sync" class="rollout-sync" hidden></div><p id="rollout-recording-note" class="rollout-note"></p></div>
+    <section id="rollouts" class="rollout-section section-pad wrap" aria-labelledby="rollouts-title">
+      <div class="section-heading"><div><h2 id="rollouts-title">Task rollout gallery</h2><p>Choose a policy and a task to compare the recorded personas.</p></div></div>
+      <div class="rollout-controls">
+        <fieldset class="rollout-model-control">
+          <legend>Policy</legend>
+          <div class="rollout-model-options">
+            <label><input name="rollout-policy" type="radio" value="astra" disabled checked><span>Astra</span></label>
+            <label><input name="rollout-policy" type="radio" value="gemini4" disabled><span>Gemini 4</span></label>
+          </div>
+        </fieldset>
+        <label class="rollout-control-label" for="rollout-search">Find a recording<input id="rollout-search" type="search" autocomplete="off" placeholder="Task ID or name"></label>
+        <label class="rollout-control-label" for="rollout-task">Recorded task<select id="rollout-task" disabled><option>Loading recordings…</option></select></label>
+        <p id="rollout-filter-status" class="rollout-filter-status" role="status" hidden></p>
+        <p id="rollout-gemini-status" class="rollout-filter-status" role="status" hidden>Gemini 4 recordings are temporarily unavailable.</p>
+      </div>
+      <article id="rollout-panel" class="rollout-panel" aria-labelledby="rollout-id">
+        <div class="rollout-info">
+          <div class="rollout-heading"><h3 id="rollout-id">Task 001 · Shared desk</h3><button id="rollout-task-details" type="button" hidden>Task details</button></div>
+          <p id="rollout-instruction">“Set up my desk for work.”</p>
+          <p class="rollout-meta"><span id="rollout-model"></span><span>Recorded before the November 26 scene update</span></p>
+          <p class="video-status small-label">Loading task rollouts…</p>
+        </div>
+        <div id="rollout-sync" class="rollout-sync" hidden></div>
+        <div id="rollout-pair" class="rollout-pair"></div>
+        <p id="rollout-recording-note" class="rollout-note"></p>
+      </article>
     </section>
     <!-- BEGIN real-human V2D: additive section -->
     <section id="v2d" aria-labelledby="v2d-title">

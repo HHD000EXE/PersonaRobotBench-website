@@ -207,35 +207,55 @@ test('task dialog displays every authored persona and closes with Escape', async
   ctx.window.close();
 });
 
-test('rollout pairs are explicit placeholders and keyboard tabs work', async () => {
+
+function rolloutChoices(ctx) {
+  return ctx.$$('#rollout-task option').map((option) => option.value).filter(Boolean);
+}
+
+function selectRollout(ctx, taskId, policy = 'astra') {
+  const radio = ctx.$('input[name="rollout-policy"][value="' + policy + '"]');
+  if (!radio.checked) radio.click();
+  const select = ctx.$('#rollout-task');
+  select.value = policy + '-' + taskId;
+  assert.equal(select.value, policy + '-' + taskId);
+  select.dispatchEvent(new ctx.window.Event('change', { bubbles: true }));
+}
+
+test('recordings can be searched by task ID and chosen with Enter', async () => {
   const ctx = await boot();
   assert.equal(ctx.$$('.video-placeholder').length, 2);
   assert.equal(ctx.$$('#rollout-pair video').length, 0);
-  const tabs = ctx.$$('.rollout-tabs')[0];
-  const recorded = examples.filter((item) => item.recording);
-  const rows = Math.ceil(recorded.length / 10);
-  assert.equal(tabs.style.getPropertyValue('--tile-columns'), String(Math.ceil(recorded.length / rows)));
-  const last = String(recorded.at(-1).id);
-  const [first, second] = recorded.map((item) => String(item.id));
-  for (const [key, expected] of [['ArrowRight', second], ['End', last], ['Home', first], ['ArrowLeft', last]]) {
-    const current = ctx.$('#rollout-groups [role="tab"][aria-selected="true"]');
-    current.dispatchEvent(new ctx.window.KeyboardEvent('keydown', { key, bubbles: true }));
-    const selected = ctx.$('#rollout-groups [role="tab"][aria-selected="true"]');
-    assert.equal(selected.dataset.example, expected);
-    assert.equal(selected.tabIndex, 0);
-    assert.equal(ctx.document.activeElement, selected);
-    assert.equal(ctx.$('#rollout-panel').getAttribute('aria-labelledby'), selected.id);
-    assert.equal(ctx.$$('.video-placeholder').length, recorded.find((item) => String(item.id) === expected).personas.length);
-  }
+  const search = ctx.$('#rollout-search');
+  search.value = 'Task #68';
+  search.dispatchEvent(new ctx.window.Event('input', { bubbles: true }));
+  assert.deepEqual(rolloutChoices(ctx), ['astra-68']);
+  search.dispatchEvent(new ctx.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  assert.equal(ctx.$('#rollout-task').value, 'astra-68');
+  assert.equal(ctx.window.location.hash, '#rollout-astra-68');
+  assert.equal(ctx.$('#rollout-id').textContent.includes('Task 068'), true);
+  assert.equal(ctx.$('#rollout-panel').getAttribute('aria-labelledby'), 'rollout-id');
+  search.value = 'does not match any recording';
+  search.dispatchEvent(new ctx.window.Event('input', { bubbles: true }));
+  assert.equal(ctx.$('#rollout-task').disabled, true);
+  assert.equal(ctx.$('#rollout-filter-status').hidden, false);
   ctx.window.close();
 });
 
-test('filled HTTPS and relative video slots render accessible native controls', async () => {
+test('filled HTTPS and relative video slots offer individual playback with native controls', async () => {
   const filled = structuredClone(examples);
   filled[0].personas[0].video = 'https://videos.example.test/a.mp4';
   filled[0].personas[1].video = 'videos/b.mp4';
   const ctx = await boot({ examples: filled });
-  assert.equal(ctx.$$('#rollout-pair video[controls][playsinline]').length, 2);
+  assert.equal(ctx.$$('#rollout-pair video[playsinline]').length, 2);
+  const [video] = ctx.$$('#rollout-pair video');
+  const [button] = ctx.$$('.rollout-individual-play');
+  assert.equal(video.controls, false);
+  fakeMedia(video, 10);
+  button.click();
+  assert.equal(video.paused, false);
+  video.dispatchEvent(new ctx.window.Event('playing'));
+  assert.equal(video.controls, true);
+  assert.equal(button.hidden, true);
   assert.equal(ctx.$$('.video-placeholder').length, 0);
   assert.equal(ctx.$('#rollout-pair video source').src, 'https://videos.example.test/a.mp4');
   assert.ok(ctx.$('.video-status').textContent.includes('Paired videos available'));
@@ -268,7 +288,7 @@ test('GitHub Pages project subpaths preserve catalog, image, font CSS, script an
   assert.equal(script.origin, new URL(base).origin);
   assert.equal(script.pathname, new URL('app.js', base).pathname);
   assert.equal(ctx.$('#rollout-pair video source').src, base + 'assets/rollouts/task18-A.mp4');
-  ctx.$('[data-example="68"]').click();
+  selectRollout(ctx, 68);
   assert.equal(ctx.$('.video-placeholder img').src, base + 'assets/task-scenes/task-068.webp');
   ctx.window.close();
 });
@@ -291,7 +311,7 @@ test('shipped examples preserve every authored slot and available recording with
   const recorded = shippedExamples.filter((item) => item.recording).map((item) => item.id);
   assert.deepEqual(recorded.slice(0, 4), [1, 18, 51, 68]);
   for (const taskId of recorded) {
-    ctx.$('[data-example="' + taskId + '"]').click();
+    selectRollout(ctx, taskId);
     const example = shippedExamples.find((item) => item.id === taskId);
     const videos = ctx.$$('#rollout-pair video');
     const available = example.personas.filter((persona) => persona.video);
@@ -307,7 +327,8 @@ test('shipped examples preserve every authored slot and available recording with
       assert.notEqual(persona.videoPoster, example.poster);
       assert.equal(video.autoplay, false);
       assert.equal(video.hasAttribute('autoplay'), false);
-      assert.ok(video.controls && video.playsInline);
+      assert.ok(!video.controls && video.playsInline);
+      assert.equal(video.nextElementSibling.textContent, 'Play Persona ' + persona.id);
       assert.ok(fs.statSync(path.join(root, persona.video)).size > 0);
       assert.ok(fs.statSync(path.join(root, persona.videoPoster)).size > 0);
       assert.ok(persona.videoDurationSeconds > 0);
@@ -338,27 +359,19 @@ test('shipped examples preserve every authored slot and available recording with
   ctx.window.close();
 });
 
-test('one gallery groups Astra and Gemini tiles without model labels on the tiles', async () => {
+test('one picker switches between the available Astra and Gemini recordings', async () => {
   const ctx = await boot({ examples: shippedExamples });
-  const groups = ctx.$$('.rollout-group');
-  assert.equal(groups.length, 2);
-  const tabs = [...groups[0].querySelectorAll('[role="tab"]')];
   const recorded = shippedExamples.filter((item) => item.recording);
-  assert.equal(tabs.length, recorded.length);
-  assert.deepEqual(tabs.map((tab) => tab.dataset.example), recorded.map((item) => String(item.id)));
-  assert.deepEqual(tabs.slice(0, 4).map((tab) => tab.querySelector('span').textContent), ['Desk layout', 'Drink selection', 'Pressing style', 'Transfer method']);
-  for (const [index, tab] of tabs.entries()) {
-    const example = recorded[index];
-    const model = example.recording.kind === 'model';
-    // Model recordings carry an overlay, so their tiles show the clean initial scene.
-    assert.equal(tab.querySelector('img').getAttribute('src'), 'https://benchmark.test/' + (model ? example.poster : example.personas[0].videoPoster));
-    assert.equal(tab.dataset.kind, undefined);
-    assert.equal(tab.textContent, example.tabLabel ?? example.shortTitle);
-  }
-  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
-  assert.equal(ctx.$('#rollout-source'), null);
-  assert.equal(ctx.$('.rollout-legend'), null);
-  ctx.$('[data-example="87"]').click();
+  const astra = ctx.$('input[value="astra"][name="rollout-policy"]');
+  const gemini = ctx.$('input[value="gemini4"][name="rollout-policy"]');
+  assert.equal(astra.checked, true);
+  assert.deepEqual(rolloutChoices(ctx), recorded.map((item) => item.id).sort((a, b) => a - b).map((id) => 'astra-' + id));
+  gemini.click();
+  assert.equal(gemini.checked, true);
+  assert.deepEqual(rolloutChoices(ctx), ['gemini4-21', 'gemini4-23']);
+  assert.equal(ctx.$('#rollout-task').value, 'gemini4-21');
+  selectRollout(ctx, 87);
+  assert.equal(astra.checked, true);
   assert.ok(ctx.$('#rollout-recording-note').textContent.startsWith('Complete recorded episode'));
   ctx.window.close();
 });
@@ -376,7 +389,7 @@ function fakeMedia(video, duration) {
 
 test('synchronized controls play, scrub and speed up both personas on one clock', async () => {
   const ctx = await boot({ examples: shippedExamples });
-  ctx.$('[data-example="18"]').click();  // the clock values below use Task 18's recordings
+  selectRollout(ctx, 18);  // the clock values below use Task 18's recordings
   const bar = ctx.$('#rollout-sync');
   assert.equal(bar.hidden, false);
   const [a, b] = ctx.$$('#rollout-pair video');
@@ -412,7 +425,7 @@ test('synchronized controls play, scrub and speed up both personas on one clock'
   assert.equal(b.playbackRate, 4);
   assert.equal(ctx.$('[data-rate="4"]').getAttribute('aria-checked'), 'true');
   assert.equal(ctx.$$('#rollout-sync .sync-speed [aria-checked="true"]').length, 1);
-  ctx.$('[data-example="87"]').click();
+  selectRollout(ctx, 87);
   assert.deepEqual(ctx.$$('#rollout-pair video').map((video) => video.playbackRate), [4, 4], 'speed carries over to the next pair');
   assert.ok(ctx.$('#rollout-sync .sync-time').textContent.endsWith('/ 12.0 s'));
   ctx.window.close();
@@ -425,11 +438,11 @@ test('synchronized controls stay hidden until at least two videos exist', async 
   ctx.window.close();
 });
 
-test('switching rollout tabs pauses outgoing playback without autoplaying incoming videos', async () => {
+test('switching recorded tasks pauses outgoing playback without autoplaying incoming videos', async () => {
   const ctx = await boot({ examples: shippedExamples });
   const outgoing = ctx.$$('#rollout-pair video');
   for (const video of outgoing) Object.defineProperty(video, 'paused', { value: false });
-  ctx.$('[data-example="51"]').click();
+  selectRollout(ctx, 51);
   assert.deepEqual(ctx.pausedVideos, outgoing);
   assert.ok(ctx.$$('#rollout-pair video').every((video) => video.autoplay === false));
   assert.ok(outgoing.every((video) => !video.isConnected));
@@ -531,7 +544,7 @@ test('leaderboard failure leaves the catalog, task dialog and recording tabs usa
   ctx.$('[data-task="14"]').click();
   assert.ok(ctx.$('#task-dialog').hasAttribute('open'));
   ctx.$('.dialog-close').click();
-  ctx.$('[data-example="51"]').click();
+  selectRollout(ctx, 51);
   assert.match(ctx.$('#rollout-id').textContent, /051/);
   ctx.window.close();
 });
@@ -796,7 +809,7 @@ for (const count of [3, 4]) {
     assert.ok(videos.every((video, index) => Math.abs(video.currentTime - (fixture.personas[index].videoDurationSeconds - .05)) < .001));
     ctx.$('#rollout-sync .sync-play').click();
     assert.ok(videos.every((video) => !video.paused && video.currentTime === 0), 'completed group restarts together');
-    ctx.$('[data-example="18"]').click();
+    selectRollout(ctx, 18);
     assert.ok(videos.every((video) => video.paused && !video.isConnected));
     assert.equal(ctx.$$('#rollout-pair video').length, 2);
     assert.equal(ctx.$('#rollout-pair').dataset.personaCount, '2');
@@ -805,7 +818,7 @@ for (const count of [3, 4]) {
     assert.ok(ctx.$$('#rollout-pair video').every((video) => video.playbackRate === 4));
     assert.ok(ctx.$('#rollout-sync .sync-time').textContent.startsWith('0.0 / '));
     assert.equal(ctx.$('#rollout-sync .sync-scrub').value, '0');
-    ctx.$('[data-example="' + fixture.id + '"]').click();
+    selectRollout(ctx, fixture.id);
     assert.equal(ctx.$$('#rollout-pair video').length, count);
     assert.equal(ctx.$('#rollout-pair').dataset.personaCount, String(count));
     assert.ok(ctx.$('#rollout-sync .sync-play').textContent.includes('all ' + count));
@@ -850,7 +863,7 @@ test('walking replay variants disclose display-only leg animation below the play
   const example = shippedExamples.find((item) => item.recording?.source === 'astra-high-display-gait');
   assert.ok(example, 'The walking release needs a featured display-gait comparison');
   const ctx = await boot({ examples: shippedExamples });
-  ctx.$('[data-example="' + example.id + '"]').click();
+  selectRollout(ctx, example.id);
   assert.match(ctx.$('#rollout-recording-note').textContent, /display-only walking animation; physics not rerun/);
   assert.equal(ctx.$$('#rollout-pair video').length, example.personas.length);
   for (const video of ctx.$$('#rollout-pair video')) assert.match(video.querySelector('source').getAttribute('src'), /-walking(?:-[a-z0-9]+)*\.mp4$/);
@@ -996,7 +1009,7 @@ test('the curated task rollout gallery omits withdrawn demos and private-reposit
     for (const persona of example.personas) assert.match(persona.video, /-background-fixed\.mp4$/);
   }
   for (const example of shippedExamples) assert.equal(withdrawn.has(example.id), false);
-  for (const tab of ctx.$$('.rollout-tabs [role="tab"]')) assert.equal(withdrawn.has(Number(tab.dataset.example)), false);
+  for (const key of rolloutChoices(ctx)) assert.equal(withdrawn.has(Number(key.split('-').at(-1))), false);
   assert.equal(ctx.$('#rollouts-title').textContent, 'Task rollout gallery');
   assert.match(ctx.$('.hero-actions a').textContent, /Explore the task gallery/);
   assert.equal(ctx.$('.hero-actions a').getAttribute('href'), '#tasks');
@@ -1068,21 +1081,15 @@ print(f'Eight actual repaired variants and{checks}tamper guards passed')
 test('the Gemini 4 group opens a task and shows its persona replays', async () => {
   const ctx = await boot();
   assert.equal(ctx.gemini4Ready, true);
-  const groups = ctx.$$('.rollout-group');
-  assert.equal(groups.length, 2);
-  const tabs = [...groups[1].querySelectorAll('[role="tab"]')];
-  assert.equal(tabs.length, 2);
-  assert.deepEqual(tabs.map((tab) => tab.getAttribute('aria-selected')), ['false', 'false']);
-  tabs[0].click();
-  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
-  assert.equal(ctx.$$('#rollout-groups [role="tab"][aria-selected="true"]').length, 1);
-  assert.equal(ctx.$('#rollout-panel').getAttribute('aria-labelledby'), tabs[0].id);
+  selectRollout(ctx, 21, 'gemini4');
+  assert.equal(ctx.$('#rollout-task').value, 'gemini4-21');
+  assert.equal(ctx.$('#rollout-panel').getAttribute('aria-labelledby'), 'rollout-id');
   assert.equal(ctx.$$('#rollout-pair .rollout-case').length, 2);
   assert.deepEqual(ctx.$$('.gemini4-badge').map((node) => node.textContent), ['SUCCESS', 'FAILED']);
   for (const video of ctx.$$('#rollout-pair video')) {
-    assert.equal(video.getAttribute('preload'), 'metadata');
+    assert.equal(video.getAttribute('preload'), 'none');
     assert.match(video.getAttribute('poster'), /assets\/gemini4\/task0\d\d-[ABC]\.webp$/);
-    assert.ok(video.hasAttribute('controls'));
+    assert.ok(video.nextElementSibling.matches('button.rollout-individual-play'));
   }
   assert.equal(ctx.$$('.gemini4-caption').length, 1);
   assert.equal(ctx.$('.gemini4-call').textContent, 'place(object=<keys>)');
@@ -1090,11 +1097,21 @@ test('the Gemini 4 group opens a task and shows its persona replays', async () =
   assert.equal(ctx.$$('#rollout-pair .gemini4-case-body b').length, 0, 'Manifest text must be escaped');
   assert.match(ctx.$('#rollout-model').textContent, /^Gemini 4/);
   assert.match(ctx.$('#rollout-recording-note').textContent, /final merged evaluation run/);
-  tabs[1].click();
-  assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
-  assert.equal(tabs[0].getAttribute('aria-selected'), 'false');
+  selectRollout(ctx, 23, 'gemini4');
+  assert.equal(ctx.$('#rollout-task').value, 'gemini4-23');
   assert.equal(ctx.$$('#rollout-pair .rollout-case').length, 3);
   assert.deepEqual(ctx.$$('.gemini4-badge').map((node) => node.textContent), ['FAILED', 'FAILED', 'SUCCESS']);
+  ctx.window.close();
+});
+
+test('a rollout permalink selects its policy and opens the existing task details', async () => {
+  const ctx = await boot({ url: 'https://benchmark.test/#rollout-gemini4-23' });
+  assert.equal(ctx.$('input[value="gemini4"][name="rollout-policy"]').checked, true);
+  assert.equal(ctx.$('#rollout-task').value, 'gemini4-23');
+  ctx.$('#rollout-task-details').click();
+  assert.equal(ctx.$('#task-dialog').open, true);
+  assert.match(ctx.$('#task-dialog-content').textContent, /TASK 023/);
+  assert.equal(ctx.$('#task-dialog-content a'), null);
   ctx.window.close();
 });
 
@@ -1102,9 +1119,10 @@ test('an unavailable Gemini manifest leaves the Astra and scripted group usable'
   const ctx = await boot({ gemini4Error: true });
   assert.equal(ctx.ready, true);
   assert.equal(ctx.gemini4Ready, false);
-  assert.equal(ctx.$$('.rollout-group').length, 1);
+  assert.equal(ctx.$('input[value="gemini4"][name="rollout-policy"]').disabled, true);
+  assert.equal(ctx.$('#rollout-gemini-status').hidden, false);
   assert.match(ctx.$('#rollout-gemini-status').textContent, /unavailable/i);
-  assert.equal(ctx.$$('#rollout-groups [role="tab"]').length, examples.filter((item) => item.recording).length);
+  assert.equal(rolloutChoices(ctx).length, examples.filter((item) => item.recording).length);
   ctx.window.close();
 });
 
@@ -1114,9 +1132,9 @@ test('manifest fields are escaped before the gallery renders them', async () => 
   Object.assign(entry, { taskKey: markup, title: markup, instruction: markup, seed: markup });
   const ctx = await boot({ gemini4: { ...gemini4Fixture, label: markup, entries: [entry] } });
   assert.equal(ctx.gemini4Ready, true);
-  ctx.$$('.rollout-group')[1].querySelector('[role="tab"]').click();
+  ctx.$('input[value="gemini4"][name="rollout-policy"]').click();
   assert.equal(ctx.$$('#rollout-pair img').length, 0);
-  assert.equal(ctx.$$('#rollout-groups [onerror], #rollout-pair [onerror]').length, 0);
+  assert.equal(ctx.$$('.rollout-controls [onerror], #rollout-pair [onerror]').length, 0);
   assert.match(ctx.$('#rollout-panel').textContent, /onerror/);
   ctx.window.close();
 });

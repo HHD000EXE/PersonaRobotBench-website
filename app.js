@@ -7,11 +7,12 @@
   const RATES = [1, 2, 4, 8];
   const SKIP_SECONDS = 5;
   const state = { tasks: [], examples: [], category: "All", query: "", visible: PAGE_SIZE, rate: 1,
-    astraGroups: [], geminiGroups: [], geminiAvailable: false, rolloutGroups: [], activeGroup: null };
+    astraGroups: [], geminiGroups: [], rolloutGroups: [], activeGroup: null, rolloutPolicy: "astra" };
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const padded = (id) => String(id).padStart(3, "0");
+  const normalizeQuery = (value) => value.trim().toLowerCase().replace(/^task(?:[\s#-]+|(?=\d))/, "");
   const titleFor = (task) => state.examples.find((item) => item.id === task.id)?.shortTitle ?? task.title.replace(/^Personalized\s+/, "");
   const safeUrl = (value) => {
     if (typeof value !== "string" || !value.trim()) return null;
@@ -101,11 +102,10 @@
 
   // One gallery, grouped by the policy that produced the recordings. Astra and
   // scripted examples come from data/examples.json; Gemini 4 replays come from
-  // data/gemini4-rollouts.json. Tiles stay unlabelled; the panel names the model.
+  // data/gemini4-rollouts.json.
   const RECORDING_KINDS = { model: "model rollout", scripted: "scripted reference" };
 
   function astraGroup(example) {
-    const model = example.recording.kind === "model";
     return {
       key: "astra-" + example.id,
       kind: "astra",
@@ -113,8 +113,6 @@
       title: example.title,
       shortTitle: example.shortTitle,
       instruction: example.instruction,
-      tabLabel: example.tabLabel ?? example.shortTitle,
-      thumbnail: (model ? null : safeUrl(example.personas[0]?.videoPoster)) ?? safeUrl(example.poster),
       poster: example.poster,
       modelLine: (example.recording.label || "Astra") + " · " + (RECORDING_KINDS[example.recording.kind] || "recorded episode"),
       recording: example.recording,
@@ -135,10 +133,8 @@
       kind: "gemini4",
       taskId: first.taskId,
       title: first.title,
-      shortTitle: first.taskKey,
+      shortTitle: String(first.title || first.taskKey).replace(/^Personalized\s+/, ""),
       instruction: first.instruction,
-      tabLabel: first.title,
-      thumbnail: safeUrl(first.poster),
       poster: null,
       modelLine: first.model + " · " + (first.reasoningEffort || "medium") + " reasoning · recorded replay",
       recording: null,
@@ -153,10 +149,6 @@
         captions: Array.isArray(item.captions) ? item.captions : []
       }))
     };
-  }
-
-  function groupTabId(group) {
-    return (group.kind === "gemini4" ? "gemini4-tab-" : "example-tab-") + group.taskId;
   }
 
   function personaExtras(persona) {
@@ -180,7 +172,8 @@
     const mime = ({ mp4: "video/mp4", webm: "video/webm" })[extension];
     const extras = personaExtras(persona);
     const visual = source
-      ? '<video class="rollout-video" controls playsinline preload="metadata" poster="' + escape(poster ?? "") + '" aria-label="Task ' + group.taskId + " persona " + escape(persona.id) + ' recorded episode"><source src="' + escape(source) + '"' + (mime ? ' type="' + mime + '"' : '') + '>Your browser does not support embedded video. <a href="' + escape(source) + '">Download the recording</a>.</video>'
+      ? '<div class="rollout-video-frame"><video class="rollout-video" playsinline preload="none" poster="' + escape(poster ?? "") + '" aria-label="Task ' + group.taskId + " persona " + escape(persona.id) + ' recorded episode"><source src="' + escape(source) + '"' + (mime ? ' type="' + mime + '"' : '') + '>Your browser does not support embedded video. <a href="' + escape(source) + '">Download the recording</a>.</video>' +
+        '<button class="rollout-individual-play" type="button">Play Persona ' + escape(persona.id) + '</button></div>'
       : '<div class="video-placeholder" role="img" aria-label="Video placeholder for Task ' + group.taskId + " persona " + escape(persona.id) +
         '"><img src="' + escape(group.poster ?? "") + '" alt="" loading="lazy" width="960" height="600"><span class="video-placeholder-label">PERSONA ' + escape(persona.id) +
         ' / RECORDED EPISODE</span><div class="placeholder-center"><span class="play-outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg></span><strong>Rollout video</strong><p>COMING SOON</p></div><span class="placeholder-corner" aria-hidden="true">PRB / ' + padded(group.taskId) + " / " + escape(persona.id) + '</span></div>';
@@ -189,31 +182,28 @@
       '<div class="rollout-case-text"><p>' + escape(persona.description) + "</p>" + extras.body + "</div>" + extras.badge + "</div></div>";
   }
 
-  function rolloutTile(group) {
-    return '<button type="button" role="tab" id="' + escape(groupTabId(group)) + '" aria-controls="rollout-panel" aria-selected="false" tabindex="-1" data-group="' + escape(group.key) + '" data-example="' + escape(group.taskId) + '">' +
-      (group.thumbnail ? '<img src="' + escape(group.thumbnail) + '" alt="" loading="lazy" width="160" height="100">' : "") +
-      '<span>' + escape(group.tabLabel) + '</span></button>';
-  }
-
-  function rolloutGroupSection(id, title, groups) {
-    if (!groups.length) return "";
-    // Wide screens lay each group out in full rows of at most ten tiles.
-    const rows = Math.ceil(groups.length / 10);
-    return '<section class="rollout-group" aria-labelledby="rollout-group-' + id + '">' +
-      '<header class="rollout-group-head"><h3 id="rollout-group-' + id + '">' + escape(title) + '</h3></header>' +
-      '<div class="rollout-tabs rollout-tiles" role="tablist" aria-label="' + escape(title) + ' recordings" style="--tile-columns:' +
-      Math.ceil(groups.length / rows) + '">' + groups.map(rolloutTile).join("") + "</div></section>";
-  }
-
-  function renderRolloutGroups() {
-    const astra = state.rolloutGroups.filter((group) => group.kind === "astra");
-    const gemini = state.rolloutGroups.filter((group) => group.kind === "gemini4");
-    const geminiNote = "Gemini 4 replays are unavailable right now. The other recordings remain available.";
-    $("#rollout-groups").innerHTML =
-      rolloutGroupSection("astra", "Astra", astra) +
-      (state.geminiAvailable
-        ? rolloutGroupSection("gemini4", "Gemini 4", gemini)
-        : '<p id="rollout-gemini-status" class="rollout-group-empty">' + escape(geminiNote) + "</p>");
+  function renderRolloutChoices() {
+    $$('input[name="rollout-policy"]').forEach((input) => {
+      input.disabled = !state.rolloutGroups.some((group) => group.kind === input.value);
+      input.checked = input.value === state.rolloutPolicy;
+    });
+    const query = normalizeQuery($("#rollout-search").value);
+    const matches = state.rolloutGroups.filter((group) => {
+      if (group.kind !== state.rolloutPolicy) return false;
+      if (/^\d+$/.test(query)) return group.taskId === Number(query);
+      return (group.title + " " + (group.shortTitle || "")).toLowerCase().includes(query);
+    }).sort((a, b) => a.taskId - b.taskId);
+    const chosen = matches.some((group) => group.key === state.activeGroup);
+    const select = $("#rollout-task");
+    select.innerHTML = (chosen ? "" : '<option value="" disabled selected>' +
+      (matches.length ? "Choose a task" : "No matching recordings") + '</option>') +
+      matches.map((group) => '<option value="' + escape(group.key) + '">Task ' + padded(group.taskId) +
+        ' · ' + escape(group.shortTitle || group.title) + '</option>').join("");
+    select.disabled = !matches.length;
+    if (chosen) select.value = state.activeGroup;
+    const status = $("#rollout-filter-status");
+    status.hidden = matches.length > 0;
+    status.textContent = matches.length ? "" : "Clear the search or choose another policy.";
   }
 
   // One control drives every available recording on a shared simulation clock: a
@@ -315,7 +305,19 @@
   }
 
   function wireSync(group) {
-    wireSyncVideos($$("video", $("#rollout-pair")), $("#rollout-sync"), group.personas.map((persona) => persona.duration || 0));
+    const videos = $$("video", $("#rollout-pair"));
+    for (const video of videos) {
+      const button = video.nextElementSibling;
+      video.addEventListener("playing", () => {
+        video.controls = true;
+        if (document.activeElement === button) video.focus({ preventScroll: true });
+        button.hidden = true;
+      }, { once: true });
+      button.addEventListener("click", () => {
+        video.play().catch(() => { button.textContent = "Retry playback"; });
+      });
+    }
+    wireSyncVideos(videos, $("#rollout-sync"), group.personas.filter((persona) => safeUrl(persona.video)).map((persona) => persona.duration || 0));
   }
 
   function recordingNoteFor(group) {
@@ -332,21 +334,19 @@
     return note;
   }
 
-  function selectGroup(key, focus = false) {
+  function selectGroup(key) {
     const group = state.rolloutGroups.find((item) => item.key === key);
     if (!group) return;
+    state.rolloutPolicy = group.kind;
+    const wasSelected = state.activeGroup === key;
+    state.activeGroup = key;
+    renderRolloutChoices();
+    if (wasSelected) return;
     $$("video", $("#rollout-pair")).forEach((video) => {
       if (!video.paused) video.pause();
     });
-    state.activeGroup = key;
-    $$("#rollout-groups [role=tab]").forEach((tab) => {
-      const selected = tab.dataset.group === key;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected && focus) tab.focus();
-    });
-    $("#rollout-panel").setAttribute("aria-labelledby", groupTabId(group));
     $("#rollout-id").textContent = "Task " + padded(group.taskId) + " · " + (group.shortTitle || group.title);
+    $("#rollout-task-details").hidden = !state.tasks.some((task) => task.id === group.taskId);
     $("#rollout-instruction").textContent = "“" + group.instruction + "”";
     const model = $("#rollout-model");
     if (model) model.textContent = group.modelLine;
@@ -362,7 +362,7 @@
     const availability = ready === personas.length && ready > 0
       ? (ready === 2 ? "Paired videos available" : ready === 1 ? "Video available" : "All " + ready + " videos available")
       : ready ? ready + " of " + personas.length + " videos available" : "Videos coming soon";
-    $(".video-status").innerHTML = "<i></i> " + availability;
+    $(".video-status").textContent = availability;
     const recordingNote = $("#rollout-recording-note");
     if (recordingNote) {
       recordingNote.textContent = "";
@@ -377,6 +377,21 @@
         }
       }
     }
+  }
+
+  function applyRolloutRoute() {
+    const route = window.location.hash.match(/^#rollout-((?:astra|gemini4)-\d+)$/);
+    if (!route || !state.rolloutGroups.some((group) => group.key === route[1])) return false;
+    $("#rollout-search").value = "";
+    selectGroup(route[1]);
+    $("#rollouts").scrollIntoView?.({ block: "start", behavior: "instant" });
+    return true;
+  }
+
+  function chooseRollout(key) {
+    if (!key) return;
+    selectGroup(key);
+    history.replaceState(null, "", "#rollout-" + key);
   }
 
   function setMenu(open) {
@@ -423,25 +438,26 @@
     });
     $("#task-dialog").addEventListener("close", () => document.body.classList.remove("dialog-open"));
     $("#task-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
-    $("#rollout-groups").addEventListener("click", (event) => {
-      const tab = event.target.closest("[data-group]");
-      if (tab) selectGroup(tab.dataset.group);
+    $(".rollout-model-control").addEventListener("change", (event) => {
+      if (event.target.name !== "rollout-policy") return;
+      const first = state.rolloutGroups.find((item) => item.kind === event.target.value);
+      if (!first) return;
+      $("#rollout-search").value = "";
+      chooseRollout(first.key);
     });
-    $("#rollout-groups").addEventListener("keydown", (event) => {
-      const list = event.target.closest('[role="tablist"]');
-      if (!list) return;
-      const tabs = $$('[role="tab"]', list);
-      const index = tabs.indexOf(event.target.closest('[role="tab"]'));
-      if (index < 0) return;
-      let next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-      else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = tabs.length - 1;
-      else return;
+    $("#rollout-task").addEventListener("change", (event) => chooseRollout(event.target.value));
+    $("#rollout-search").addEventListener("input", renderRolloutChoices);
+    $("#rollout-search").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
       event.preventDefault();
-      selectGroup(tabs[next].dataset.group, true);
+      const firstMatch = [...$("#rollout-task").options].find((option) => option.value);
+      if (firstMatch) chooseRollout(firstMatch.value);
     });
+    $("#rollout-task-details").addEventListener("click", () => {
+      const group = state.rolloutGroups.find((item) => item.key === state.activeGroup);
+      if (group) openTask(group.taskId);
+    });
+    window.addEventListener("hashchange", applyRolloutRoute);
     $(".menu-toggle").addEventListener("click", () => setMenu($(".menu-toggle").getAttribute("aria-expanded") !== "true"));
     $$("#mobile-nav a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", (event) => {
@@ -546,11 +562,9 @@
       const response = await fetch("data/gemini4-rollouts.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Gallery unavailable");
       state.geminiGroups = gemini4GroupsFrom(await response.json());
-      state.geminiAvailable = true;
       return true;
     } catch {
       state.geminiGroups = [];
-      state.geminiAvailable = false;
       return false;
     }
   }
@@ -612,8 +626,8 @@
       renderTasks();
       state.astraGroups = state.examples.filter((example) => example.recording).map(astraGroup);
       state.rolloutGroups = [...state.astraGroups];
-      renderRolloutGroups();
       if (state.rolloutGroups.length) selectGroup(state.rolloutGroups[0].key);
+      else renderRolloutChoices();
       wireOverviewPersona();
       return true;
     } catch {
@@ -629,9 +643,12 @@
     if (!catalog) return { catalog: false, gemini: false };
     const gemini = await loadGemini4();
     state.rolloutGroups = [...state.astraGroups, ...state.geminiGroups];
-    renderRolloutGroups();
+    $("#rollout-gemini-status").hidden = gemini;
     const active = state.rolloutGroups.find((group) => group.key === state.activeGroup) || state.rolloutGroups[0];
-    if (active) selectGroup(active.key);
+    if (!applyRolloutRoute()) {
+      if (active) selectGroup(active.key);
+      else renderRolloutChoices();
+    }
     return { catalog: true, gemini };
   }
 
