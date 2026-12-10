@@ -59,6 +59,25 @@
       "playback": "complete recorded episodes · 1× simulation playback.",
       "recordedTaskId": 1,
       "provenance": "data/rollout-provenance.json"
+    },
+    "overviewRecording": {
+      "label": "Astra High",
+      "context": "Astra High · Preferences provided · 180 s trial limit. Leg motion is animated along the recorded base path.",
+      "personas": [
+        {
+          "id": "A",
+          "description": "Mouse on the left, notebook on the right, and mug clear of the electronics.",
+          "video": "assets/overview/task001-A.mp4",
+          "videoPoster": "assets/overview/task001-A.webp"
+        },
+        {
+          "id": "B",
+          "description": "Mouse on the right, notebook on the left, and mug in the upper-right corner.",
+          "video": "assets/overview/task001-B.mp4",
+          "videoPoster": "assets/overview/task001-B.webp"
+        }
+      ],
+      "provenance": "assets/overview/task001-astra-evidence.json"
     }
   },
   {

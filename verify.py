@@ -662,6 +662,30 @@ def verify(root: Path) -> dict[str, int | str]:
     body = next(m["pbrMetallicRoughness"] for m in gltf["materials"] if m["name"] == "/World/Robot/Looks/DefaultMaterial")
     assert math.isclose(body["metallicFactor"], 1.0) and math.isclose(body["roughnessFactor"], .34, abs_tol=.001)
     assert any(material.get("pbrMetallicRoughness", {}).get("metallicFactor", 0) > .9 for material in gltf["materials"]), "Missing source metal material"
+    overview = next(e["overviewRecording"] for e in examples if e["id"] == 1)
+    local_reference(overview["provenance"], root)
+    evidence = json.loads((root / overview["provenance"]).read_text())
+    task1 = next(t for t in tasks if t["id"] == 1)
+    previews = json.loads((root / task1["preview"]["provenance"]).read_text())["previews"]
+    current = next(record for record in previews if record["taskId"] == 1)
+    assert current["sourceLayers"][evidence["releaseScene"]] == evidence["sceneSha256"]
+    assert evidence["model"] == "gpt-6-astra" and evidence["reasoningEffort"] == "high"
+    assert evidence["sameMeasuredInitialPoses"] and len({row["seed"] for row in evidence["personas"].values()}) == 1
+    assert evidence["sourceLayerHashes"] and all(current["sourceLayers"][path] == value
+                                                 for path, value in evidence["sourceLayerHashes"].items())
+    assert current["captureSettings"]["sessionDomeEnvironment"]["image_sha256"] == evidence["renderEnvironmentSha256"]
+    if documentation := evidence.get("plannerDocumentation"):
+        assert hashlib.sha256(documentation["text"].encode()).hexdigest() == documentation["sha256"]
+    assert sorted(p["id"] for p in overview["personas"]) == ["A", "B"]
+    for persona in overview["personas"]:
+        row = evidence["personas"][persona["id"]]
+        assert row["strictSuccess"] and row["oppositePersonaSuccess"] is False
+        assert row["processValid"] and row["faithful"] and row["timeout"] is False
+        assert row["modelCalls"] > 0 and 0 < row["nativeSeconds"] <= row["simulationLimitSeconds"]
+        for field, receipt_key in (("video", "videoSha256"), ("videoPoster", "posterSha256")):
+            local_reference(persona[field], root)
+            with (root / persona[field]).open("rb") as stream:
+                assert row[receipt_key] == hashlib.file_digest(stream, "sha256").hexdigest()
     preview_count = verify_previews(root, tasks)
     policy_count = verify_leaderboard(root, tasks)
     gemini4_count = verify_gemini4(root, tasks)

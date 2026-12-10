@@ -381,6 +381,12 @@
           details.textContent = "Recording details";
           recordingNote.append(" ", details);
         }
+        if (group.taskId === 1) {
+          const current = document.createElement("a");
+          current.href = "#overview";
+          current.textContent = "View the current Task 1 demos";
+          recordingNote.append(" ", current);
+        }
       }
     }
   }
@@ -587,7 +593,9 @@
     const example = state.examples.find((item) => item.id === 1);
     if (!group || !player || !video || !viewport || !example) return;
     const sceneNote = note?.textContent;
-    const personas = new Map(example.personas.map((persona) => [persona.id, persona]));
+    const recording = example.overviewRecording;
+    if (!recording) return;
+    const personas = new Map(recording.personas.map((persona) => [persona.id, persona]));
     const buttons = $$("[data-overview-view]", group);
     const show = (view) => {
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.overviewView === view)));
@@ -613,8 +621,8 @@
       player.hidden = false;
       viewport.hidden = true;
       if (controls) controls.hidden = true;
-      if (status) status.textContent = "Recorded rollout · Task 1 · Persona " + view;
-      if (note) note.textContent = "Earlier task version (before Nov 26, 2026) · Persona " + view + " — " + (persona.description || "");
+      if (status) status.textContent = recording.label + " · Task 1 · Persona " + view;
+      if (note) note.textContent = recording.context + " " + (persona.description || "");
     };
     group.addEventListener("click", (event) => {
       const button = event.target.closest("[data-overview-view]");

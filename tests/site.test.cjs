@@ -694,18 +694,32 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   buttons[0].click();
   assert.equal(buttons[0].getAttribute('aria-pressed'), 'true');
   assert.equal(player.hidden, false);
-  assert.match(video.getAttribute('src'), /assets\/rollouts\/task001-A\.mp4$/);
-  assert.match(ctx.$('#overview-rollout-note').textContent, /Earlier task version.*Persona A/);
-  assert.match(video.getAttribute('poster'), /assets\/rollouts\/task001-A\.webp$/);
+  assert.match(ctx.$('#scene-status').textContent, /Astra High.*Persona A/);
+  assert.match(video.getAttribute('src'), /assets\/overview\/task001-A\.mp4$/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /provided.*mouse.*left/i);
+  assert.match(video.getAttribute('poster'), /assets\/overview\/task001-A\.webp$/);
   assert.equal(ctx.$('#scene-viewport').hidden, true);
   buttons[1].click();
-  assert.match(video.getAttribute('src'), /assets\/rollouts\/task001-B\.mp4$/);
-  assert.match(ctx.$('#overview-rollout-note').textContent, /Earlier task version.*Persona B/);
+  assert.match(video.getAttribute('src'), /assets\/overview\/task001-B\.mp4$/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /provided.*mouse.*right/i);
   assert.equal(buttons[1].getAttribute('aria-pressed'), 'true');
   buttons[2].click();
   assert.equal(player.hidden, true);
   assert.equal(ctx.$('#scene-viewport').hidden, false);
   assert.match(ctx.$('#overview-rollout-note').textContent, /November 26, 2026 scene/);
+  assert.equal(ctx.$('#overview-evidence').getAttribute('href'), 'assets/overview/task001-astra-evidence.json');
+  ctx.window.close();
+});
+
+test('the archived shared desk links to the current pair only while Task 1 is selected', async () => {
+  const ctx = await boot({ examples: shippedExamples });
+  selectRollout(ctx, 1);
+  const link = ctx.$('#rollout-recording-note a[href="#overview"]');
+  assert.equal(link.textContent, 'View the current Task 1 demos');
+  assert.ok(ctx.$(link.getAttribute('href')));
+  assert.ok(ctx.$('#rollout-recording-note a[href$="data/rollout-provenance.json"]'));
+  selectRollout(ctx, 18);
+  assert.equal(ctx.$('#rollout-recording-note a[href="#overview"]'), null);
   ctx.window.close();
 });
 

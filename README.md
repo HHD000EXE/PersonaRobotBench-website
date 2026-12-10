@@ -167,6 +167,8 @@ exporter refuses to overwrite this complete preview catalog.
 
 Normal website edits and deployments do not need the private benchmark checkout.
 
+The Task 1 overview shows two selected Astra High executions on the November 26 release. The policy receives the target preferences. The [demo record](assets/overview/task001-astra-evidence.json) gives the trial limits, native results and media hashes. The rollout gallery retains its historical recordings.
+
 The overview figure is rendered from `CVPR 2027/figures/Figure1_PersonaRobotBench.pdf`
 in the paper repository (`pdftoppm -r 300`, then WebP quality 92). The earlier
 `assets/persona-concept.svg` and `persona-concept-mobile.svg` remain only as
