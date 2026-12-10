@@ -187,7 +187,7 @@ test('all 100 task cards and dialogs use their own initial scene preview', async
     ctx.$('.dialog-close').click();
   }
   assert.equal(imagePaths.size, 100);
-  assert.match(ctx.$('.task-footer p').textContent, /starting scene captured for the October 25 catalog/);
+  assert.match(ctx.$('.task-footer p').textContent, /starting scene from the November 26 release/);
   ctx.window.close();
 });
 

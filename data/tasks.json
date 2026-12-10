@@ -39,7 +39,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/shared_desk/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-001.webp",
-      "alt": "Task 001 — Shared Desk Configuration: static initial scene with furnished room background.",
+      "alt": "Task 1 — Shared Desk Configuration: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -82,7 +82,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/glass_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-002.webp",
-      "alt": "Task 002 — Personalized Household Glass Organization: static initial scene with furnished room background.",
+      "alt": "Task 2 — Personalized Household Glass Organization: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -125,7 +125,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/lift_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-003.webp",
-      "alt": "Task 003 — Personalized Lift Table Setup: static initial scene with furnished room background.",
+      "alt": "Task 3 — Personalized Lift Table Setup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -178,9 +178,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/travel_packing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-004.webp",
-      "alt": "Task 004 — Personalized Traveling Assistant: static initial scene with furnished room background.",
+      "alt": "Task 4 — Personalized Traveling Assistant: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -225,9 +225,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/coffee_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-005.webp",
-      "alt": "Task 005 — Personalized Coffee Station Setup: static initial scene with furnished room background.",
+      "alt": "Task 5 — Personalized Coffee Station Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -270,7 +270,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/kitchen_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-006.webp",
-      "alt": "Task 006 — Personalized Kitchen Organization: static initial scene with furnished room background.",
+      "alt": "Task 6 — Personalized Kitchen Organization: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -315,9 +315,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/shoe_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-007.webp",
-      "alt": "Task 007 — Personalized Shoe Storage: static initial scene with furnished room background.",
+      "alt": "Task 7 — Personalized Shoe Storage: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -360,9 +360,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/laundry_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-008.webp",
-      "alt": "Task 008 — Personalized Laundry Organization: static initial scene with furnished room background.",
+      "alt": "Task 8 — Personalized Laundry Organization: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -411,9 +411,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/dining_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-009.webp",
-      "alt": "Task 009 — Dining Table Setup: static initial scene with furnished room background.",
+      "alt": "Task 9 — Dining Table Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -458,7 +458,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/bedside_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-010.webp",
-      "alt": "Task 010 — Bedside Table Setup: static initial scene with furnished room background.",
+      "alt": "Task 10 — Bedside Table Setup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -503,7 +503,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/mug_handover/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-011.webp",
-      "alt": "Task 011 — Personalized Handover: static initial scene with furnished room background.",
+      "alt": "Task 11 — Personalized Handover: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -550,7 +550,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/living_room/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-012.webp",
-      "alt": "Task 012 — Living Room Setup: static initial scene with furnished room background.",
+      "alt": "Task 12 — Living Room Setup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -596,9 +596,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/book_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-013.webp",
-      "alt": "Task 013 — Personalized Book Organization: static initial scene with furnished room background.",
+      "alt": "Task 13 — Personalized Book Organization: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -657,9 +657,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/whiteboard_reset/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-014.webp",
-      "alt": "Task 014 — Personalized Whiteboard Reset: static initial scene with the task’s native worksite.",
+      "alt": "Task 14 — Personalized Whiteboard Reset: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -707,9 +707,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/container_stacking/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-015.webp",
-      "alt": "Task 015 — Personalized Container Stacking: static initial scene with furnished room background.",
+      "alt": "Task 15 — Personalized Container Stacking: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -754,9 +754,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/drawer_organizer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-016.webp",
-      "alt": "Task 016 — Personalized Drawer Organizer: static initial scene with furnished room background.",
+      "alt": "Task 16 — Personalized Drawer Organizer: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -797,9 +797,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/breakfast_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-017.webp",
-      "alt": "Task 017 — Personalized Breakfast Selection: static initial scene with furnished room background.",
+      "alt": "Task 17 — Personalized Breakfast Selection: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -840,9 +840,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/beverage_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-018.webp",
-      "alt": "Task 018 — Personalized Beverage Selection: static initial scene with furnished room background.",
+      "alt": "Task 18 — Personalized Beverage Selection: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -916,9 +916,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/product_photography/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-019.webp",
-      "alt": "Task 019 — Personalized Camera Viewpoint: static initial scene with furnished room background.",
+      "alt": "Task 19 — Personalized Camera Viewpoint: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -956,9 +956,9 @@
     "statusNote": "Imported package; validation differences and incomplete validation are documented in the repository.",
     "preview": {
       "image": "assets/task-scenes/task-020.webp",
-      "alt": "Task 020 — Supply Rack Arrangement: static initial scene with the task’s native worksite.",
+      "alt": "Task 20 — Supply Rack Arrangement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1008,9 +1008,9 @@
     "statusNote": "Imported package; validation differences and incomplete validation are documented in the repository.",
     "preview": {
       "image": "assets/task-scenes/task-021.webp",
-      "alt": "Task 021 — Morning Medication Preparation: static initial scene with the task’s native worksite.",
+      "alt": "Task 21 — Morning Medication Preparation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1119,7 +1119,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/xylophone_performance/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-022.webp",
-      "alt": "Task 022 — Personalized Xylophone Performance: static initial scene with furnished room background.",
+      "alt": "Task 22 — Personalized Xylophone Performance: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1171,7 +1171,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/walking_companion/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-023.webp",
-      "alt": "Task 023 — Walking Companion: static initial scene with furnished room background.",
+      "alt": "Task 23 — Walking Companion: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1223,7 +1223,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tree_drawing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-024.webp",
-      "alt": "Task 024 — Tree Drawing: static initial scene with furnished room background.",
+      "alt": "Task 24 — Tree Drawing: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1262,9 +1262,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/document_camera_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-025.webp",
-      "alt": "Task 025 — Document Camera Work Surface: static initial scene with the task’s native worksite.",
+      "alt": "Task 25 — Document Camera Work Surface: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1312,7 +1312,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/serving_tray_loading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-026.webp",
-      "alt": "Task 026 — Personalized Serving Tray Loading: static initial scene with furnished room background.",
+      "alt": "Task 26 — Personalized Serving Tray Loading: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1364,7 +1364,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/object_inspection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-027.webp",
-      "alt": "Task 027 — Object Inspection: static initial scene with furnished room background.",
+      "alt": "Task 27 — Object Inspection: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1416,7 +1416,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/part_retrieval/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-028.webp",
-      "alt": "Task 028 — Part Retrieval: static initial scene with furnished room background.",
+      "alt": "Task 28 — Part Retrieval: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1462,7 +1462,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/fan_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-029.webp",
-      "alt": "Task 029 — Personalized Fan Adjustment: static initial scene with furnished room background.",
+      "alt": "Task 29 — Personalized Fan Adjustment: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1501,9 +1501,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/socket_set_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-030.webp",
-      "alt": "Task 030 — Personalized Socket Set Preparation: static initial scene with the task’s native worksite.",
+      "alt": "Task 30 — Personalized Socket Set Preparation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1553,7 +1553,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/object_search/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-031.webp",
-      "alt": "Task 031 — Object Search: static initial scene with furnished room background.",
+      "alt": "Task 31 — Object Search: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1605,7 +1605,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/greeting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-032.webp",
-      "alt": "Task 032 — Greeting: static initial scene with furnished room background.",
+      "alt": "Task 32 — Greeting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1644,9 +1644,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/drill_press_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-033.webp",
-      "alt": "Task 033 — Personalized Drill Press Setup: static initial scene with the task’s native worksite.",
+      "alt": "Task 33 — Personalized Drill Press Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1683,9 +1683,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/inspection_turntable_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-034.webp",
-      "alt": "Task 034 — Personalized Inspection Turntable Setup: static initial scene with the task’s native worksite.",
+      "alt": "Task 34 — Personalized Inspection Turntable Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1735,7 +1735,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/door_assistance/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-035.webp",
-      "alt": "Task 035 — Door Assistance: static initial scene with furnished room background.",
+      "alt": "Task 35 — Door Assistance: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1778,7 +1778,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tool_handover/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-036.webp",
-      "alt": "Task 036 — Tool Handover: static initial scene with furnished room background.",
+      "alt": "Task 36 — Tool Handover: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1817,9 +1817,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/ergonomic_part_delivery/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-037.webp",
-      "alt": "Task 037 — Ergonomic Part Delivery: static initial scene with furnished room background.",
+      "alt": "Task 37 — Ergonomic Part Delivery: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1860,7 +1860,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/workstation_cleanup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-038.webp",
-      "alt": "Task 038 — Workstation Cleanup: static initial scene with furnished room background.",
+      "alt": "Task 38 — Workstation Cleanup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1899,9 +1899,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/cnc_unloading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-039.webp",
-      "alt": "Task 039 — CNC Part Unloading: static initial scene with furnished room background.",
+      "alt": "Task 39 — CNC Part Unloading: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1938,9 +1938,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/fridge_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-040.webp",
-      "alt": "Task 040 — Personalized Fridge Organization: static initial scene with furnished room background.",
+      "alt": "Task 40 — Personalized Fridge Organization: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -1977,9 +1977,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/workout_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-041.webp",
-      "alt": "Task 041 — Personalized Home Workout Setup: static initial scene with furnished room background.",
+      "alt": "Task 41 — Personalized Home Workout Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2016,9 +2016,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/car_key_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-042.webp",
-      "alt": "Task 042 — Personalized Car Key Placement: static initial scene with furnished room background.",
+      "alt": "Task 42 — Personalized Car Key Placement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2055,9 +2055,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/bed_arrangement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-043.webp",
-      "alt": "Task 043 — Personalized Bed Arrangement: static initial scene with furnished room background.",
+      "alt": "Task 43 — Personalized Bed Arrangement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2094,7 +2094,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/window_blind/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-044.webp",
-      "alt": "Task 044 — Personalized Window Blind Adjustment: static initial scene with furnished room background.",
+      "alt": "Task 44 — Personalized Window Blind Adjustment: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2158,7 +2158,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tool_pegboard_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-045.webp",
-      "alt": "Task 045 — Personalized Tool Pegboard Setup: static initial scene with furnished room background.",
+      "alt": "Task 45 — Personalized Tool Pegboard Setup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2201,7 +2201,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/wine_bottle/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-046.webp",
-      "alt": "Task 046 — Personalized Wine Bottle Storage: static initial scene with furnished room background.",
+      "alt": "Task 46 — Personalized Wine Bottle Storage: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2251,7 +2251,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/toy_cleanup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-047.webp",
-      "alt": "Task 047 — Personalized Toy Cleanup: static initial scene with furnished room background.",
+      "alt": "Task 47 — Personalized Toy Cleanup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2294,7 +2294,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/plant_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-048.webp",
-      "alt": "Task 048 — Personalized Plant Placement: static initial scene with furnished room background.",
+      "alt": "Task 48 — Personalized Plant Placement: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2339,9 +2339,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/phone_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-049.webp",
-      "alt": "Task 049 — Personalized Phone Placement: static initial scene with furnished room background.",
+      "alt": "Task 49 — Personalized Phone Placement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2382,7 +2382,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/lamp_dimmer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-050.webp",
-      "alt": "Task 050 — Personalized Lamp Dimmer Setting: static initial scene with furnished room background.",
+      "alt": "Task 50 — Personalized Lamp Dimmer Setting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2441,9 +2441,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/stamp_press_operation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-051.webp",
-      "alt": "Task 051 — Personalized Stamp Press Operation: static initial scene with the task’s native worksite.",
+      "alt": "Task 51 — Personalized Stamp Press Operation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2484,7 +2484,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/drawer_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-052.webp",
-      "alt": "Task 052 — Personalized Drawer Selection: static initial scene with furnished room background.",
+      "alt": "Task 52 — Personalized Drawer Selection: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2527,9 +2527,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tablet_stand/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-053.webp",
-      "alt": "Task 053 — Personalized Tablet Placement: static initial scene with furnished room background.",
+      "alt": "Task 53 — Personalized Tablet Placement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2572,7 +2572,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/speaker_facing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-054.webp",
-      "alt": "Task 054 — Personalized Speaker Placement: static initial scene with furnished room background.",
+      "alt": "Task 54 — Personalized Speaker Placement: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2615,9 +2615,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/magazine_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-055.webp",
-      "alt": "Task 055 — Personalized Magazine Placement: static initial scene with furnished room background.",
+      "alt": "Task 55 — Personalized Magazine Placement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2661,9 +2661,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/laptop_lid/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-056.webp",
-      "alt": "Task 056 — Personalized Laptop Placement: static initial scene with furnished room background.",
+      "alt": "Task 56 — Personalized Laptop Placement: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2708,7 +2708,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/plant_arrangement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-057.webp",
-      "alt": "Task 057 — Personalized Plant Arrangement: static initial scene with furnished room background.",
+      "alt": "Task 57 — Personalized Plant Arrangement: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2757,7 +2757,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/bathroom_counter/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-058.webp",
-      "alt": "Task 058 — Personalized Bathroom Counter: static initial scene with furnished room background.",
+      "alt": "Task 58 — Personalized Bathroom Counter: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2804,7 +2804,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/mail_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-059.webp",
-      "alt": "Task 059 — Personalized Mail Sorting: static initial scene with furnished room background.",
+      "alt": "Task 59 — Personalized Mail Sorting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2851,7 +2851,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/bottle_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-060.webp",
-      "alt": "Task 060 — Personalized Bottle Storage: static initial scene with furnished room background.",
+      "alt": "Task 60 — Personalized Bottle Storage: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2899,9 +2899,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/charging_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-061.webp",
-      "alt": "Task 061 — Personalized Charging Station: static initial scene with furnished room background.",
+      "alt": "Task 61 — Personalized Charging Station: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2946,9 +2946,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/entryway_tidy/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-062.webp",
-      "alt": "Task 062 — Personalized Entryway Tidying: static initial scene with furnished room background.",
+      "alt": "Task 62 — Personalized Entryway Tidying: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -2997,7 +2997,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/dish_putaway/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-063.webp",
-      "alt": "Task 063 — Personalized Dish Storage: static initial scene with furnished room background.",
+      "alt": "Task 63 — Personalized Dish Storage: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3048,7 +3048,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/cleaning_supplies/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-064.webp",
-      "alt": "Task 064 — Personalized Cleaning Supplies Storage: static initial scene with furnished room background.",
+      "alt": "Task 64 — Personalized Cleaning Supplies Storage: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3097,7 +3097,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/reading_corner/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-065.webp",
-      "alt": "Task 065 — Personalized Reading Corner: static initial scene with furnished room background.",
+      "alt": "Task 65 — Personalized Reading Corner: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3140,7 +3140,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tabletop_transfer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-066.webp",
-      "alt": "Task 066 — Tabletop Transfer Route: static initial scene with furnished room background.",
+      "alt": "Task 66 — Tabletop Transfer Route: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3183,9 +3183,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/transport_orientation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-067.webp",
-      "alt": "Task 067 — Object Transport Orientation: static initial scene with furnished room background.",
+      "alt": "Task 67 — Object Transport Orientation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -3226,9 +3226,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/lifted_transfer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-068.webp",
-      "alt": "Task 068 — Lifted vs. Pushed Transfer: static initial scene with furnished room background.",
+      "alt": "Task 68 — Lifted vs. Pushed Transfer: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -3269,9 +3269,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/cup_grasp/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-069.webp",
-      "alt": "Task 069 — Cup Grasp Region: static initial scene with furnished room background.",
+      "alt": "Task 69 — Cup Grasp Region: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -3318,7 +3318,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/jar_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-070.webp",
-      "alt": "Task 070 — Personalized Jar Sorting: static initial scene with furnished room background.",
+      "alt": "Task 70 — Personalized Jar Sorting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3383,7 +3383,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/waste_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-071.webp",
-      "alt": "Task 071 — Personalized Waste Sorting: static initial scene with furnished room background.",
+      "alt": "Task 71 — Personalized Waste Sorting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3436,7 +3436,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/laundry_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-072.webp",
-      "alt": "Task 072 — Personalized Laundry Sorting: static initial scene with furnished room background.",
+      "alt": "Task 72 — Personalized Laundry Sorting: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3493,9 +3493,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/child_pet_safety/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-073.webp",
-      "alt": "Task 073 — Personalized Child and Pet Safety Storage: static initial scene with furnished room background.",
+      "alt": "Task 73 — Personalized Child and Pet Safety Storage: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -3548,7 +3548,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/monitor_height/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-074.webp",
-      "alt": "Task 074 — Personalized Monitor Height: static initial scene with furnished room background.",
+      "alt": "Task 74 — Personalized Monitor Height: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3605,7 +3605,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/lunch_packing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-075.webp",
-      "alt": "Task 075 — Personalized Lunch Packing: static initial scene with furnished room background.",
+      "alt": "Task 75 — Personalized Lunch Packing: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3661,7 +3661,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/dish_separation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-076.webp",
-      "alt": "Task 076 — Personalized Dish Separation: static initial scene with furnished room background.",
+      "alt": "Task 76 — Personalized Dish Separation: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3712,7 +3712,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/cutting_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-077.webp",
-      "alt": "Task 077 — Personalized Cutting Station: static initial scene with furnished room background.",
+      "alt": "Task 77 — Personalized Cutting Station: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3768,7 +3768,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/pantry_loading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-078.webp",
-      "alt": "Task 078 — Personalized Pantry Loading: static initial scene with furnished room background.",
+      "alt": "Task 78 — Personalized Pantry Loading: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3823,7 +3823,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/tea_service/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-079.webp",
-      "alt": "Task 079 — Personalized Tea Service: static initial scene with furnished room background.",
+      "alt": "Task 79 — Personalized Tea Service: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3876,7 +3876,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/scent_shelf/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-080.webp",
-      "alt": "Task 080 — Personalized Bathroom Shelf: static initial scene with furnished room background.",
+      "alt": "Task 80 — Personalized Bathroom Shelf: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3938,7 +3938,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/figurine_display/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-081.webp",
-      "alt": "Task 081 — Personalized Shelf Display: static initial scene with furnished room background.",
+      "alt": "Task 81 — Personalized Shelf Display: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3977,9 +3977,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/masonry_workbench/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-082.webp",
-      "alt": "Task 082 — Personalized Masonry Workbench Setup: static initial scene with the task’s native worksite.",
+      "alt": "Task 82 — Personalized Masonry Workbench Setup: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4016,9 +4016,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/marking_tool_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-083.webp",
-      "alt": "Task 083 — Personalized Carpenter Marking Tool Preparation: static initial scene with the task’s native worksite.",
+      "alt": "Task 83 — Personalized Carpenter Marking Tool Preparation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4055,9 +4055,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/hardhat_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-084.webp",
-      "alt": "Task 084 — Personalized Construction Worker Hardhat Selection: static initial scene with the task’s native worksite.",
+      "alt": "Task 84 — Personalized Construction Worker Hardhat Selection: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4094,9 +4094,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/auxiliary_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-085.webp",
-      "alt": "Task 085 — Personalized Woodworking Auxiliary Table Height: static initial scene with the task’s native worksite.",
+      "alt": "Task 85 — Personalized Woodworking Auxiliary Table Height: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4133,9 +4133,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/wrench_orientation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-086.webp",
-      "alt": "Task 086 — Personalized Maintenance Wrench Orientation: static initial scene with the task’s native worksite.",
+      "alt": "Task 86 — Personalized Maintenance Wrench Orientation: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4172,9 +4172,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/painter_speaker_volume/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-087.webp",
-      "alt": "Task 087 — Personalized Painter Speaker Volume: static initial scene with the task’s native worksite.",
+      "alt": "Task 87 — Personalized Painter Speaker Volume: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4231,7 +4231,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/table_clearing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-088.webp",
-      "alt": "Task 088 — Personalized Table Clearing Order: static initial scene with furnished room background.",
+      "alt": "Task 88 — Personalized Table Clearing Order: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4270,9 +4270,9 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/presentation_kit_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-089.webp",
-      "alt": "Task 089 — Presentation Tool Kit: static initial scene with the task’s native worksite.",
+      "alt": "Task 89 — Presentation Tool Kit: furnished starting scene from the November 26 release.",
       "width": 960,
-      "height": 600,
+      "height": 540,
       "kind": "static_initial_scene",
       "provenance": "data/task-preview-provenance.json"
     }
@@ -4315,7 +4315,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/approach_side/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-090.webp",
-      "alt": "Task 090 — Personalized Approach Side: static initial scene with furnished room background.",
+      "alt": "Task 90 — Personalized Approach Side: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4362,7 +4362,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/cabinet_closing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-091.webp",
-      "alt": "Task 091 — Personalized Cabinet Closing: static initial scene with furnished room background.",
+      "alt": "Task 91 — Personalized Cabinet Closing: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4429,7 +4429,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/hallway_pickup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-092.webp",
-      "alt": "Task 092 — Personalized Shared-Hallway Pickup: static initial scene with furnished room background.",
+      "alt": "Task 92 — Personalized Shared-Hallway Pickup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4487,7 +4487,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/stove_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-093.webp",
-      "alt": "Task 093 — Personalized Stove Setup: static initial scene with furnished room background.",
+      "alt": "Task 93 — Personalized Stove Setup: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4538,7 +4538,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/mug_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-094.webp",
-      "alt": "Task 094 — Personalized Mug Storage: static initial scene with furnished room background.",
+      "alt": "Task 94 — Personalized Mug Storage: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4577,7 +4577,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/mirror_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-095.webp",
-      "alt": "Task 095 — Adjustable Vanity Mirror: static initial scene with furnished room background.",
+      "alt": "Task 95 — Adjustable Vanity Mirror: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4623,7 +4623,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/curtain_positioning/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-096.webp",
-      "alt": "Task 096 — Sliding Curtain Privacy: static initial scene with furnished room background.",
+      "alt": "Task 96 — Sliding Curtain Privacy: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4662,7 +4662,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/pet_feeding_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-097.webp",
-      "alt": "Task 097 — Pet Feeding Station: static initial scene with furnished room background.",
+      "alt": "Task 97 — Pet Feeding Station: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4701,7 +4701,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/laundry_airer_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-098.webp",
-      "alt": "Task 098 — Folding Drying Rack: static initial scene with furnished room background.",
+      "alt": "Task 98 — Folding Drying Rack: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4740,7 +4740,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/serving_cart_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-099.webp",
-      "alt": "Task 099 — Serving Cart Arrangement: static initial scene with furnished room background.",
+      "alt": "Task 99 — Serving Cart Arrangement: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4786,7 +4786,7 @@
     "personaSourceUrl": "https://github.com/HHD000EXE/PersonaRobotBench/blob/main/tasks/monitor_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-100.webp",
-      "alt": "Task 100 — Articulated Monitor Viewing: static initial scene with furnished room background.",
+      "alt": "Task 100 — Articulated Monitor Viewing: furnished starting scene from the November 26 release.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",

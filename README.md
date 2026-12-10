@@ -8,7 +8,7 @@ The public research website for the **100-task / 217-persona** benchmark.
 The benchmark repositories are currently private. The public site does not link to their code or documentation.
 
 This public repository contains the website, its complete task catalog,
-100 task-specific scene previews, and the policy leaderboard. The previews and recorded episodes predate the November 26 update to all 100 rooms. The homepage
+100 task-specific scene previews, and the policy leaderboard. Task collection previews show the November 26 release scenes. Recorded episodes predate the room update. The homepage
 features 34 curated task rollout groups (71 persona videos), with Task 1 shown first.
 Thirty-nine featured Astra high videos use display-only walking animation along
 their unchanged recorded base paths; each affected player links the original evidence.
@@ -140,7 +140,7 @@ checks every entry's video and poster hashes. Import-script tests:
 | `tools/build_concept_figure.py` | Rebuild both concept figures from a symmetric grid and the shared Task 1 initial layout |
 | `app.js` | Search, category filters, task details, tabs and video playback |
 | `data/tasks.json` | All 100 task descriptions and 217 task-local persona cases |
-| `assets/task-scenes/` | One initial-scene preview per task from the October 25 snapshot |
+| `assets/task-scenes/` | One initial-scene preview per task from the November 26 release |
 | `data/task-preview-provenance.json` | Per-task source revision, scene layers, textures, renderer and image hashes |
 | `data/leaderboard.json` | Paper leaderboard points, policy settings, metric and coverage |
 | `data/leaderboard-results.json` | Downloadable result provenance and archived per-persona counts |
