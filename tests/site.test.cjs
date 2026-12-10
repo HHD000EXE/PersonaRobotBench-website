@@ -690,14 +690,17 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   assert.equal(buttons[0].getAttribute('aria-pressed'), 'true');
   assert.equal(player.hidden, false);
   assert.match(video.getAttribute('src'), /assets\/rollouts\/task001-A\.mp4$/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /Earlier task version.*Persona A/);
   assert.match(video.getAttribute('poster'), /assets\/rollouts\/task001-A\.webp$/);
   assert.equal(ctx.$('#scene-viewport').hidden, true);
   buttons[1].click();
   assert.match(video.getAttribute('src'), /assets\/rollouts\/task001-B\.mp4$/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /Earlier task version.*Persona B/);
   assert.equal(buttons[1].getAttribute('aria-pressed'), 'true');
   buttons[2].click();
   assert.equal(player.hidden, true);
   assert.equal(ctx.$('#scene-viewport').hidden, false);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /before the November 26, 2026 update/);
   ctx.window.close();
 });
 
@@ -1011,6 +1014,8 @@ test('the curated task rollout gallery omits withdrawn demos and private-reposit
   for (const example of shippedExamples) assert.equal(withdrawn.has(example.id), false);
   for (const key of rolloutChoices(ctx)) assert.equal(withdrawn.has(Number(key.split('-').at(-1))), false);
   assert.equal(ctx.$('#rollouts-title').textContent, 'Task rollout gallery');
+  assert.match(ctx.$('#rollouts-version-note').textContent, /before the November 26, 2026 scene and materials update/);
+  assert.match(ctx.$('#rollout-version').textContent, /Earlier task version/);
   assert.match(ctx.$('.hero-actions a').textContent, /Explore the task gallery/);
   assert.equal(ctx.$('.hero-actions a').getAttribute('href'), '#tasks');
   assert.equal(ctx.$('#evaluation'), null);

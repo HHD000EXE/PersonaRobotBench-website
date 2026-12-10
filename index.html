@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css?v=rollout-picker-20261209">
   <link rel="stylesheet" href="assets/v2d/section.css?v=20261119c">
-  <script src="app.js?v=rollout-picker-20261209" defer></script>
+  <script src="app.js?v=rollout-version-20261209" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
         <div class="overview-context">
           <div class="overview-environment" aria-label="Task 1 shared desk environment with optional 3D exploration">
             <div class="scene-frame"><div class="scene-viewport" id="scene-viewport"><img class="hero-scene" src="assets/hero-scene.webp" alt="Unitree G1 robot in an authored furnished simulation environment" fetchpriority="high" width="1600" height="900"><div id="scene-model-host"></div></div><div class="overview-player" id="overview-player" hidden><video id="overview-video" class="overview-video" controls playsinline preload="none" aria-label="Task 1 recorded persona rollout"></video></div><div class="scene-toolbar"><div class="overview-switch" id="overview-persona-switch" role="group" aria-label="Task 1 view"><button type="button" data-overview-view="A" aria-pressed="false">Persona A</button><button type="button" data-overview-view="B" aria-pressed="false">Persona B</button><button type="button" data-overview-view="scene" aria-pressed="true">Scene</button></div><div class="scene-view-buttons"><button id="scene-toggle" type="button" aria-pressed="false" aria-controls="scene-model-host"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Explore in 3D</span></button><button id="scene-reset" type="button" disabled>Reset view</button><a class="scene-model-link" href="assets/models/shared-desk.provenance.json" target="_blank" rel="noopener">Model details</a></div><span id="scene-status" role="status">3D view · about 10 MB</span></div></div>
-            <p class="overview-rollout-note" id="overview-rollout-note" role="status">Task 1 before the November scene update. Choose a persona to watch the recorded rollout.</p>
+            <p class="overview-rollout-note" id="overview-rollout-note" role="status">Task 1 preview and rollouts use a task version from before the November 26, 2026 update.</p>
           </div>
           <div class="overview-context-copy">
             <p class="environment-label">Task 1 · Shared physical environment</p>
@@ -93,15 +93,15 @@
       <noscript><p>Enable JavaScript to view the policy leaderboard.</p></noscript>
     </section>
     <section id="tasks" class="task-section section-pad" aria-labelledby="tasks-title"><div class="wrap">
-      <div class="section-heading"><div><h2 id="tasks-title">Task collection</h2><p>Explore the furnished starting scenes from the November 26 release. All 100 tasks passed the static audit and physics rest check.</p></div></div>
+      <div class="section-heading"><div><h2 id="tasks-title">Task collection</h2><p>Explore the furnished starting scenes and updated materials from the November 26, 2026 release. All 100 tasks passed the static audit and physics rest check.</p></div></div>
       <div class="task-controls"><div class="filter-tabs" role="group" aria-label="Filter task category"><button class="filter-tab active" type="button" data-filter="All" aria-pressed="true">All tasks <span>100</span></button><button class="filter-tab" type="button" data-filter="Household" aria-pressed="false">Household</button><button class="filter-tab" type="button" data-filter="Workspace" aria-pressed="false">Workspace</button><button class="filter-tab" type="button" data-filter="Food & dining" aria-pressed="false">Food & dining</button><button class="filter-tab" type="button" data-filter="Assistance" aria-pressed="false">Assistance</button><button class="filter-tab" type="button" data-filter="Manipulation" aria-pressed="false">Manipulation</button><button class="filter-tab" type="button" data-filter="Social & creative" aria-pressed="false">Social & creative</button></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="task-search" type="search" placeholder="Search tasks or IDs…" autocomplete="off" aria-label="Search tasks by name or ID"><kbd>/</kbd></label></div>
       <div class="task-results-meta"><p id="task-count" aria-live="polite">Loading the task catalog…</p></div>
       <div id="task-grid" class="task-grid" aria-live="polite"><p class="loading-state">Loading task environments…</p></div>
       <div class="task-footer"><p>Each image shows the starting scene from the November 26 release.</p><button id="show-more" class="button button-outline" type="button" hidden>Show more tasks <span aria-hidden="true">↓</span></button></div>
       <noscript><p>Enable JavaScript to browse the 100 tasks, filter categories and view persona details.</p></noscript>
     </div></section>
-    <section id="rollouts" class="rollout-section section-pad wrap" aria-labelledby="rollouts-title">
-      <div class="section-heading"><div><h2 id="rollouts-title">Task rollout gallery</h2><p>Choose a policy and a task to compare the recorded personas.</p></div></div>
+    <section id="rollouts" class="rollout-section section-pad wrap" aria-labelledby="rollouts-title" aria-describedby="rollouts-version-note">
+      <div class="section-heading"><div><h2 id="rollouts-title">Task rollout gallery</h2><p id="rollouts-version-note">All videos in this gallery were recorded on task versions from before the November 26, 2026 scene and materials update.</p></div></div>
       <div class="rollout-controls">
         <fieldset class="rollout-model-control">
           <legend>Policy</legend>
@@ -115,11 +115,11 @@
         <p id="rollout-filter-status" class="rollout-filter-status" role="status" hidden></p>
         <p id="rollout-gemini-status" class="rollout-filter-status" role="status" hidden>Gemini 4 recordings are temporarily unavailable.</p>
       </div>
-      <article id="rollout-panel" class="rollout-panel" aria-labelledby="rollout-id">
+      <article id="rollout-panel" class="rollout-panel" aria-labelledby="rollout-id" aria-describedby="rollout-version">
         <div class="rollout-info">
           <div class="rollout-heading"><h3 id="rollout-id">Task 001 · Shared desk</h3><button id="rollout-task-details" type="button" hidden>Task details</button></div>
           <p id="rollout-instruction">“Set up my desk for work.”</p>
-          <p class="rollout-meta"><span id="rollout-model"></span><span>Recorded before the November 26 scene update</span></p>
+          <p class="rollout-meta"><span id="rollout-model"></span><span id="rollout-version">Earlier task version · before Nov 26, 2026</span></p>
           <p class="video-status small-label">Loading task rollouts…</p>
         </div>
         <div id="rollout-sync" class="rollout-sync" hidden></div>

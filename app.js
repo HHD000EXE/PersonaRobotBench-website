@@ -580,6 +580,7 @@
     const status = $("#scene-status");
     const example = state.examples.find((item) => item.id === 1);
     if (!group || !player || !video || !viewport || !example) return;
+    const sceneNote = note?.textContent;
     const personas = new Map(example.personas.map((persona) => [persona.id, persona]));
     const buttons = $$("[data-overview-view]", group);
     const show = (view) => {
@@ -594,7 +595,7 @@
         if (controls) controls.hidden = false;
         if (status) status.textContent = viewport.classList.contains("is-3d") ? "Drag to orbit · scroll / pinch to zoom" : "Static scene preview";
         if (note) note.textContent = view === "scene"
-          ? "Task 1 before the November scene update. Choose a persona to watch the recorded rollout."
+          ? sceneNote
           : "That persona recording is not available yet.";
         return;
       }
@@ -607,7 +608,7 @@
       viewport.hidden = true;
       if (controls) controls.hidden = true;
       if (status) status.textContent = "Recorded rollout · Task 1 · Persona " + view;
-      if (note) note.textContent = "Persona " + view + " — " + (persona.description || "");
+      if (note) note.textContent = "Earlier task version (before Nov 26, 2026) · Persona " + view + " — " + (persona.description || "");
     };
     group.addEventListener("click", (event) => {
       const button = event.target.closest("[data-overview-view]");
