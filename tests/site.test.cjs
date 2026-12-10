@@ -176,12 +176,16 @@ test('all 100 task cards and dialogs use their own initial scene preview', async
     assert.ok(task.preview?.image, 'Task ' + task.id + ' lacks a preview');
     assert.ok(task.preview.alt, 'Task ' + task.id + ' lacks scene alt text');
     assert.match(task.preview.image, /^assets\/task-scenes\/task-\d{3}\.webp$/);
-    assert.equal(button.querySelector('img').src, 'https://benchmark.test/' + task.preview.image);
+    const previewUrl = new URL(task.preview.image, 'https://benchmark.test/');
+    assert.match(task.preview.revision, /^[0-9a-f]{12}$/);
+    previewUrl.searchParams.set('v', task.preview.revision);
+    assert.equal(button.querySelector('img').src, previewUrl.href);
     assert.equal(button.querySelector('img').alt, task.preview.alt);
     assert.equal(button.querySelector('.task-preview-label'), null, 'cards carry no rollout-like badge');
     imagePaths.add(task.preview.image);
     button.click();
-    assert.equal(ctx.$('.dialog-cover img').src, 'https://benchmark.test/' + task.preview.image);
+    assert.equal(ctx.$('.dialog-cover img').src, previewUrl.href);
+    assert.match(ctx.$('.dialog-note').textContent, /November 26, 2026 release/);
     assert.equal(ctx.$('.dialog-cover img').alt, task.preview.alt);
     assertPublicGitHubLink(ctx);
     ctx.$('.dialog-close').click();

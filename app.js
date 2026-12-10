@@ -21,8 +21,14 @@
       return ["http:", "https:"].includes(url.protocol) ? url.href : null;
     } catch { return null; }
   };
-  const posterFor = (task) => safeUrl(task.preview?.image)
-    ?? safeUrl(state.examples.find((item) => item.id === task.id)?.poster);
+  function posterFor(task) {
+    const image = safeUrl(task.preview?.image);
+    if (!image) return safeUrl(state.examples.find((item) => item.id === task.id)?.poster);
+    if (!task.preview.revision) return image;
+    const url = new URL(image);
+    url.searchParams.set("v", task.preview.revision);
+    return url.href;
+  }
   const previewAltFor = (task) => task.preview?.alt ?? "Initial simulation scene for " + titleFor(task);
   const schematic = (id) => '<div class="task-schematic" aria-hidden="true"><span class="schematic-number">' + padded(id) + '</span><svg viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width=".8"><ellipse cx="110" cy="76" rx="91" ry="48"/><ellipse cx="110" cy="76" rx="48" ry="67" transform="rotate(35 110 76)"/><path d="M0 76h220M110 0v150" stroke-dasharray="3 5"/><circle cx="40" cy="46" r="5" fill="currentColor"/><circle cx="182" cy="104" r="5" fill="currentColor"/><circle cx="110" cy="76" r="13"/></svg></div>';
 
@@ -84,7 +90,7 @@
       '</span><h2 id="task-dialog-title">' + escape(titleFor(task)) + '</h2><p class="dialog-instruction">“' + escape(task.instruction) +
       '”</p><div class="dialog-personas">' + task.personas.map((persona) => '<div class="dialog-persona"><span class="mono small-label">PERSONA ' + escape(persona.id) +
         '</span><p>' + escape(persona.description) + '</p></div>').join("") +
-      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the initial scene from the October 25 catalog.' +
+      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the initial scene from the November 26, 2026 release.' +
       ([20, 21].includes(task.id) ? " This imported task has documented differences and incomplete validation; consult its package notes." : "") +
       '</p></div>';
     const dialog = $("#task-dialog");
