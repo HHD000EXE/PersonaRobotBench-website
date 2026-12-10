@@ -283,7 +283,7 @@ test('GitHub Pages project subpaths preserve catalog, image, font CSS, script an
   const ctx = await boot({ url: base, examples: filled });
   assert.equal(ctx.ready, true);
   assert.deepEqual(ctx.requests, [base + 'data/tasks.json', base + 'data/examples.json', base + 'data/leaderboard.json', base + 'data/gemini4-rollouts.json']);
-  assert.equal(ctx.$('.hero-scene').src, base + 'assets/hero-scene.webp');
+  assert.equal(ctx.$('.hero-scene').src, base + 'assets/hero-scene.webp?v=0f2a5169c3eb');
   assert.equal(ctx.$('link[href="assets/fonts/fonts.css"]').href, base + 'assets/fonts/fonts.css');
   const stylesheet = new URL(ctx.$('link[rel="stylesheet"][href^="styles.css"]').href);
   assert.equal(stylesheet.origin, new URL(base).origin);
@@ -482,13 +482,14 @@ test('3D scene loads only on request, switches to image and resets camera', asyn
   c.window.customElements.define('model-viewer', class extends c.window.HTMLElement {});
   c.$('#scene-toggle').click();
   const model = c.$('model-viewer');
-  assert.equal(model.getAttribute('src'), 'assets/models/shared-desk.glb');
+  assert.equal(model.getAttribute('src'), 'assets/models/shared-desk.glb?v=ddaab60183c5');
   model.dispatchEvent(new c.window.Event('load'));
   assert.equal(c.$('#scene-toggle').getAttribute('aria-pressed'), 'true');
   assert.equal(c.$('#scene-reset').disabled, false);
   model.setAttribute('camera-orbit', '90deg 70deg 3m');
   c.$('#scene-reset').click();
-  assert.equal(model.getAttribute('camera-orbit'), '25deg 70deg 4.1m');
+  assert.equal(model.getAttribute('camera-orbit'), '39.2deg 64.7deg 2.71m');
+  assert.equal(model.getAttribute('camera-target'), '0m 0.74m 0m');
   c.$('#scene-toggle').click();
   assert.equal(c.$('#scene-toggle').getAttribute('aria-pressed'), 'false');
   assert.equal(c.$('#scene-reset').disabled, true);
@@ -704,7 +705,7 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   buttons[2].click();
   assert.equal(player.hidden, true);
   assert.equal(ctx.$('#scene-viewport').hidden, false);
-  assert.match(ctx.$('#overview-rollout-note').textContent, /before the November 26, 2026 update/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /November 26, 2026 scene/);
   ctx.window.close();
 });
 

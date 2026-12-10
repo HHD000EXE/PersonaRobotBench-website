@@ -232,8 +232,8 @@ scroll or pinch to zoom, and select **Reset view** to restore the camera.
 without WebGL or if loading fails. The model and lighting load only on request.
 
 The initial USD scene is converted to glTF with original object transforms,
-source-derived PBR materials, compressed diffuse textures, baked ambient
-occlusion and the source HDR environment. It is a static visualization, not an
+source-derived PBR materials, embedded color and surface textures,
+and the source HDR environment. It is a static visualization, not an
 Isaac Sim execution or a task score. See `assets/models/README.md` and the
 provenance receipts for export limitations, source hashes and licenses.
 Google model-viewer 4.4.0 is bundled locally; the viewer requires no CDN.

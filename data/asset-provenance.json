@@ -145,24 +145,19 @@
     },
     {
       "asset": "assets/hero-scene.webp",
-      "source": "home_backgrounds/previews/4k/shared_desk_initial.jpg",
-      "sourceSha256": "74ded7cd52bb34cbdb890a5d87e0d0adc7360f57e56755e7758ec9458e585a81",
-      "sourceDimensions": [
-        3840,
-        2160
-      ],
-      "cropPixels": [
-        461,
-        324,
-        3686,
-        2138
-      ],
+      "source": "tasks/shared_desk/scenes/shared_desk_g1.usda",
+      "sourceSha256": "4a11130d48ee29a7b3b3b6a3d3f2b61dae54a6b48675439999fed105e49335bf",
+      "renderedImageSha256": "3c14a8dc8a8277db418a39010101a803aae3515b95c34c4e85ad988c6eab35a0",
+      "renderer": "HdStormRendererPlugin",
       "dimensions": [
-        1600,
-        900
+        960,
+        540
       ],
-      "bytes": 121908,
-      "role": "Static initial-scene render. Not a rollout or evidence of task completion."
+      "bytes": 88560,
+      "sha256": "0f2a5169c3eb9eac18d9ab9710929e33f453dcb2b5334faf03b6c570c83c8a10",
+      "provenance": "data/task-preview-provenance.json",
+      "taskId": 1,
+      "role": "Initial scene of the November 26, 2026 release."
     },
     {
       "asset": "assets/scene-bookshelf.webp",

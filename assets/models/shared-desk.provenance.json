@@ -1,44 +1,285 @@
 {
-  "sourceRepository": "HHD000EXE/PersonaRobotBench",
-  "sourceRevision": "26cc1ccc3fd97bbcb834b550af11af0d2b1284ff",
-  "entryLayer": "home_backgrounds/shared_desk_home_initial.usda",
-  "role": "Static initial-scene viewing adapter; not a simulation, trajectory, policy rollout or evidence of success.",
+  "sourceRepository": "MatrAIx-ai/PersonaRobotBench-release",
+  "sourceRevision": "a38c2925e04f179dd936de0d317f107e76753493",
+  "entryLayer": "tasks/shared_desk/scenes/shared_desk_g1.usda",
+  "role": "Static initial scene for web viewing. Unitree G1 and task objects retain the authored transforms.",
+  "supplementarySources": [
+    {
+      "repository": "HHD000EXE/PersonaRobotBench",
+      "revision": "e267a05dc680a9b1a89c8f504cf3477d53be2a74",
+      "paths": [
+        "home_backgrounds/textures/hd/wall_plaster_diff_2k.jpg",
+        "home_backgrounds/textures/hd/wall_plaster_nor_gl_2k.jpg",
+        "home_backgrounds/textures/hd/wall_plaster_rough_2k.jpg"
+      ]
+    }
+  ],
   "conversions": [
-    "Composed default USD pose, original object transforms retained",
-    "Z-up meters to glTF Y-up meters: (x,y,z) -> (x,z,-y)",
-    "Polygon fan triangulation; procedural primitives tessellated",
-    "Robot render meshes above 3000 triangles simplified by 80%; poses and transforms unchanged; not suitable for measurement",
-    "Diffuse textures resized to maximum 1024 pixels; MDL diffuse/metallic/roughness mapped to glTF PBR; no physics",
-    "24-sample deterministic static ambient-occlusion baked into COLOR_0; room faces subdivided without changing surface shape",
-    "Invisible, proxy, guide and collision geometry excluded; rendering ground plane omitted in favor of authored room floor"
+    "USD Z-up to glTF Y-up in meters.",
+    "Robot meshes larger than 3,000 triangles reduced by 80% for web display.",
+    "Material subsets, face-varying UVs, texture colors, normals, roughness and metallic channels mapped to glTF. Color textures downsampled to 768 px, auxiliary channels to 512 px.",
+    "Vendor MDL diffuse, metallic and roughness values mapped to glTF PBR. Physics, sensors and collision shapes excluded."
   ],
+  "robotCredit": "Unitree G1 from NVIDIA Isaac Sim, Unitree Robotics BSD-3-Clause; bundled notice in ../vendor/LICENSE.unitree.",
+  "modelCredits": [
+    {
+      "asset": "alarm_clock_01",
+      "source": "https://polyhaven.com/a/alarm_clock_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "binder_notebook",
+      "source": "https://polyhaven.com/a/binder_notebook",
+      "license": "CC0"
+    },
+    {
+      "asset": "book_encyclopedia_set_01",
+      "source": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "book_single_02",
+      "source": "https://polyhaven.com/a/book_single_02",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "cardboard_box_01",
+      "source": "https://polyhaven.com/a/cardboard_box_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "ceramic_vase_01",
+      "source": "https://polyhaven.com/a/ceramic_vase_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "classic_laptop",
+      "source": "https://polyhaven.com/a/classic_laptop",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "desk_lamp_arm_01",
+      "source": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "drawer_cabinet",
+      "source": "https://polyhaven.com/a/drawer_cabinet",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "fancy_picture_frame_01",
+      "source": "https://polyhaven.com/a/fancy_picture_frame_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "mouse_a",
+      "source": "https://sketchfab.com/3d-models/computer-mouse-4a6e2b1cf5d54ed5b97da093ed1e74a4",
+      "license": "CC BY 4.0",
+      "credit": "\"Computer mouse.\" by kubassa"
+    },
+    {
+      "asset": "mug_red",
+      "source": "https://sketchfab.com/3d-models/c89fa8b5390145488a28c41ec54ccc8d",
+      "license": "CC BY 4.0",
+      "credit": "\"Classic Red Coffee Mug\" by hungry_beagle"
+    },
+    {
+      "asset": "office_notepads",
+      "source": "https://polyhaven.com/a/office_notepads",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "planter_pot_clay",
+      "source": "https://polyhaven.com/a/planter_pot_clay",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "potted_plant_01",
+      "source": "https://polyhaven.com/a/potted_plant_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "standing_picture_frame_01",
+      "source": "https://polyhaven.com/a/standing_picture_frame_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "wicker_basket_02",
+      "source": "https://polyhaven.com/a/wicker_basket_02",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "wooden_display_shelves_01",
+      "source": "https://polyhaven.com/a/wooden_display_shelves_01",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "wooden_table_02",
+      "source": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0"
+    }
+  ],
+  "ambientLighting": "Poly Haven residential_garden CC0.",
   "geometryCounts": {
-    "Cube": 158,
-    "Sphere": 8,
-    "Cylinder": 3,
-    "Mesh": 60
+    "Mesh": 126,
+    "Cube": 85
   },
-  "boundsYUpMeters": [
-    [
-      -3.200000047683716,
-      -0.05000000037252903,
-      -2.0
-    ],
-    [
-      3.200000047683716,
-      2.7200000286102295,
-      3.0999999046325684
-    ]
-  ],
   "sourceTextures": {
-    "home_backgrounds/textures/hd/wood_floor_diff_4k.jpg": "366789dbb28a4d6b6a8d3dad51eb8930444d6aa26dce418624b12b5bf1d0c46b",
-    "home_backgrounds/textures/symmetrical_garden.jpg": "a9bf6d316aba398be8d1e53338f94f66793523243c6493ab51f9fc6e057ac5f2",
-    "home_backgrounds/textures/hd/kitchen_wood_diff_4k.jpg": "093337816adfc57c9d996460fb56aac77636a519bbdbf057194bfaf2825c80f7"
+    "home_backgrounds/models/alarm_clock_01/textures/alarm_clock_01_arm_1k.jpg": "99727eb8908dfea5aac2a2353af7ff60857e40c50b396d7efbe15df685fe4918",
+    "home_backgrounds/models/alarm_clock_01/textures/alarm_clock_01_diff_1k.jpg": "deb82094c2c1aa8cda0a0ce7192b193a81c5376743344503764abbcd2db19ac1",
+    "home_backgrounds/models/alarm_clock_01/textures/alarm_clock_01_nor_gl_1k.jpg": "a0a7b35de5712e23d06832e49516ec0e1170aa159eb60ec9b2af0b0df2102fa4",
+    "home_backgrounds/models/binder_notebook/textures/binder_notebook_arm_1k.jpg": "c0bc38cd13e5ada9552c3a9b60f88c36acf9e672011d97d066a6c0148f01898a",
+    "home_backgrounds/models/binder_notebook/textures/binder_notebook_diff_1k.jpg": "8591cce815138bd737c252dc12a4d9bf41bceb499ace7dbfef0725e64dadda2d",
+    "home_backgrounds/models/binder_notebook/textures/binder_notebook_nor_gl_1k.jpg": "24b18d9792c3816337d7d09b30aed400a887747ea6beb04b23612b6e1210a29e",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_cover_arm_1k.jpg": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_cover_diff_1k.jpg": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_paper_diff_1k.jpg": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d",
+    "home_backgrounds/models/book_encyclopedia_set_01/textures/book_encyclopedia_set_01_paper_roughness_1k.jpg": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_cover_arm_1k.jpg": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_cover_diff_1k.jpg": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_paper_diff_1k.jpg": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d",
+    "home_backgrounds/models/book_single_02/textures/book_encyclopedia_set_01_paper_roughness_1k.jpg": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+    "home_backgrounds/models/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg": "5db63828d0f904c6a8d9c83afc912260b2a27261c15a28d06360519384574d2b",
+    "home_backgrounds/models/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg": "122c7ba8c5935e289804a730b480677a4bffdf74a45c91970cba682df92e171c",
+    "home_backgrounds/models/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg": "d2d1f529a851966b65411b5094510dd9eba03cd5c0a89921f79325c377a8e8eb",
+    "home_backgrounds/models/ceramic_vase_01/textures/ceramic_vase_01_arm_1k.jpg": "121469880a7900513717685e9035dfc1b04613f85c778ab4e9dba98c1675d660",
+    "home_backgrounds/models/ceramic_vase_01/textures/ceramic_vase_01_diff_1k.jpg": "5f7d22178b74a59fe92aa0ccc958b897e2fb80df514eb28b97000097c0e71beb",
+    "home_backgrounds/models/ceramic_vase_01/textures/ceramic_vase_01_nor_gl_1k.jpg": "c35b59d15e0f08db44b0bc8a5870bc65ae781819e5abf0447996d0faf05b7722",
+    "home_backgrounds/models/classic_laptop/textures/classic_laptop_arm_1k.jpg": "e7d74932e0d40bf91fa9ef11f441cc94d9597b5c72721572b49b03109d0fe171",
+    "home_backgrounds/models/classic_laptop/textures/classic_laptop_diff_1k.jpg": "0b0d4a2a991f8ee45effdb0c038af7348c6c731bc9a251e09095abde6cd34974",
+    "home_backgrounds/models/classic_laptop/textures/classic_laptop_nor_gl_1k.jpg": "9e47604dc75d7ffe4f1e2265b76f9b5c4cb1c7e98d72e16e4656fecc44e5d1dd",
+    "home_backgrounds/models/desk_lamp_arm_01/textures/desk_lamp_arm_01_arm_1k.jpg": "206404c79fb7dcf8e2c4558c13544342f87d2190526231a1750c3c9adc256fbc",
+    "home_backgrounds/models/desk_lamp_arm_01/textures/desk_lamp_arm_01_diff_1k.jpg": "159eb178aba3271bd555cbe07ca36431d8af9a006f0b8e9d8c67030cbdc9e4d3",
+    "home_backgrounds/models/desk_lamp_arm_01/textures/desk_lamp_arm_01_nor_gl_1k.jpg": "feefedc3835ecef3634e97a24977451671f8f57747a023f48cd14c84bc73513a",
+    "home_backgrounds/models/drawer_cabinet/textures/drawer_cabinet_diff_1k.jpg": "0fe270409b54a5609662dda14afaa94af4bd3267dcd83dd824e05fa880d96efb",
+    "home_backgrounds/models/drawer_cabinet/textures/drawer_cabinet_metallic_1k.exr": "2f68ec52bd8070e2e73545b950245ec2f0fe097e7758a5062b3b3dd1489cc188",
+    "home_backgrounds/models/drawer_cabinet/textures/drawer_cabinet_nor_gl_1k.exr": "60981765f974ec117525a0e9b1ed909f1b9bab42ac714713e01995bf42ad95ed",
+    "home_backgrounds/models/drawer_cabinet/textures/drawer_cabinet_roughness_1k.jpg": "25c56295f4c261ab372c41d8ad0773f3cc2a43272b0f028722f1f72c47e220e7",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_diff_1k.jpg": "86619612e96004b3c8dd61a6e745edda46b8d1793d5a1fb8306abed11448ffd9",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_nor_gl_1k.jpg": "a77c51fc74606c177b79a1f2e5ebafde1e1d4f6ca851f3f39469afadae0e66ab",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_rough_1k.jpg": "58efa8c350534ef0161e37a6eeed480cab611c992deae9df5d64797cef5a269e",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_diff_1k.jpg": "e511bd3a45b6979d505a652bc21bbb7b0d1cffb9908c67d9b5cd0d77b732a1b1",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_nor_gl_1k.jpg": "b200c284bbdc9c16f6705b1f4c7bca2486898d83333f2e490d298c4422ee4b4a",
+    "home_backgrounds/models/fancy_picture_frame_01/textures/fancy_picture_frame_01_rough_1k.jpg": "a393111f86fa9ffb8fa09f26c7f72a2a519f4120e9a68ee462280444a8a6055f",
+    "home_backgrounds/models/mouse_a/textures/mouse_a_10.png": "68abb80453a776378a1b713eeca113e314f673cfce0a0d0b5d3d460b0b958f36",
+    "home_backgrounds/models/mouse_a/textures/mouse_a_13.png": "f17af6dbbb62a595fbfcf68266cda9c3f1f426d72d79e9789318f71e9ef49c86",
+    "home_backgrounds/models/mouse_a/textures/mouse_a_16.png": "f17af6dbbb62a595fbfcf68266cda9c3f1f426d72d79e9789318f71e9ef49c86",
+    "home_backgrounds/models/office_notepads/textures/office_notepads_arm_1k.jpg": "a4a1c7356075ab0de890ae7de0397a0b4c35f6dd7feacafe3a32e773b76c7e68",
+    "home_backgrounds/models/office_notepads/textures/office_notepads_diff_1k.jpg": "6cce5f76748a73954a9158904b6d26319f028f796166c140b3cbf0bbb7c62727",
+    "home_backgrounds/models/office_notepads/textures/office_notepads_nor_gl_1k.jpg": "d6be173e3c16755e3c163724b205114f0dc93ff2d6a746b819815f4100432018",
+    "home_backgrounds/models/planter_pot_clay/textures/planter_pot_clay_arm_1k.jpg": "68e9e509db4e330b48924c606d4a9a99b54e105c1fe1690ff2811a05d95a0def",
+    "home_backgrounds/models/planter_pot_clay/textures/planter_pot_clay_diff_1k.jpg": "4f2962fd238401e49fd400596fdccd1ee9e2cca9ed21e44bb924dca3076f524c",
+    "home_backgrounds/models/planter_pot_clay/textures/planter_pot_clay_nor_gl_1k.jpg": "25a564e55b247a94863b513853b1aeaad5c894dd78e92e1fd89e794b83b483c4",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.png": "83d339ea0c13609fff151afd778d5625bc42eacf5e60454eedabf0b571b0bbaf",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.png": "a5b928cdcbade2872edd19d239de6110e047e31113524ba8a931853b4f9a0916",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.png": "8b3332d70c9d955a108ef38077121588d30d9866a54c2992fe6a5d1c43e92124",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_pot_diff_1k.png": "db986d79c9af9d10463ba3c8400bfaa7d2271e0a94cd0607b07e29e7053be3a8",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.png": "70fdafbdede97cd1c811007002026ccc5ecbde74db1114ed4f90c75a2c4d78a9",
+    "home_backgrounds/models/potted_plant_01/textures/potted_plant_01_pot_rough_1k.png": "f4f4232fb21f7aa33caca8ee1fd7acedfc437c46d635b09f636c12b057759e6f",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_arm_1k.jpg": "1092eae6ea8c312fbb3acdd3ab90e80a83658b9a593ff8c8412151dbddac2250",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_diff_1k.jpg": "d65a41f6391563f3c5e35b66fb6a96949d166072d174406223412ac4dfb0c11e",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_nor_gl_1k.jpg": "2b1cabd85ed19872b1df2d509a8906fea80003925ae71e773b1fb0f6010ffbf0",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_rough_1k.jpg": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_diff_1k.jpg": "e9d1030940b00ed576cafd704f7fc44226a255ed8d2db5ef3b8fd02d5521a763",
+    "home_backgrounds/models/standing_picture_frame_01/textures/standing_picture_frame_01_nor_gl_1k.jpg": "75899a4f4bc80ec69383b148076c054fb1d61f0bf62a32bb913bc151f1d26f04",
+    "home_backgrounds/models/wicker_basket_02/textures/wicker_basket_02_arm_1k.jpg": "641013be798757f4bf2c82cf335b80db2b6d2b52f8fbf0b1f1e2e22196bc60ee",
+    "home_backgrounds/models/wicker_basket_02/textures/wicker_basket_02_diff_1k.jpg": "c03525c27579160bcd71054aa17796570a074ff4cdd560bfed3fb9770c9ba975",
+    "home_backgrounds/models/wicker_basket_02/textures/wicker_basket_02_nor_gl_1k.jpg": "d3de9d9ec34955ed866a819763eb323a0dee571f55b02f5b4c44b0fc34cf2376",
+    "home_backgrounds/models/wooden_display_shelves_01/textures/wooden_display_shelves_01_diff_1k.jpg": "cb57e90d9588ce81e58ff7300e89956a6a3c45119165b858d921a5a2439cbeaf",
+    "home_backgrounds/models/wooden_display_shelves_01/textures/wooden_display_shelves_01_metal_1k.exr": "e70e2824129e9fbe71dd5c062b264e8afffcfb9bf8d7ec2f03155f72c9853696",
+    "home_backgrounds/models/wooden_display_shelves_01/textures/wooden_display_shelves_01_nor_gl_1k.exr": "c9c6f41e11df586290d5dc634a598ea0fbfaa8dfca1c49a758a713bfa92535c8",
+    "home_backgrounds/models/wooden_display_shelves_01/textures/wooden_display_shelves_01_rough_1k.jpg": "2341ef9d1037caa8d2e0df2705c46bbf157b65361125e5440c6796cfdd55cbd2",
+    "home_backgrounds/models/wooden_table_02/textures/wooden_table_02_diff_1k.jpg": "2334ac3e23d69222322515d9bad066b4e90d7d81989fe231b8fb12f39179ad9e",
+    "home_backgrounds/models/wooden_table_02/textures/wooden_table_02_metal_1k.exr": "70a893aa3d6f05c3b3773fd67285b3c8984de35e362996eee558e8571a0356f3",
+    "home_backgrounds/models/wooden_table_02/textures/wooden_table_02_nor_gl_1k.exr": "2b31851b6735db2df61c57076c4dea3f43daf73d1828d762dd792d85ea52efb8",
+    "home_backgrounds/models/wooden_table_02/textures/wooden_table_02_rough_1k.jpg": "57de446aa8804fd2ea1308bf2a082edcb9ae2a657470cf5e6997952b6b79f686",
+    "home_backgrounds/textures/hd/wall_plaster_diff_2k.jpg": "463a46f9d5be169537d1071f6a2f7bd94c00931e707d2972246b24695ed63796",
+    "home_backgrounds/textures/hd/wall_plaster_nor_gl_2k.jpg": "7f5cbecd6766f44034f3b78b4addb1559e12bdd5a77501bd418a736609e7cedc",
+    "home_backgrounds/textures/hd/wall_plaster_rough_2k.jpg": "a76e2307d8ec47d1be1d4710851fc4545db7aecfa176333738a6756358b64767",
+    "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+    "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
   },
   "sourceLayers": [
     {
-      "path": "home_backgrounds/shared_desk_home_initial.usda",
-      "sha256": "69332d911a7c1aa608d9b681896db079c9eb78747b8517328b070edb0517f2a4"
+      "path": "home_backgrounds/models/alarm_clock_01/alarm_clock_01.usdc",
+      "sha256": "ac6b4a79d8777f73ec7583ef320c03e9d94e5750869cce5d812151f62f8fda36"
+    },
+    {
+      "path": "home_backgrounds/models/binder_notebook/binder_notebook.usdc",
+      "sha256": "c9b6e42328ca20be190e3527497dded889061d81fb52f44d7cd7ded96ce64a8c"
+    },
+    {
+      "path": "home_backgrounds/models/book_encyclopedia_set_01/book_encyclopedia_set_01.usdc",
+      "sha256": "8b2c58261056ed7d0729a54c4f205f29cc1e4e80d3c66f1fe8916412c3ed4c95"
+    },
+    {
+      "path": "home_backgrounds/models/book_single_02/book_single_02.usdc",
+      "sha256": "196b807ebf0312a35c32e81b83db6fec16f61ca802a31b823ae0dd4159184d8c"
+    },
+    {
+      "path": "home_backgrounds/models/cardboard_box_01/cardboard_box_01.usdc",
+      "sha256": "da1127c9aa2d88103ade5a94c2585553beb691c29cc6a3d96c0dbb84cf2c50e5"
+    },
+    {
+      "path": "home_backgrounds/models/ceramic_vase_01/ceramic_vase_01.usdc",
+      "sha256": "df172c2a7152e5a6e7c516c56aed385c9df935324e284d4a5df79fab9f0357ca"
+    },
+    {
+      "path": "home_backgrounds/models/classic_laptop/classic_laptop.usdc",
+      "sha256": "e84a761502822f5612ff4d6daca27600b32460e0e34c9bc39530ddd9645b800b"
+    },
+    {
+      "path": "home_backgrounds/models/desk_lamp_arm_01/desk_lamp_arm_01.usdc",
+      "sha256": "4ed73ea708ca6412b4b7f3beb6b9cb242b6d2172ef5097ffab3845e59642e2f9"
+    },
+    {
+      "path": "home_backgrounds/models/drawer_cabinet/drawer_cabinet.usdc",
+      "sha256": "89c9667d311eef70be1ef7499924f97d55ee405885876c442b893e0c6ec15512"
+    },
+    {
+      "path": "home_backgrounds/models/fancy_picture_frame_01/fancy_picture_frame_01.usdc",
+      "sha256": "3c8d49c3300ed2790eea5595e69726bccba79c5f729a7ca4421ff3d725895813"
+    },
+    {
+      "path": "home_backgrounds/models/mouse_a/mouse_a.usdc",
+      "sha256": "884522a7edf50d062af2dea4ae3a53d011e74b124dfe64ee69c1794d660e7c7d"
+    },
+    {
+      "path": "home_backgrounds/models/mug_red/mug_red.usdc",
+      "sha256": "5c65763befcb3b29f90e920ed55911ff4c2668c1a2643d3f7016152ab6600bda"
+    },
+    {
+      "path": "home_backgrounds/models/office_notepads/office_notepads.usdc",
+      "sha256": "854d1b99e90e28a52c5fd659f6527f344aadffb0c387b76e36c3300e9dd6ec4e"
+    },
+    {
+      "path": "home_backgrounds/models/planter_pot_clay/planter_pot_clay.usdc",
+      "sha256": "fe2c935bf7b47261a58a7d07c36f4aa8a652f181983f78bc448579b45b86d050"
+    },
+    {
+      "path": "home_backgrounds/models/potted_plant_01/potted_plant_01.usdc",
+      "sha256": "edb8c1cf06aceabbfdb3da77975e2b2e3e83fe0c65b205c32b30b1322c2ec818"
+    },
+    {
+      "path": "home_backgrounds/models/standing_picture_frame_01/standing_picture_frame_01.usdc",
+      "sha256": "5b1a08e4a8cacd223e02d7316972f63e963a8c0e95bd2c3596086271e3762919"
+    },
+    {
+      "path": "home_backgrounds/models/wicker_basket_02/wicker_basket_02.usdc",
+      "sha256": "f6bcb9ffa18cce760cbc84f6d7b05c0a7b9e71f35b61a8e5fdd87d64299074b7"
+    },
+    {
+      "path": "home_backgrounds/models/wooden_display_shelves_01/wooden_display_shelves_01.usdc",
+      "sha256": "f6ab78f934765d0c9d85082dca9356535e1e99654130a6b9accbe73b878e9160"
+    },
+    {
+      "path": "home_backgrounds/models/wooden_table_02/wooden_table_02.usdc",
+      "sha256": "73bde5573c2e0b68248599ab6e7bfeedc621d83cbb3c54e3584cb288647f3529"
     },
     {
       "path": "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd",
@@ -93,14 +334,41 @@
       "sha256": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff"
     },
     {
+      "path": "tasks/shared_desk/scenes/context_room.usda",
+      "sha256": "a63da130e8d6346adf55b180cab7f18771a4e4adc5787583f989335c427b0311"
+    },
+    {
       "path": "tasks/shared_desk/scenes/shared_desk.usda",
-      "sha256": "7a8e54ac76678c7181e6a5ab4dfc4eb7c26141219726590f88932de88131c95c"
+      "sha256": "411d6a98673a477873757af9e6c9b0f26f1e51da66d34ad0fe0ce9a229ed760a"
     },
     {
       "path": "tasks/shared_desk/scenes/shared_desk_g1.usda",
       "sha256": "4a11130d48ee29a7b3b3b6a3d3f2b61dae54a6b48675439999fed105e49335bf"
     }
   ],
-  "outputSha256": "956a60bcba83bb79203baf741a1f112b3fbef0fafca8c185375263099195dac8",
-  "bytes": 8746452
+  "triangles": 629267,
+  "outputSha256": "ddaab60183c51cf3803ac7e09925f949d3d48579bae513e9727a2d58f964d81e",
+  "bytes": 23846308,
+  "textureCredits": [
+    {
+      "asset": "wood_floor",
+      "source": "https://polyhaven.com/a/wood_floor",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "kitchen_wood",
+      "source": "https://polyhaven.com/a/kitchen_wood",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "wall plaster",
+      "source": "https://polyhaven.com/a/beige_wall_001",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset": "residential_garden",
+      "source": "https://polyhaven.com/a/residential_garden",
+      "license": "CC0 1.0"
+    }
+  ]
 }

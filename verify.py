@@ -656,7 +656,11 @@ def verify(root: Path) -> dict[str, int | str]:
     assert glb[:4] == b"glTF" and int.from_bytes(glb[8:12], "little") == len(glb), "Invalid GLB"
     gltf = json.loads(glb[20:20 + int.from_bytes(glb[12:16], "little")])
     assert not gltf.get("animations"), "Initial scene must not contain authored motion"
-    assert all("COLOR_0" in primitive["attributes"] for mesh in gltf["meshes"] for primitive in mesh["primitives"]), "Missing baked shading"
+    assert all({"POSITION", "NORMAL"} <= p["attributes"].keys() and 0 <= p["material"] < len(gltf["materials"])
+               for mesh in gltf["meshes"] for p in mesh["primitives"]), "Missing geometry or material"
+    assert gltf.get("images") and all("bufferView" in image for image in gltf["images"]), "Missing embedded scene textures"
+    body = next(m["pbrMetallicRoughness"] for m in gltf["materials"] if m["name"] == "/World/Robot/Looks/DefaultMaterial")
+    assert math.isclose(body["metallicFactor"], 1.0) and math.isclose(body["roughnessFactor"], .34, abs_tol=.001)
     assert any(material.get("pbrMetallicRoughness", {}).get("metallicFactor", 0) > .9 for material in gltf["materials"]), "Missing source metal material"
     preview_count = verify_previews(root, tasks)
     policy_count = verify_leaderboard(root, tasks)

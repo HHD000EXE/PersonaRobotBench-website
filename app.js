@@ -699,8 +699,8 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   const viewport = document.querySelector('#scene-viewport');
   const host = document.querySelector('#scene-model-host');
   const status = document.querySelector('#scene-status');
-  const initialOrbit = '25deg 70deg 4.1m';
-  const initialTarget = '0m 0.85m 0m';
+  const initialOrbit = '39.2deg 64.7deg 2.71m';
+  const initialTarget = '0m 0.74m 0m';
   let viewer, loading = false, ready = false, timeout;
   function showStatic() {
     viewport.classList.remove('is-3d');
@@ -758,12 +758,12 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
       if (!loading) return;
       viewer = document.createElement('model-viewer');
       const attrs = {
-        src: 'assets/models/shared-desk.glb',
+        src: 'assets/models/shared-desk.glb?v=ddaab60183c5',
         alt: 'Scene 001: original shared desk initial scene and Unitree G1. Drag or use arrow keys to orbit; scroll, pinch or Page Up and Page Down to zoom.',
-        'camera-controls': '', 'touch-action': 'pan-y',
+        'camera-controls': '', 'touch-action': 'pan-y', 'min-field-of-view': '20deg', 'max-field-of-view': '60deg',
         'camera-orbit': initialOrbit, 'camera-target': initialTarget,
         'min-camera-orbit': 'auto 20deg 1.2m', 'max-camera-orbit': 'auto 85deg 9m',
-        'field-of-view': '45deg', 'shadow-intensity': '0.85',
+        'field-of-view': '35deg', 'shadow-intensity': '0.85',
         'environment-image': 'assets/models/scene-environment.hdr', exposure: '1.15', 'tone-mapping': 'aces',
         'interaction-prompt': 'none', 'disable-pan': '', loading: 'eager',
         'aria-hidden': 'true'
@@ -784,7 +784,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     if (!ready) return;
     viewer.setAttribute('camera-orbit', initialOrbit);
     viewer.setAttribute('camera-target', initialTarget);
-    viewer.setAttribute('field-of-view', '45deg');
+    viewer.setAttribute('field-of-view', '35deg');
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) viewer.jumpCameraToGoal?.();
     status.textContent = 'View reset · drag to orbit · scroll to zoom';
   });
