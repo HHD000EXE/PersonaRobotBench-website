@@ -661,12 +661,12 @@ test('authors and affiliations name every institution with a local mark', async 
   ctx.window.close();
 });
 
-test('the environment and policy concept introduce the benchmark before results, with navigation in page order', async () => {
+test('the overview precedes authors and results, with navigation in page order', async () => {
   const ctx = await boot();
   const sections = [...ctx.$('main').children].filter((node) => node.tagName === 'SECTION');
   assert.ok(sections[0].classList.contains('hero'));
-  assert.equal(sections[1].id, 'authors');
-  assert.equal(sections[2].id, 'overview');
+  assert.equal(sections[1].id, 'overview');
+  assert.equal(sections[2].id, 'authors');
   assert.equal(sections[3].id, 'leaderboard');
   assert.ok(ctx.$('#overview .overview-environment #scene-viewport'));
   assert.ok(ctx.$('#overview .benchmark-story .persona-concept'));
