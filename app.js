@@ -588,6 +588,7 @@
     const video = $("#overview-video");
     const viewport = $("#scene-viewport");
     const note = $("#overview-rollout-note");
+    const videoLink = $("#overview-video-link");
     const controls = $(".scene-view-buttons");
     const status = $("#scene-status");
     const example = state.examples.find((item) => item.id === 1);
@@ -601,6 +602,11 @@
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.overviewView === view)));
       const persona = personas.get(view);
       const source = persona ? safeUrl(persona.video) : null;
+      if (videoLink) {
+        videoLink.hidden = !source;
+        if (source) videoLink.href = source;
+        else videoLink.removeAttribute("href");
+      }
       if (view === "scene" || !source) {
         if (!video.paused) video.pause();
         video.removeAttribute("src");

@@ -14,7 +14,7 @@
         "Trials are averaged within observed personas, personas within each task, and all 100 tasks equally. Infrastructure outcomes remain unscored.",
         "Trial counts, reasoning effort, budgets, harness revisions and recovery procedures differ; ordering is descriptive.",
         "The November 26 release supplies the complete Opus API and CLI cohorts. The ten-seed Astra point follows the paper. The trials shown here predate the November scene update.",
-        "At these trial counts an unclustered 95% binomial interval spans about ±1.5–3.6 percentage points, and task clustering widens it. Adjacent ranks are not separable at this sample size."
+        "Trial-level binomial intervals do not account for episodes clustered within tasks. Interpret small score differences in light of the differing evaluation protocols."
       ],
       "rows": [
         {
@@ -129,7 +129,7 @@
           "scorePercent": 62.51,
           "coverage": "200,000 / 200,000",
           "protocol": "Easy 98.90% · Hard 47.80% missing / 47.23% conflict · 100/100 tasks",
-          "notes": "DeepSeek preserves the smallest gap of the five cohorts while matching the others on overall agreement."
+          "notes": "DeepSeek records the second-smallest hard-tier recall gap, at 62.51 pp."
         },
         {
           "id": "gemini-stage1",

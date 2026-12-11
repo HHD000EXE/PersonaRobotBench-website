@@ -8,8 +8,8 @@ The public research website for the **100-task / 217-persona** benchmark.
 The benchmark repositories are currently private. The public site does not link to their code or documentation.
 
 This public repository contains the website, its complete task catalog,
-100 task-specific scene previews, and the policy leaderboard. Task collection previews show the November 26 release scenes. Recorded episodes predate the room update. The homepage
-features 34 curated task rollout groups (71 persona videos), with Task 1 shown first.
+100 task-specific scene previews, and the policy leaderboard. Task collection previews show the November 26 release scenes. The rollout gallery archives recordings from before the room update. Its Astra +
+scripted group contains 34 curated task groups (71 persona videos), with Task 1 listed first.
 Thirty-nine featured Astra high videos use display-only walking animation along
 their unchanged recorded base paths; each affected player links the original evidence.
 Astra inference rollouts and scripted reference demonstrations retain their source labels.
@@ -66,9 +66,9 @@ built-in token; contributors do not configure deployment credentials.
 
 ## Add or replace rollout videos
 
-Edit `data/examples.json`. Every example with a `recording` block gets a thumbnail
-tile in the Astra and scripted group of the rollout gallery, in file order,
-labelled by its `tabLabel`. Set each persona's `video` field, for example:
+Edit `data/examples.json`. Each example with a `recording` block appears in the
+Astra + scripted group of the rollout picker in file order, labelled by its
+`tabLabel`. Set each persona's `video` field, for example:
 
 ~~~json
 {

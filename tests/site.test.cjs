@@ -690,6 +690,8 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   assert.deepEqual(buttons.map((button) => button.dataset.overviewView), ['A', 'B', 'scene']);
   const player = ctx.$('#overview-player');
   const video = ctx.$('#overview-video');
+  const videoLink = ctx.$('#overview-video-link');
+  assert.equal(videoLink.hidden, true);
   assert.equal(player.hidden, true);
   buttons[0].click();
   assert.equal(buttons[0].getAttribute('aria-pressed'), 'true');
@@ -699,11 +701,16 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   assert.match(ctx.$('#overview-rollout-note').textContent, /provided.*mouse.*left/i);
   assert.match(video.getAttribute('poster'), /assets\/overview\/task001-A\.webp$/);
   assert.equal(ctx.$('#scene-viewport').hidden, true);
+  assert.equal(videoLink.hidden, false);
+  assert.equal(videoLink.href, video.src);
   buttons[1].click();
   assert.match(video.getAttribute('src'), /assets\/overview\/task001-B\.mp4$/);
   assert.match(ctx.$('#overview-rollout-note').textContent, /provided.*mouse.*right/i);
   assert.equal(buttons[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(videoLink.href, video.src);
   buttons[2].click();
+  assert.equal(videoLink.hidden, true);
+  assert.equal(videoLink.hasAttribute('href'), false);
   assert.equal(player.hidden, true);
   assert.equal(ctx.$('#scene-viewport').hidden, false);
   assert.match(ctx.$('#overview-rollout-note').textContent, /November 26, 2026 scene/);
@@ -951,6 +958,9 @@ test('V2D follows the paper order: motivation, construction, evidence, diagnosti
     assert.equal(ctx.$('#' + id).closest('details'), disclosure);
     assert.equal(ctx.$('#' + id).hidden, false);
   }
+  const datasetCounts = ctx.$$('#v2d-datasets tbody th small').map(label => Number.parseInt(label.textContent, 10));
+  assert.deepEqual(datasetCounts, [50, 10, 44, 10, 10, 36, 10]);
+  assert.equal(datasetCounts.reduce((sum, count) => sum + count, 0), Number(ctx.$('#v2d-intro .v2d-facts dt').textContent));
   // The execution diagnostic is a visible claim, not a footnote: the results table moved
   // out of the evaluation contract and carries one row per evaluated policy.
   const diagnostic = ctx.$('#v2d-diagnostic');
