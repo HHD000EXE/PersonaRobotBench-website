@@ -80,6 +80,25 @@
     });
   }
 
+  function appendTaskRollouts(links, groups) {
+    for (const group of groups) {
+      if (group.taskId !== Number(links.dataset.id) || !group.personas.some((persona) => safeUrl(persona.video))) continue;
+      const label = group.kind === "gemini4" ? "Gemini 4" : group.recording.kind === "scripted" ? "scripted demo" : "Astra";
+      links.insertAdjacentHTML("beforeend", '<a class="button button-outline" href="#rollout-' + escape(group.key) + '">Watch ' + label + ' · pre-v1</a>');
+    }
+  }
+
+  function taskLinks(task) {
+    const source = safeUrl(task.sourceUrl);
+    const pinned = source?.match(/^https:\/\/github\.com\/MatrAIx-ai\/PersonaRobotBench-release\/blob\/[0-9a-f]{40}\/tasks\/([\w-]+)\/README\.md$/);
+    const pair = task.id === 1 && state.examples.find((item) => item.id === 1)?.overviewRecording?.personas;
+    const hasPair = pair && ["A", "B"].every((id) => pair.some((p) => p.id === id && safeUrl(p.video)));
+    return '<nav class="dialog-links" aria-label="Task resources" data-id="' + escape(task.id) + '">' +
+      (hasPair ? '<a class="button button-dark" href="#overview">Compare Astra A/B replays</a>' : "") +
+      (pinned && pinned[1] === task.folder ? '<a class="button button-outline" href="' + escape(source) + '" target="_blank" rel="noopener">Task README</a>' : "") +
+      '</nav>';
+  }
+
   function openTask(id) {
     const task = state.tasks.find((item) => item.id === id);
     if (!task) return;
@@ -92,8 +111,9 @@
         '</span><p>' + escape(persona.description) + '</p></div>').join("") +
       '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the v2 starting scene.' +
       ([20, 21].includes(task.id) ? " This imported task has documented differences and incomplete validation; consult its package notes." : "") +
-      '</p></div>';
+      '</p>' + taskLinks(task) + '</div>';
     const dialog = $("#task-dialog");
+    appendTaskRollouts($(".dialog-links", dialog), state.rolloutGroups);
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     document.body.classList.add("dialog-open");
@@ -442,6 +462,19 @@
     });
     $(".dialog-close").addEventListener("click", closeTask);
     $("#task-dialog").addEventListener("click", (event) => {
+      const link = event.target.closest('.dialog-links a[href^="#"]');
+      if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        closeTask();
+        if (window.location.hash !== link.hash) history.pushState(null, "", link.hash);
+        // A link back to the currently selected recording emits no hashchange.
+        if (link.hash === "#overview") $("#overview").scrollIntoView?.({ block: "start" });
+        else applyRolloutRoute();
+        const heading = $(link.hash === "#overview" ? "#overview-title" : "#rollouts-title");
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        return;
+      }
       if (event.target === $("#task-dialog")) {
         const bounds = $("#task-dialog").getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right ||
@@ -637,7 +670,62 @@
     show("scene");
   }
 
+  // The two experiments have different cohorts. Load their small shared file
+  // only when a visitor opens a study, and keep the summaries usable offline.
+  function wireStudies() {
+    let pending;
+    async function fetchStudies() {
+      const response = await fetch("data/astra-diagnostics.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Study data unavailable");
+      const data = await response.json();
+      if (data.schema !== "personarobotbench.astra-diagnostics/1") throw new Error("Unknown study format");
+      return data;
+    }
+
+    for (const details of $$("#diagnostics details")) {
+      const explorer = $(".study-explorer", details);
+      details.addEventListener("toggle", async () => {
+        if (!details.open || explorer.querySelector("select")) return;
+        explorer.hidden = false;
+        explorer.textContent = "Loading task results…";
+        try {
+          const { evidence, routing } = await (pending ??= fetchStudies());
+          const isText = details.dataset.study === "evidence";
+          const ids = isText ? evidence.tasks : routing.perTask.map((row) => row.id);
+          const picker = document.createElement("select");
+          picker.setAttribute("aria-label", isText ? "Inference task" : "Execution task");
+          for (const id of ids) {
+            const task = state.tasks.find((item) => item.id === id);
+            picker.add(new Option("Task " + padded(id) + (task ? " · " + titleFor(task) : ""), id));
+          }
+          const result = document.createElement("output");
+          const describe = () => {
+            const index = picker.selectedIndex;
+            if (isText) {
+              const correct = (key) => evidence.by_view[key].correct_by_task[index];
+              result.textContent = "Correct choices out of " + evidence.per_task_per_view +
+                ". Profile only " + correct("profile_only") + " · History only " + correct("hri_only") +
+                " · Both " + correct("full") + ".";
+            } else {
+              const row = routing.perTask[index];
+              result.textContent = "Any persona " + row.any.toFixed(2) + "% · Shuffled " +
+                row.shuffled.toFixed(2) + "% · Matched " + row.matched.toFixed(2) + "%.";
+            }
+          };
+          if (!isText) picker.value = "56";
+          picker.addEventListener("change", describe);
+          describe();
+          explorer.replaceChildren(picker, result);
+        } catch {
+          pending = null;
+          explorer.textContent = "Task results unavailable. Reopen this section to retry.";
+        }
+      });
+    }
+  }
+
   async function start() {
+    wireStudies();
     wireInteractions();
     try {
       const responses = await Promise.all([fetch("data/tasks.json", { cache: "no-cache" }), fetch("data/examples.json", { cache: "no-cache" })]);
@@ -664,6 +752,9 @@
     if (!catalog) return { catalog: false, gemini: false };
     const gemini = await loadGemini4();
     state.rolloutGroups = [...state.astraGroups, ...state.geminiGroups];
+    // A task may already be open when the optional Gemini manifest arrives.
+    const links = $("#task-dialog[open] .dialog-links");
+    if (links) appendTaskRollouts(links, state.geminiGroups);
     $("#rollout-gemini-status").hidden = gemini;
     const active = state.rolloutGroups.find((group) => group.key === state.activeGroup) || state.rolloutGroups[0];
     if (!applyRolloutRoute()) {

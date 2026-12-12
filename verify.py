@@ -465,6 +465,73 @@ def verify_v2d(root: Path) -> int:
     return len(shown)
 
 
+def verify_diagnostics(root: Path, tasks: list[dict]) -> None:
+    """Recompute the fixed-executor comparison and check the paired evidence study."""
+    import csv
+
+    data = json.loads((root / "data/astra-diagnostics.json").read_text())
+    assert data["schema"] == "personarobotbench.astra-diagnostics/1"
+    catalog = {t["id"]: set(t["personaIds"]) for t in tasks}
+    with (root / "data/astra-routing.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    cells = {(int(r["task_id"]), r["true_persona"], r["directed_persona"]): r for r in rows}
+    assert len(rows) == len(cells) == 487 and all(int(r["ambiguous_count"]) >= 0 for r in rows)
+    assert set(cells) == {(t, a, b) for t, ids in catalog.items() for a in ids for b in ids}
+    scores = {r["id"]: r for r in data["routing"]["perTask"]}
+    assert len(data["routing"]["perTask"]) == len(scores) == 100 and scores.keys() == catalog.keys()
+    diagonal = successful = 0
+    for t, ids in catalog.items():
+        counts = {a: int(cells[t, a, a]["contextual_count"]) for a in ids}
+        assert sum(counts.values()) == 1000 and min(counts.values()) > 0
+        for a in ids:
+            assert all(int(cells[t, a, b]["contextual_count"]) == 0 for b in ids if a != b)
+            assert sum(int(cells[t, a, b]["ambiguous_count"]) for b in ids) == counts[a]
+        total = matched = shuffled = 0
+        for b in ids:
+            for seed in range(100, 110):
+                passed = {a: int(cells[t, a, b][f"pass_seed_{seed}"]) for a in ids}
+                assert set(passed.values()) <= {0, 1} and sum(passed.values()) <= 1
+                if t == 56:
+                    assert not passed["B"]  # Only the closed-lid setup passed in this archive.
+                successful += any(passed.values())
+                diagonal += passed[b]
+                total += counts[b] * any(passed.values())
+                matched += counts[b] * passed[b]
+                shuffled += counts[b] * sum(counts[a] * passed[a] for a in ids)
+        # Rates (%) average 1,000 profiles and 10 seeds. Under a shuffle each
+        # directed persona is paired with the full distribution of user targets.
+        expected = {"any": total / 100, "matched": matched / 100, "shuffled": shuffled / 100000}
+        assert all(abs(scores[t][k] - v) < 1e-7 for k, v in expected.items()), t
+    assert (diagonal, successful) == (642, 649)
+    for k, v in {"any": 30.0831, "matched": 29.7331, "shuffled": 14.3359573}.items():
+        assert abs(math.fsum(r[k] for r in scores.values()) / 100 - v) < 1e-7
+    assert sum(r["matched"] > r["shuffled"] for r in scores.values()) == 59
+    assert sum(r["matched"] == r["shuffled"] for r in scores.values()) == 41
+    assert sum(r["any"] == 0 for r in scores.values()) == 40
+    assert scores[56]["any"] == 70 and scores[56]["matched"] == scores[56]["shuffled"] == 35
+
+    study = data["evidence"]
+    sides = study["sides"]
+    assert study["tasks"] == sides["tasks"] == [1, 5, 10, 11, 54, 58, 66, 77, 82, 86]
+    assert sides["right_code"] == ["B"] * 8 + ["A", "B"]
+    assert all(catalog[t] == {"A", "B"} for t in study["tasks"])
+    assert study["users"] == study["per_task_per_view"] == sides["n_per_task"] == 100
+    assert study["requests"] == 600 and study["judgments"] == 6000 and study["per_view"] == 1000
+    assert study["per_persona_per_task_per_view"] == 50 and study["excluded_pilot_users"] == 20
+    totals = {"full": 1000, "hri_only": 500, "profile_only": 497, "masked_relevant": 500,
+              "minimal_relevant": 1000, "donor_opposite": 0}
+    assert totals.keys() == study["by_view"].keys() == sides["right_by_task"].keys()
+    for view, correct in totals.items():
+        counts = study["by_view"][view]["correct_by_task"]
+        right = sides["right_by_task"][view]
+        assert len(counts) == len(right) == 10 and all(0 <= n <= 100 for n in counts + right)
+        assert sum(counts) == study["by_view"][view]["correct"] == correct
+        assert all(abs(r - 50) <= c <= 100 - abs(r - 50) and (r + c) % 2 == 0 for r, c in zip(right, counts))
+        assert view not in {"masked_relevant", "hri_only"} or right == [100] * 10
+    assert sides["views_agreement_history_only_vs_masked"] == study["donor_supported"]["correct"] == 1000
+    assert study["donor_supported"]["correct_by_task"] == [100] * 10
+
+
 def verify(root: Path) -> dict[str, int | str]:
     root = root.resolve()
     tasks = json.loads((root / "data/tasks.json").read_text())
@@ -689,6 +756,7 @@ def verify(root: Path) -> dict[str, int | str]:
             with (root / persona[field]).open("rb") as stream:
                 assert row[receipt_key] == hashlib.file_digest(stream, "sha256").hexdigest()
     preview_count = verify_previews(root, tasks)
+    verify_diagnostics(root, tasks)
     policy_count = verify_leaderboard(root, tasks)
     gemini4_count = verify_gemini4(root, tasks)
     v2d_count = verify_v2d(root)

@@ -33,6 +33,21 @@ plus 39 original walking-render receipts and eight background-repair render rece
 added leg motion is animation, not physically simulated or rescored locomotion.
 Native task outcomes and leaderboard results refer to the original trajectories.
 
+## Reproducing the Astra comparisons
+
+The two studies use separate cohorts. The [task summaries](data/astra-diagnostics.json)
+include correct counts and predicted sides across six synthetic text conditions.
+The 100-task comparison weights archived Rule B scores by each task’s Stage 1
+prediction counts. It measures the effect of assigning the same executions to
+different users. The leaderboard uses its own scoring and weighting.
+
+Download [astra-routing.csv](data/astra-routing.csv) and
+[verify-routing.py](data/verify-routing.py) to the same folder. With Python and
+NumPy installed, run `python verify-routing.py` to reproduce the matched,
+shuffled and ambiguous results and the 10,000 paired bootstrap draws. The script
+uses only these grouped counts and pass indicators. The site build and standard
+checks use Python’s standard library and require no model or simulator.
+
 ## Local preview
 
 ~~~bash

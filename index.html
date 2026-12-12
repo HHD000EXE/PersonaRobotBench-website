@@ -13,9 +13,9 @@
   <title>PersonaRobotBench — A Benchmark for Personalized Robotics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=rollout-picker-20261209">
+  <link rel="stylesheet" href="styles.css?v=astra-studies">
   <link rel="stylesheet" href="assets/v2d/section.css?v=20261119c">
-  <script src="app.js?v=task100-v2" defer></script>
+  <script src="app.js?v=astra-studies" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
       <div class="stats-strip wrap"><div><strong>100</strong><p>task environments</p></div><div><strong>217</strong><p>authored persona cases</p></div><div><strong>G1</strong><p>Unitree humanoid platform</p></div><div><strong>Isaac Sim</strong><p>physics-based evaluation</p></div></div>
     </section>
     <section id="overview" class="overview section-pad wrap" aria-labelledby="overview-title">
-      <div class="section-heading"><div><h2 id="overview-title">From user profiles to robot behavior.</h2><p>One robot policy must connect the user’s profile with the instruction and physical scene, infer the preferences that matter, and act on them.</p></div></div>
+      <div class="section-heading"><div><h2 id="overview-title">From user profiles to robot behavior.</h2><p>Stage 1 asks what the user wants, using their profile and interaction history. Stage 2 supplies the correct preferences and tests whether the robot can act on them. We evaluate the stages separately.</p></div></div>
       <div class="benchmark-story">
         <div class="overview-context">
           <div class="overview-environment" aria-label="Task 1 shared desk environment with optional 3D exploration">
@@ -52,21 +52,24 @@
             <p class="overview-rollout-note"><span id="overview-rollout-note" role="status">Task 1 · v2 scene preview. Choose Persona A or B to see how Astra arranges the same desk when given that user’s preferences.</span> <a class="scene-model-link" id="overview-evidence" href="assets/overview/task001-astra-evidence.json">Rollout details</a> <a class="scene-model-link" id="overview-video-link" target="_blank" rel="noopener" hidden>Open video</a></p>
           </div>
           <div class="overview-context-copy">
-            <p class="environment-label">Task 1 · Shared physical environment</p>
-            <h3>Understand the person behind the instruction.</h3>
-            <p>Both users give exactly the same instruction. The policy uses the profile and the desk environment to work out what this task means for each person.</p>
-            <dl class="context-comparison">
-              <div><dt>Held the same</dt><dd>Instruction, starting scene, robot and policy</dd></div>
-              <div><dt>Varies by user</dt><dd>Personal background, living context, work, interests and habits</dd></div>
-              <div><dt>Inferred by the policy</dt><dd>Which profile cues matter for this instruction, the likely preference, and the plan</dd></div>
-            </dl>
+            <p class="environment-label">Task 1 · Shared desk</p>
+            <h3>“Set up my desk for work.”</h3>
+            <p>Both runs use the same instruction, scene and seed. Given each user’s preferences, Astra High selects skills and their parameters. Controllers execute them in Isaac Sim.</p>
+            <table class="desk-scores" aria-label="Each recorded desk setup scored against both users’ criteria">
+              <thead><tr><th scope="col">Recorded setup</th><th scope="col">For A</th><th scope="col">For B</th></tr></thead>
+              <tbody>
+                <tr data-setup="A"><th scope="row"><b>A</b> Mouse left, notebook right</th><td><span class="pass">Pass</span></td><td><span>Fail</span></td></tr>
+                <tr data-setup="B"><th scope="row"><b>B</b> Mouse right, notebook left</th><td><span>Fail</span></td><td><span class="pass">Pass</span></td></tr>
+              </tbody>
+            </table>
+            <p>Each setup passes only for the user who requested it. Switch between A and B to compare the two replays.</p>
           </div>
         </div>
       <figure class="persona-concept paper-figure" aria-describedby="persona-concept-caption">
         <div class="paper-figure-scroll" tabindex="0" role="region" aria-label="Paper Figure 1, from human diversity to persona-conditioned robot behavior">
           <img src="assets/paper-figure-1.webp?v=paper-figure-1-20261122" width="2063" height="757" loading="lazy" decoding="async" alt="Paper Figure 1. Human diversity feeds PersonaRobotBench: 1,000 profiles with 20 dimensions are sampled from MatrAIx. Stage 1 infers a task-relevant persona from profile and human-robot interaction evidence; Stage 2 executes the shared instruction with one persona-conditioned policy. For the instruction Move the box to the goal, persona A lifts, carries and lowers the box while persona B slides it across the table on a Unitree G1.">
         </div>
-        <figcaption id="persona-concept-caption"><strong>Figure 1.</strong> Human diversity meets the benchmark: 1,000 profiles with 20 dimensions are sampled from MatrAIx, Stage 1 recovers the task-relevant persona from profile and HRI evidence, and Stage 2 runs one shared policy that executes the same instruction differently for each persona. The example shows a Unitree G1 lifting, carrying and lowering the box for persona A and sliding it across the table for persona B. Profiles are illustrative and the HRI history is synthetic; the task persona setup is reserved for evaluation.</figcaption>
+        <figcaption id="persona-concept-caption"><strong>Figure 1.</strong> Human diversity meets the benchmark: 1,000 profiles with 20 dimensions are sampled from MatrAIx, Stage 1 recovers the task-relevant persona from profile and HRI evidence, and Stage 2 runs one shared policy that executes the same instruction differently for each persona. The example shows a Unitree G1 lifting, carrying and lowering the box for persona A and sliding it across the table for persona B. The profiles are illustrative. The interaction history is synthetic, and the Stage 2 policy receives the target preferences directly.</figcaption>
       </figure>
       </div>
     </section>
@@ -87,10 +90,55 @@
     <!-- END authors and affiliations -->
 
     <section id="leaderboard" class="leaderboard-section section-pad wrap" aria-labelledby="leaderboard-title">
-      <div class="section-heading"><div><h2 id="leaderboard-title">Policy leaderboard</h2></div></div>
+      <div class="section-heading"><div><h2 id="leaderboard-title">Policy leaderboard</h2></div><a class="leaderboard-source" href="data/leaderboard.json" download>Leaderboard data (JSON)</a></div>
       <p id="leaderboard-status" class="leaderboard-status mono" role="status">Loading evaluation results…</p>
       <div id="leaderboard-boards" class="leaderboard-boards" aria-live="polite"></div>
       <noscript><p>Enable JavaScript to view the policy leaderboard.</p></noscript>
+    </section>
+    <section id="diagnostics" class="diagnostics wrap" aria-label="Two controlled studies with Astra">
+      <article aria-labelledby="evidence-title">
+        <header>
+          <h3 id="evidence-title">Which clues reveal a preference?</h3>
+          <p>Astra Low · Synthetic text study · 10 tasks</p>
+        </header>
+        <p>A past interaction tells us the user likes the mouse on the side of the hand they use to take photos. Their profile tells us which hand that is.</p>
+        <figure>
+          <figcaption>Correct persona choices</figcaption>
+          <div><span>Profile only</span><meter aria-label="Profile only" max="100" value="49.7"></meter><b>49.7%</b></div>
+          <div><span>History only</span><meter aria-label="History only" max="100" value="50"></meter><b>50.0%</b></div>
+          <div><span>Both</span><meter aria-label="Profile and history" max="100" value="100"></meter><b>100.0%</b></div>
+        </figure>
+        <p>With history alone, Astra chose the <strong>right side every time</strong>. Adding the profile recovered all 500 left-side preferences and preserved all 500 correct right-side choices.</p>
+        <details data-study="evidence">
+          <summary>Explore 10 tasks and study design</summary>
+          <p>We tested 100 synthetic profiles on 10 tasks with two options each. Each task had 50 left and 50 right targets. We wrote the histories to refer to an activity without naming a side. Neither input alone uniquely determines the answer.</p>
+          <p>Across six versions of each input, Astra made 6,000 choices. Replacing the profile with one that supported the opposite side flipped all 1,000 answers. These results describe this controlled test.</p>
+          <div class="study-explorer" hidden></div>
+          <a href="data/astra-diagnostics.json" download>All six conditions and task counts (JSON)</a>
+        </details>
+      </article>
+      <article aria-labelledby="routing-title">
+        <header>
+          <h3 id="routing-title">Whose preference did the robot satisfy?</h3>
+          <p>Astra Low + High · Offline analysis · 100 tasks</p>
+        </header>
+        <p>Astra Low predicted a persona for each user. We compared those assignments with a random shuffle within each task, using the same 2,170 Astra High runs.</p>
+        <figure>
+          <figcaption>Success for any persona or the intended user</figcaption>
+          <div><span>Any persona</span><meter aria-label="Any persona under either assignment" max="100" value="30.08"></meter><b>30.08%</b></div>
+          <div><span>User · shuffled</span><meter aria-label="Intended user after shuffling" max="100" value="14.34"></meter><b>14.34%</b></div>
+          <div><span>User · matched</span><meter aria-label="Intended user with matched predictions" max="100" value="29.73"></meter><b>29.73%</b></div>
+        </figure>
+        <p>Shuffling keeps the overall task success rate fixed by design. Matching predictions to the right users raises personalized success by <strong>15.4 percentage points</strong>.</p>
+        <details data-study="routing">
+          <summary>Explore 100 tasks and scoring</summary>
+          <p>Matching improved the score on 59 tasks. In 40 of the 41 ties, no run passed for any persona. On the remaining task, Task 56, every successful laptop setup satisfied only the user who wanted the lid closed.</p>
+          <div class="study-explorer" hidden></div>
+          <p>We combined Astra Low predictions for 1,000 synthetic profiles per task with Astra High recordings from pre-v1 scenes. We scored each run against every persona in its task, then averaged tasks equally. The shuffled score is the exact average over possible within-task reassignments.</p>
+          <p>This offline analysis uses the paper’s Rule B and weights outcomes by user. The execution leaderboard uses a separate scoring rule. The 95% interval for the gain is 11.72–19.12 points from 10,000 paired bootstrap samples of tasks and seeds, holding the profiles and seed sources fixed.</p>
+          <div class="study-downloads"><a href="data/astra-routing.csv" download>Cross-scores (CSV)</a> <a href="data/verify-routing.py" download>Recompute with Python and NumPy</a></div>
+        </details>
+      </article>
     </section>
     <section id="tasks" class="task-section section-pad" aria-labelledby="tasks-title"><div class="wrap">
       <div class="section-heading"><div><h2 id="tasks-title">Task collection</h2><p>Explore the furnished starting scenes in Task100 v2. The v1 static audit and physics rest checks covered all 100 tasks.</p></div></div>

@@ -11,6 +11,7 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const tasks = JSON.parse(fs.readFileSync(path.join(root, 'data/tasks.json'), 'utf8'));
 const shippedExamples = JSON.parse(fs.readFileSync(path.join(root, 'data/examples.json'), 'utf8'));
 const shippedLeaderboard = JSON.parse(fs.readFileSync(path.join(root, 'data/leaderboard.json'), 'utf8'));
+const studyData = JSON.parse(fs.readFileSync(path.join(root, 'data/astra-diagnostics.json'), 'utf8'));
 const examples = structuredClone(shippedExamples);
 // Placeholder behavior must remain testable after contributors add real videos.
 // These fixtures never modify the published examples file.
@@ -61,7 +62,11 @@ async function boot(options = {}) {
   const requests = [];
   window.fetch = async (url) => {
     requests.push(new URL(url, window.location.href).href);
+    if (url.includes('astra-diagnostics.json')) {
+      return { ok: !options.studyError, json: async () => structuredClone(studyData) };
+    }
     if (url.includes('gemini4-rollouts.json')) {
+      options.beforeGemini?.(window);
       return { ok: !options.gemini4Error, json: async () => structuredClone(options.gemini4 || gemini4Fixture) };
     }
     const isLeaderboard = url.includes('leaderboard.json');
@@ -81,9 +86,15 @@ function input(context, value) {
   context.$('#task-search').dispatchEvent(new context.window.Event('input', { bubbles: true }));
 }
 
-function assertPublicGitHubLink(ctx) {
+function assertPublicGitHubLink(ctx, task) {
   const links = ctx.$$('a[href]').filter((link) => /(^|\.)github\.com$/i.test(new URL(link.href).hostname));
-  assert.equal(links.length, 1);
+  assert.equal(links.length, task ? 2 : 1);
+  if (task) {
+    assert.equal(links[1], ctx.$('.dialog-links a[target="_blank"][rel="noopener"]'));
+    assert.equal(links[1].href, task.sourceUrl);
+    assert.match(links[1].href, /^https:\/\/github\.com\/MatrAIx-ai\/PersonaRobotBench-release\/blob\/[0-9a-f]{40}\/tasks\/[\w-]+\/README\.md$/);
+    assert.ok(links[1].href.endsWith('/tasks/' + task.folder + '/README.md'));
+  }
   assert.equal(links[0], ctx.$('.hero-actions a[href^="https://github.com/"]'));
   assert.equal(links[0].href, 'https://github.com/MatrAIx-ai/PersonaRobotBench-release');
 }
@@ -166,8 +177,9 @@ test('show more reaches every task then hides its button', async () => {
   ctx.window.close();
 });
 
-test('all 100 task cards and dialogs use their own initial scene preview', async () => {
-  const ctx = await boot();
+test('all 100 task cards and dialogs use their own scene, pinned README and available recordings', async () => {
+  const gemini4 = JSON.parse(fs.readFileSync(path.join(root, 'data/gemini4-rollouts.json'), 'utf8'));
+  const ctx = await boot({ examples: shippedExamples, gemini4 });
   while (!ctx.$('#show-more').hidden) ctx.$('#show-more').click();
   assert.equal(ctx.$$('.task-schematic').length, 0);
   const imagePaths = new Set();
@@ -187,7 +199,13 @@ test('all 100 task cards and dialogs use their own initial scene preview', async
     assert.equal(ctx.$('.dialog-cover img').src, previewUrl.href);
     assert.match(ctx.$('.dialog-note').textContent, /v2 starting scene/);
     assert.equal(ctx.$('.dialog-cover img').alt, task.preview.alt);
-    assertPublicGitHubLink(ctx);
+    assertPublicGitHubLink(ctx, task);
+    const expected = [];
+    const example = shippedExamples.find((item) => item.id === task.id);
+    if (task.id === 1) expected.push('#overview');
+    if (example?.recording && example.personas.some((p) => p.video)) expected.push('#rollout-astra-' + task.id);
+    if (gemini4.entries.some((item) => item.taskId === task.id && item.video)) expected.push('#rollout-gemini4-' + task.id);
+    assert.deepEqual(ctx.$$('.dialog-links a[href^="#"]').map((link) => link.hash), expected);
     ctx.$('.dialog-close').click();
   }
   assert.equal(imagePaths.size, 100);
@@ -203,14 +221,54 @@ test('task dialog displays every authored persona and closes with Escape', async
   const task = tasks.find((task) => task.id === 32);
   assert.equal(ctx.$$('.dialog-persona').length, task.personaCount);
   for (const persona of task.personas) assert.ok(ctx.$('#task-dialog-content').textContent.includes(persona.description));
-  assert.equal(ctx.$('#task-dialog-content a'), null);
-  assertPublicGitHubLink(ctx);
+  assert.equal(ctx.$('.dialog-links a[href^="#"]'), null);
+  assertPublicGitHubLink(ctx, task);
   ctx.document.dispatchEvent(new ctx.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(ctx.$('#task-dialog').hasAttribute('open'), false);
   assert.equal(ctx.document.body.classList.contains('dialog-open'), false);
   ctx.window.close();
 });
 
+
+test('task dialog distinguishes Astra, scripted and Gemini recordings and navigates to the right section', async () => {
+  const ctx = await boot({ examples: shippedExamples, url: 'https://benchmark.test/#tasks' });
+  for (const [id, route, label] of [[21, 'gemini4-21', 'Gemini 4'], [18, 'astra-18', 'Astra'], [1, 'astra-1', 'scripted demo']]) {
+    input(ctx, String(id));
+    ctx.$('[data-task]').click();
+    const watch = ctx.$('.dialog-links a[href="#rollout-' + route + '"]');
+    assert.equal(watch.textContent, 'Watch ' + label + ' · pre-v1');
+    ctx.$('#rollout-search').value = 'unmatched';
+    watch.click();
+    assert.equal(ctx.$('#task-dialog').open, false);
+    assert.equal(ctx.window.location.hash, '#rollout-' + route);
+    assert.equal(ctx.$('#rollout-task').value, route);
+    assert.equal(ctx.$('#rollout-search').value, '');
+    assert.equal(ctx.$('#task-search').value, String(id));
+  }
+  ctx.$('#rollout-task-details').click();
+  ctx.$('.dialog-links a[href="#overview"]').click();
+  assert.equal(ctx.window.location.hash, '#overview');
+  assert.equal(ctx.document.activeElement, ctx.$('#overview-title'));
+  assert.equal(ctx.$('#task-dialog').open, false);
+  ctx.window.close();
+});
+
+test('task dialog can receive late Gemini recordings without losing focus or linking unpinned sources', async () => {
+  const changed = structuredClone(tasks);
+  changed.find((task) => task.id === 21).sourceUrl = 'https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/main/tasks/task/README.md';
+  const ctx = await boot({ tasks: changed, beforeGemini(window) {
+    const search = window.document.querySelector('#task-search');
+    search.value = '21';
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+    window.document.querySelector('[data-task="21"]').click();
+    window.document.querySelector('.dialog-close').focus();
+    assert.equal(window.document.querySelector('.dialog-links a'), null);
+  } });
+  assert.equal(ctx.gemini4Ready, true);
+  assert.equal(ctx.document.activeElement, ctx.$('.dialog-close'));
+  assert.deepEqual(ctx.$$('.dialog-links a').map((link) => link.hash), ['#rollout-gemini4-21']);
+  ctx.window.close();
+});
 
 function rolloutChoices(ctx) {
   return ctx.$$('#rollout-task option').map((option) => option.value).filter(Boolean);
@@ -533,7 +591,7 @@ test('leaderboard ranks only within each scoring criterion without a settings pa
   assert.equal(ctx.$('#leaderboard-status').textContent, 'Historical evaluation results');
   assert.ok(ctx.$('figure.leaderboard-chart figcaption'));
   assert.ok(ctx.$('.leaderboard-bars[role="list"]'));
-  assert.equal(ctx.$('#leaderboard a[download]'), null);
+  assert.equal(ctx.$('#leaderboard a[download]').getAttribute('href'), 'data/leaderboard.json');
   assert.equal(ctx.$('#leaderboard .leaderboard-downloads'), null);
   ctx.window.close();
 });
@@ -628,7 +686,8 @@ test('published policy snapshot renders reported scores without settings panels 
   const astra = ctx.$('[data-policy="astra-high"]');
   assert.equal(astra.querySelector('.leaderboard-policy').textContent, 'Astra');
   assert.doesNotMatch(astra.textContent, /author.reported|not independently|not recomputed|unverified/i);
-  assert.equal(ctx.$('#leaderboard a[href="data/leaderboard-results.json"], #leaderboard a[href="data/leaderboard.json"]'), null);
+  assert.equal(ctx.$$('#leaderboard a[download]').length, 1);
+  assert.ok(ctx.$('#leaderboard a[download][href="data/leaderboard.json"]'));
   ctx.window.close();
 });
 
@@ -681,6 +740,70 @@ test('the overview precedes authors and results, with navigation in page order',
     assert.equal(nav.querySelector('a').getAttribute('href'), '#overview');
     assert.equal(nav.querySelectorAll('a')[1].getAttribute('href'), '#leaderboard');
   }
+  ctx.window.close();
+});
+
+test('the shared desk table matches the two replays and both native cross-checks', async () => {
+  const ctx = await boot({ examples: shippedExamples });
+  const evidence = JSON.parse(fs.readFileSync(path.join(root, 'assets/overview/task001-astra-evidence.json')));
+  assert.equal(ctx.$('.overview-context-copy h3').textContent, '“' + tasks[0].instruction + '”');
+  assert.deepEqual(ctx.$$('.desk-scores tbody tr').map(row => row.dataset.setup), ['A', 'B']);
+  for (const row of ctx.$$('.desk-scores tbody tr')) {
+    const replay = evidence.personas[row.dataset.setup];
+    const expected = ['A', 'B'].map(user => (user === row.dataset.setup ? replay.strictSuccess : replay.oppositePersonaSuccess) ? 'Pass' : 'Fail');
+    assert.deepEqual([...row.querySelectorAll('td')].map(td => td.textContent), expected);
+  }
+  ctx.window.close();
+});
+
+test('Astra comparisons use separate denominators and a shared on-demand file for all 110 task entries', async () => {
+  const ctx = await boot({ url: 'https://benchmark.test/project/' });
+  const { evidence, routing } = studyData;
+  const values = ['profile_only', 'hri_only', 'full'].map(key =>
+    (100 * evidence.by_view[key].correct / evidence.per_view).toFixed(1));
+  for (const key of ['any', 'shuffled', 'matched']) {
+    values.push((routing.perTask.reduce((sum, task) => sum + task[key], 0) / routing.perTask.length).toFixed(2));
+  }
+  assert.deepEqual(ctx.$$('#diagnostics meter').map(m => m.value), values.map(Number));
+  assert.deepEqual(ctx.$$('#diagnostics figure b').map(b => b.textContent), values.map(v => v + '%'));
+  const requests = () => ctx.requests.filter(s => s.endsWith('astra-diagnostics.json'));
+  assert.equal(requests().length, 0);
+  for (const detail of ctx.$$('#diagnostics details')) {
+    detail.open = true;
+    detail.dispatchEvent(new ctx.window.Event('toggle'));
+    await new Promise(resolve => setImmediate(resolve));
+    const picker = detail.querySelector('select');
+    const text = detail.dataset.study === 'evidence';
+    assert.equal(picker.options.length, text ? 10 : 100);
+    assert.equal(picker.value, text ? '1' : '56');
+    for (let i = 0; i < picker.options.length; i++) {
+      picker.selectedIndex = i;
+      picker.dispatchEvent(new ctx.window.Event('change'));
+      assert.equal(Number(picker.value), text ? evidence.tasks[i] : routing.perTask[i].id);
+      const numbers = detail.querySelector('output').textContent.match(/\d+(?:\.\d+)?/g).map(Number);
+      const expected = text
+        ? [100, ...['profile_only', 'hri_only', 'full'].map(key => evidence.by_view[key].correct_by_task[i])]
+        : ['any', 'shuffled', 'matched'].map(key => Number(routing.perTask[i][key].toFixed(2)));
+      assert.deepEqual(numbers, expected);
+    }
+  }
+  assert.deepEqual(requests(), ['https://benchmark.test/project/data/astra-diagnostics.json']);
+  ctx.window.close();
+});
+
+test('a failed study download preserves the static figures and allows retry', async () => {
+  const options = { studyError: true };
+  const ctx = await boot(options);
+  const details = ctx.$('[data-study="routing"]');
+  details.open = true;
+  details.dispatchEvent(new ctx.window.Event('toggle'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(details.textContent, /Reopen this section/);
+  assert.equal(ctx.$$('#diagnostics meter').length, 6);
+  options.studyError = false;
+  details.dispatchEvent(new ctx.window.Event('toggle'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(details.querySelector('select').options.length, 100);
   ctx.window.close();
 });
 
@@ -1145,7 +1268,12 @@ test('a rollout permalink selects its policy and opens the existing task details
   ctx.$('#rollout-task-details').click();
   assert.equal(ctx.$('#task-dialog').open, true);
   assert.match(ctx.$('#task-dialog-content').textContent, /TASK 023/);
-  assert.equal(ctx.$('#task-dialog-content a'), null);
+  let scrolled = false;
+  ctx.$('#rollouts').scrollIntoView = () => { scrolled = true; };
+  ctx.$('.dialog-links a[href="#rollout-gemini4-23"]').click();
+  assert.ok(scrolled);
+  assert.equal(ctx.$('#task-dialog').open, false);
+  assert.equal(ctx.window.history.length, 1);
   ctx.window.close();
 });
 

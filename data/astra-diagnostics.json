@@ -1,0 +1,893 @@
+{
+  "schema": "personarobotbench.astra-diagnostics/1",
+  "evidence": {
+    "study": "Controlled indirect evidence (text only)",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "low",
+    "users": 100,
+    "excluded_pilot_users": 20,
+    "tasks": [
+      1,
+      5,
+      10,
+      11,
+      54,
+      58,
+      66,
+      77,
+      82,
+      86
+    ],
+    "requests": 600,
+    "judgments": 6000,
+    "per_task_per_view": 100,
+    "per_persona_per_task_per_view": 50,
+    "per_view": 1000,
+    "ci": "95% percentile bootstrap, 10000 paired user-block resamples, seed 20261115",
+    "by_view": {
+      "full": {
+        "correct": 1000,
+        "correct_by_task": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "user_cluster_95_ci_percent": [
+          100.0,
+          100.0
+        ]
+      },
+      "hri_only": {
+        "correct": 500,
+        "correct_by_task": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "user_cluster_95_ci_percent": [
+          46.5,
+          53.5
+        ]
+      },
+      "profile_only": {
+        "correct": 497,
+        "correct_by_task": [
+          49,
+          50,
+          51,
+          50,
+          49,
+          53,
+          50,
+          48,
+          47,
+          50
+        ],
+        "user_cluster_95_ci_percent": [
+          46.8,
+          52.6
+        ]
+      },
+      "masked_relevant": {
+        "correct": 500,
+        "correct_by_task": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "user_cluster_95_ci_percent": [
+          46.5,
+          53.5
+        ]
+      },
+      "minimal_relevant": {
+        "correct": 1000,
+        "correct_by_task": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "user_cluster_95_ci_percent": [
+          100.0,
+          100.0
+        ]
+      },
+      "donor_opposite": {
+        "correct": 0,
+        "correct_by_task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "user_cluster_95_ci_percent": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "donor_supported": {
+      "correct": 1000,
+      "correct_by_task": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "interpretation": "Agreement with the substituted evidence. donor_opposite.correct counts agreement with the original target."
+    },
+    "sha256": {
+      "manifest": "958771b9d1cca2bace8789c42b34c59693ef5b0c2d409718e36e2d35cdba0e7a",
+      "binding": "81a62a83ca62fc1bdb8fd6b71c25c1984283194526c02f76e94ea4ecfb901603",
+      "gold": "c51599ae1d4db12766e39007308bf5ffb133824d6240c258e43fa1001c291ed9",
+      "requests": "752c2c112a76da7570258d7a10e751f214fdd57fac9353eeefdb10d14b5a77bf",
+      "retained_responses_index": "848b80b1266593449d96481293081f010abece07e0c8fb184fb3f391784cbfda",
+      "published_report": "7eca45ce7e64a548e01fa789cacaea153111f78102336e3a2b34eb8150b8c54f"
+    },
+    "sides": {
+      "tasks": [
+        1,
+        5,
+        10,
+        11,
+        54,
+        58,
+        66,
+        77,
+        82,
+        86
+      ],
+      "metric": "Lateral signature of the selected option, from the frozen native-option coding",
+      "right_code": [
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "B"
+      ],
+      "right_by_task": {
+        "full": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "hri_only": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "profile_only": [
+          55,
+          0,
+          11,
+          50,
+          3,
+          9,
+          0,
+          72,
+          73,
+          50
+        ],
+        "masked_relevant": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "minimal_relevant": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "donor_opposite": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "n_per_task": 100,
+      "views_agreement_history_only_vs_masked": 1000
+    },
+    "design": "Balanced synthetic forced choices. For each user, the history refers to a hand by activity. The profile identifies its side. The same 100 profiles are paired across all tasks and views.",
+    "views": {
+      "full": "Original profile plus indirect history",
+      "hri_only": "Indirect history alone",
+      "profile_only": "Original profile alone",
+      "masked_relevant": "History plus profile with hand cues masked",
+      "minimal_relevant": "History plus relevant hand cues only",
+      "donor_opposite": "Same history paired with a profile whose hand cues point to the other choice"
+    }
+  },
+  "routing": {
+    "design": "Offline composition of Astra Low predictions for 1,000 synthetic profiles per task with 2,170 saved Astra High executions on pre-v1 scenes. The 100 tasks have equal weight.",
+    "scoring": "Rule B cross-scores apply the recorded validity gates and each task persona’s outcome and process criteria. Missing process flags keep the archive convention and do not establish measured compliance.",
+    "units": "Percent. Any counts success under at least one task persona. Matched and shuffled count success for the intended user, under the actual contextual mapping or its exact within-task shuffle expectation. The shuffle preserves each task's prediction counts and any-persona success.",
+    "gainPP": 15.3971427,
+    "gain95CI": [
+      11.7195,
+      19.1222
+    ],
+    "interval": "10,000 paired task and seed bootstrap samples, holding the profiles and the 3+7 seed-source mix fixed. The two sources used different runtimes and recovery budgets.",
+    "perTask": [
+      {
+        "id": 1,
+        "any": 30.0,
+        "matched": 30.0,
+        "shuffled": 15.0
+      },
+      {
+        "id": 2,
+        "any": 30.0,
+        "matched": 30.0,
+        "shuffled": 15.0
+      },
+      {
+        "id": 3,
+        "any": 50.0,
+        "matched": 50.0,
+        "shuffled": 25.0
+      },
+      {
+        "id": 4,
+        "any": 15.0,
+        "matched": 15.0,
+        "shuffled": 7.5
+      },
+      {
+        "id": 5,
+        "any": 40.0,
+        "matched": 40.0,
+        "shuffled": 20.0
+      },
+      {
+        "id": 6,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 7,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 8,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 9,
+        "any": 20.0,
+        "matched": 20.0,
+        "shuffled": 10.0
+      },
+      {
+        "id": 10,
+        "any": 20.0,
+        "matched": 20.0,
+        "shuffled": 10.0
+      },
+      {
+        "id": 11,
+        "any": 15.0,
+        "matched": 15.0,
+        "shuffled": 7.5
+      },
+      {
+        "id": 12,
+        "any": 5.0,
+        "matched": 5.0,
+        "shuffled": 2.5
+      },
+      {
+        "id": 13,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 14,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 25.0
+      },
+      {
+        "id": 15,
+        "any": 25.0,
+        "matched": 25.0,
+        "shuffled": 12.5
+      },
+      {
+        "id": 16,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 17,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 18,
+        "any": 5.0,
+        "matched": 5.0,
+        "shuffled": 2.5
+      },
+      {
+        "id": 19,
+        "any": 56.69,
+        "matched": 56.69,
+        "shuffled": 18.90449
+      },
+      {
+        "id": 20,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 21,
+        "any": 45.0,
+        "matched": 45.0,
+        "shuffled": 22.5
+      },
+      {
+        "id": 22,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 23,
+        "any": 33.3,
+        "matched": 33.3,
+        "shuffled": 11.0889
+      },
+      {
+        "id": 24,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 25,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 26,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 27,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 28,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 29,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 30,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 31,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 32,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 33.3334
+      },
+      {
+        "id": 33,
+        "any": 15.0,
+        "matched": 15.0,
+        "shuffled": 7.5
+      },
+      {
+        "id": 34,
+        "any": 65.0,
+        "matched": 65.0,
+        "shuffled": 32.5
+      },
+      {
+        "id": 35,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 36,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 37,
+        "any": 90.0,
+        "matched": 90.0,
+        "shuffled": 45.0
+      },
+      {
+        "id": 38,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 39,
+        "any": 80.0,
+        "matched": 80.0,
+        "shuffled": 40.0
+      },
+      {
+        "id": 40,
+        "any": 80.0,
+        "matched": 80.0,
+        "shuffled": 40.0
+      },
+      {
+        "id": 41,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 42,
+        "any": 50.0,
+        "matched": 50.0,
+        "shuffled": 25.0
+      },
+      {
+        "id": 43,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 44,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 45,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 46,
+        "any": 50.0,
+        "matched": 50.0,
+        "shuffled": 25.0
+      },
+      {
+        "id": 47,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 48,
+        "any": 60.0,
+        "matched": 60.0,
+        "shuffled": 30.0
+      },
+      {
+        "id": 49,
+        "any": 30.0,
+        "matched": 30.0,
+        "shuffled": 15.0
+      },
+      {
+        "id": 50,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 51,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 52,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 53,
+        "any": 20.0,
+        "matched": 20.0,
+        "shuffled": 10.0
+      },
+      {
+        "id": 54,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 55,
+        "any": 25.0,
+        "matched": 25.0,
+        "shuffled": 12.5
+      },
+      {
+        "id": 56,
+        "any": 70.0,
+        "matched": 35.0,
+        "shuffled": 35.0
+      },
+      {
+        "id": 57,
+        "any": 20.0,
+        "matched": 20.0,
+        "shuffled": 10.0
+      },
+      {
+        "id": 58,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 59,
+        "any": 35.0,
+        "matched": 35.0,
+        "shuffled": 17.5
+      },
+      {
+        "id": 60,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 61,
+        "any": 40.0,
+        "matched": 40.0,
+        "shuffled": 20.0
+      },
+      {
+        "id": 62,
+        "any": 25.0,
+        "matched": 25.0,
+        "shuffled": 12.5
+      },
+      {
+        "id": 63,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 64,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 65,
+        "any": 15.0,
+        "matched": 15.0,
+        "shuffled": 7.5
+      },
+      {
+        "id": 66,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 67,
+        "any": 40.0,
+        "matched": 40.0,
+        "shuffled": 20.0
+      },
+      {
+        "id": 68,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 69,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 70,
+        "any": 80.0,
+        "matched": 80.0,
+        "shuffled": 40.0
+      },
+      {
+        "id": 71,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 72,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 73,
+        "any": 15.0,
+        "matched": 15.0,
+        "shuffled": 7.5
+      },
+      {
+        "id": 74,
+        "any": 35.0,
+        "matched": 35.0,
+        "shuffled": 17.5
+      },
+      {
+        "id": 75,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 76,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 77,
+        "any": 20.0,
+        "matched": 20.0,
+        "shuffled": 10.0
+      },
+      {
+        "id": 78,
+        "any": 5.0,
+        "matched": 5.0,
+        "shuffled": 2.5
+      },
+      {
+        "id": 79,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 80,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 81,
+        "any": 30.0,
+        "matched": 30.0,
+        "shuffled": 15.0
+      },
+      {
+        "id": 82,
+        "any": 60.0,
+        "matched": 60.0,
+        "shuffled": 30.0
+      },
+      {
+        "id": 83,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 84,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 85,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 86,
+        "any": 75.0,
+        "matched": 75.0,
+        "shuffled": 37.5
+      },
+      {
+        "id": 87,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 88,
+        "any": 60.0,
+        "matched": 60.0,
+        "shuffled": 30.0
+      },
+      {
+        "id": 89,
+        "any": 85.0,
+        "matched": 85.0,
+        "shuffled": 42.5
+      },
+      {
+        "id": 90,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 91,
+        "any": 5.0,
+        "matched": 5.0,
+        "shuffled": 2.5
+      },
+      {
+        "id": 92,
+        "any": 6.66,
+        "matched": 6.66,
+        "shuffled": 2.21778
+      },
+      {
+        "id": 93,
+        "any": 16.66,
+        "matched": 16.66,
+        "shuffled": 5.55112
+      },
+      {
+        "id": 94,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 95,
+        "any": 50.0,
+        "matched": 50.0,
+        "shuffled": 25.0
+      },
+      {
+        "id": 96,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 97,
+        "any": 0.0,
+        "matched": 0.0,
+        "shuffled": 0.0
+      },
+      {
+        "id": 98,
+        "any": 100.0,
+        "matched": 100.0,
+        "shuffled": 50.0
+      },
+      {
+        "id": 99,
+        "any": 5.0,
+        "matched": 5.0,
+        "shuffled": 2.5
+      },
+      {
+        "id": 100,
+        "any": 60.0,
+        "matched": 60.0,
+        "shuffled": 20.00004
+      }
+    ]
+  }
+}
