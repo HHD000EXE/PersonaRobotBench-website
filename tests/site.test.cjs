@@ -20,7 +20,7 @@ for (const example of examples) {
 
 // Synthetic scores exercise display behavior independently of paper results.
 const leaderboardFixture = {
-  schema: 'personarobotbench.website-leaderboard/1', updated: '2026-10-25',
+  schema: 'personarobotbench.website-leaderboard/1', updated: '2026-10-25', snapshotLabel: 'Historical evaluation results',
   description: 'Reported evaluations with explicit criteria.',
   boards: [{ id: 'strict', title: 'Personalized success', metric: 'Success rate',
     description: 'Goal, process and fidelity must pass.', notes: ['Different trial budgets are shown per policy.'],
@@ -185,13 +185,13 @@ test('all 100 task cards and dialogs use their own initial scene preview', async
     imagePaths.add(task.preview.image);
     button.click();
     assert.equal(ctx.$('.dialog-cover img').src, previewUrl.href);
-    assert.match(ctx.$('.dialog-note').textContent, /November 26, 2026 release/);
+    assert.match(ctx.$('.dialog-note').textContent, /v2 starting scene/);
     assert.equal(ctx.$('.dialog-cover img').alt, task.preview.alt);
     assertPublicGitHubLink(ctx);
     ctx.$('.dialog-close').click();
   }
   assert.equal(imagePaths.size, 100);
-  assert.match(ctx.$('.task-footer p').textContent, /starting scene from the November 26 release/);
+  assert.match(ctx.$('.task-footer p').textContent, /v2 starting scene/);
   ctx.window.close();
 });
 
@@ -530,7 +530,7 @@ test('leaderboard ranks only within each scoring criterion without a settings pa
   assert.match(ctx.$('.leaderboard-board').textContent, /Goal, process and fidelity must pass/);
   assert.equal(ctx.$('.leaderboard-protocols'), null);
   assert.doesNotMatch(ctx.$('#leaderboard-boards').textContent, /Evaluation settings & coverage/);
-  assert.equal(ctx.$('#leaderboard-status').textContent, 'Results as of 2026-10-25');
+  assert.equal(ctx.$('#leaderboard-status').textContent, 'Historical evaluation results');
   assert.ok(ctx.$('figure.leaderboard-chart figcaption'));
   assert.ok(ctx.$('.leaderboard-bars[role="list"]'));
   assert.equal(ctx.$('#leaderboard a[download]'), null);
@@ -713,7 +713,7 @@ test('Task 1 overview switches between persona A and persona B recorded rollouts
   assert.equal(videoLink.hasAttribute('href'), false);
   assert.equal(player.hidden, true);
   assert.equal(ctx.$('#scene-viewport').hidden, false);
-  assert.match(ctx.$('#overview-rollout-note').textContent, /November 26, 2026 scene/);
+  assert.match(ctx.$('#overview-rollout-note').textContent, /v2 scene preview/);
   assert.equal(ctx.$('#overview-evidence').getAttribute('href'), 'assets/overview/task001-astra-evidence.json');
   ctx.window.close();
 });
@@ -1043,8 +1043,8 @@ test('the curated task rollout gallery omits withdrawn demos and private-reposit
   for (const example of shippedExamples) assert.equal(withdrawn.has(example.id), false);
   for (const key of rolloutChoices(ctx)) assert.equal(withdrawn.has(Number(key.split('-').at(-1))), false);
   assert.equal(ctx.$('#rollouts-title').textContent, 'Task rollout gallery');
-  assert.match(ctx.$('#rollouts-version-note').textContent, /before the November 26, 2026 scene and materials update/);
-  assert.match(ctx.$('#rollout-version').textContent, /Earlier task version/);
+  assert.match(ctx.$('#rollouts-version-note').textContent, /pre-v1 task scenes/);
+  assert.match(ctx.$('#rollout-version').textContent, /Pre-v1 scene/);
   assert.match(ctx.$('.hero-actions a').textContent, /Explore the task gallery/);
   assert.equal(ctx.$('.hero-actions a').getAttribute('href'), '#tasks');
   assert.equal(ctx.$('#evaluation'), null);

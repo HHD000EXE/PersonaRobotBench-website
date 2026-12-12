@@ -2,18 +2,20 @@
   "schema": "personarobotbench.website-leaderboard/1",
   "updated": "2026-11-26",
   "title": "Policy leaderboard",
+  "snapshotLabel": "Historical evaluation results",
   "description": "Reported performance of the evaluated persona-conditioned policy configurations.",
   "boards": [
     {
       "id": "strict",
       "title": "Stage 2 · strict-success leaderboard",
       "metric": "Task-balanced strict success (%)",
-      "description": "100 tasks · 217 authored persona cases · privileged state and goals · assisted skills · no RGB",
+      "description": "Models select skills from structured simulator state and supplied preferences on pre-v1 scenes.",
       "notes": [
+        "Models choose skill arguments from structured state and reference goals. Assisted controllers execute skills in Isaac Sim, where measured outcomes and process are scored.",
         "Success requires the native persona goal, physical nonfixture evidence, valid and faithful execution, no timeout and no controller error.",
         "Trials are averaged within observed personas, personas within each task, and all 100 tasks equally. Infrastructure outcomes remain unscored.",
         "Trial counts, reasoning effort, budgets, harness revisions and recovery procedures differ; ordering is descriptive.",
-        "The November 26 release supplies the complete Opus API and CLI cohorts. The ten-seed Astra point follows the paper. The trials shown here predate the November scene update.",
+        "Both Opus rows use complete archived API and CLI cohorts. The ten-seed Astra point follows the paper.",
         "Trial-level binomial intervals do not account for episodes clustered within tasks. Interpret small score differences in light of the differing evaluation protocols."
       ],
       "rows": [
@@ -24,7 +26,7 @@
           "scorePercent": 32.9,
           "coverage": "651 / 651",
           "protocol": "Medium reasoning · 3 trials/persona · seeds 100–102 · 651 trials · 64 assisted actions",
-          "notes": "Rule A 32.89% / Rule B 31.22%; persona gap 19.3 / 22.0 pp. Fable uses three seeds per persona while the other execution cohorts use ten."
+          "notes": "Rule A 32.89% / Rule B 31.22%; persona gap 19.3 / 22.0 pp. Fable uses three seeds per persona. The other main cohorts use ten and the Astra medium pilot uses one."
         },
         {
           "id": "gemini4",
@@ -87,7 +89,7 @@
       "title": "Stage 1 · persona recall gap",
       "metric": "Hard-tier within-task persona recall gap (pp)",
       "unit": "pp",
-      "description": "100 tasks · 217 task-local personas · 200,000 planned decisions per model · five model families",
+      "description": "Models predict a task-local persona from profiles and interaction history across 100 tasks.",
       "notes": [
         "Lower is better. A smaller gap means persona recall stays even across a task's personas instead of collapsing to a task-dependent default.",
         "The gap is the mean within-task range of persona recall: higher values mean the policy falls back to stronger task-dependent defaults.",
@@ -156,7 +158,7 @@
     "archivedFigure": "CoRL Late Breaking Results/figures/policy_leaderboard.pdf",
     "archivedFigureSha256": "faed740590b96505c721989c1bdba6c2fe48e18a3727551c066a96123250a63e",
     "evidenceSnapshot": "Derived counts are included in the public downloadable data; access to the private paper source is not required to inspect these counts.",
-    "sourceMethod": "Stage 1 and the pooled Astra High point follow the cited paper tables. The Opus API, Opus CLI, Gemini and Fable strict rates were recomputed from the November 26 release's per-persona counts. DeepSeek and the Astra pilot retain their archived strict evidence.",
+    "sourceMethod": "Stage 1 and the pooled Astra High point follow the cited paper tables. The Opus API, Opus CLI, Gemini and Fable strict rates were recomputed from archived per-persona counts. DeepSeek and the Astra pilot retain their archived strict evidence.",
     "rawSourceHashes": {
       "Opus 5.5 (API; high)": "67da45a61a66f29af0b13dbe56b477967c4f73d4398cdf0dac73889ab36743b1",
       "Opus 5.5 (CLI; high)": "f5f449b7512cc130ba06b75f8b53e7e4edab35c2390afd1e890d7582d1fc3ab9",

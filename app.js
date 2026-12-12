@@ -90,7 +90,7 @@
       '</span><h2 id="task-dialog-title">' + escape(titleFor(task)) + '</h2><p class="dialog-instruction">“' + escape(task.instruction) +
       '”</p><div class="dialog-personas">' + task.personas.map((persona) => '<div class="dialog-persona"><span class="mono small-label">PERSONA ' + escape(persona.id) +
         '</span><p>' + escape(persona.description) + '</p></div>').join("") +
-      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the initial scene from the November 26, 2026 release.' +
+      '</div><p class="dialog-note">These are authored, task-local persona cases. The preview shows the v2 starting scene.' +
       ([20, 21].includes(task.id) ? " This imported task has documented differences and incomplete validation; consult its package notes." : "") +
       '</p></div>';
     const dialog = $("#task-dialog");
@@ -542,7 +542,7 @@
         '<span class="visually-hidden">. Scale: 0 to ' + axisMax + (unit === "%" ? " percent" : " " + escape(unit)) + '.</span></figcaption><div class="leaderboard-chart-axis" aria-hidden="true"><div class="leaderboard-axis-track">' + tickMarkup + '</div></div><ol class="leaderboard-bars" role="list" aria-label="Policies ' + (lowerIsBetter ? 'ordered by ' + escape(board.metric) + ', lowest first' : 'ranked by ' + escape(board.metric)) + '">' + chartRows +
         '</ol></figure>' + notesBlock + '</section>';
     }).join("");
-    $("#leaderboard-status").textContent = data.updated ? "Results as of " + data.updated : "";
+    $("#leaderboard-status").textContent = data.snapshotLabel || "";
   }
 
   async function loadLeaderboard() {

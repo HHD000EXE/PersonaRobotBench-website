@@ -666,8 +666,10 @@ def verify(root: Path) -> dict[str, int | str]:
     local_reference(overview["provenance"], root)
     evidence = json.loads((root / overview["provenance"]).read_text())
     task1 = next(t for t in tasks if t["id"] == 1)
-    previews = json.loads((root / task1["preview"]["provenance"]).read_text())["previews"]
-    current = next(record for record in previews if record["taskId"] == 1)
+    preview_manifest = json.loads((root / task1["preview"]["provenance"]).read_text())
+    assert overview["simulationSceneVersion"] == evidence["simulationSceneVersion"] == preview_manifest["authoredSceneVersion"]
+    assert overview["renderVersion"] == evidence["renderVersion"] == preview_manifest["renderVersion"]
+    current = next(record for record in preview_manifest["previews"] if record["taskId"] == 1)
     assert current["sourceLayers"][evidence["releaseScene"]] == evidence["sceneSha256"]
     assert evidence["model"] == "gpt-6-astra" and evidence["reasoningEffort"] == "high"
     assert evidence["sameMeasuredInitialPoses"] and len({row["seed"] for row in evidence["personas"].values()}) == 1

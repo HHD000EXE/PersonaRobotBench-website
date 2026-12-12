@@ -157,7 +157,7 @@
       "sha256": "0f2a5169c3eb9eac18d9ab9710929e33f453dcb2b5334faf03b6c570c83c8a10",
       "provenance": "data/task-preview-provenance.json",
       "taskId": 1,
-      "role": "Initial scene of the November 26, 2026 release."
+      "role": "v2 initial-scene render of the v1 Task 1 layout."
     },
     {
       "asset": "assets/scene-bookshelf.webp",

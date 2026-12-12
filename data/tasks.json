@@ -35,11 +35,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/shared_desk/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/shared_desk/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/shared_desk/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/shared_desk/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-001.webp",
-      "alt": "Task 1 — Shared Desk Configuration: furnished starting scene from the November 26 release.",
+      "alt": "Task 1 — Shared Desk Configuration: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -79,11 +79,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/glass_organization/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/glass_organization/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/glass_organization/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/glass_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-002.webp",
-      "alt": "Task 2 — Personalized Household Glass Organization: furnished starting scene from the November 26 release.",
+      "alt": "Task 2 — Personalized Household Glass Organization: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -123,11 +123,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lift_table/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lift_table/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lift_table/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lift_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-003.webp",
-      "alt": "Task 3 — Personalized Lift Table Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 3 — Personalized Lift Table Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -177,11 +177,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/travel_packing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/travel_packing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/travel_packing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/travel_packing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-004.webp",
-      "alt": "Task 4 — Personalized Traveling Assistant: furnished starting scene from the November 26 release.",
+      "alt": "Task 4 — Personalized Traveling Assistant: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -225,11 +225,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/coffee_station/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/coffee_station/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/coffee_station/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/coffee_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-005.webp",
-      "alt": "Task 5 — Personalized Coffee Station Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 5 — Personalized Coffee Station Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -271,11 +271,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/kitchen_organization/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/kitchen_organization/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/kitchen_organization/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/kitchen_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-006.webp",
-      "alt": "Task 6 — Personalized Kitchen Organization: furnished starting scene from the November 26 release.",
+      "alt": "Task 6 — Personalized Kitchen Organization: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -317,11 +317,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/shoe_storage/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/shoe_storage/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/shoe_storage/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/shoe_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-007.webp",
-      "alt": "Task 7 — Personalized Shoe Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 7 — Personalized Shoe Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -363,11 +363,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_organization/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_organization/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_organization/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-008.webp",
-      "alt": "Task 8 — Personalized Laundry Organization: furnished starting scene from the November 26 release.",
+      "alt": "Task 8 — Personalized Laundry Organization: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -415,11 +415,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dining_table/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dining_table/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dining_table/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dining_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-009.webp",
-      "alt": "Task 9 — Dining Table Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 9 — Dining Table Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -463,11 +463,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bedside_table/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bedside_table/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bedside_table/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bedside_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-010.webp",
-      "alt": "Task 10 — Bedside Table Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 10 — Bedside Table Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -509,11 +509,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mug_handover/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mug_handover/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mug_handover/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mug_handover/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-011.webp",
-      "alt": "Task 11 — Personalized Handover: furnished starting scene from the November 26 release.",
+      "alt": "Task 11 — Personalized Handover: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -557,11 +557,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/living_room/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/living_room/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/living_room/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/living_room/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-012.webp",
-      "alt": "Task 12 — Living Room Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 12 — Living Room Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -604,11 +604,11 @@
         "preferences": "Arrange books as a neat color progression on the eye-level shelf, red through purple."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/book_organization/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/book_organization/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/book_organization/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/book_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-013.webp",
-      "alt": "Task 13 — Personalized Book Organization: furnished starting scene from the November 26 release.",
+      "alt": "Task 13 — Personalized Book Organization: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -666,11 +666,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/whiteboard_reset/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/whiteboard_reset/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/whiteboard_reset/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/whiteboard_reset/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-014.webp",
-      "alt": "Task 14 — Personalized Whiteboard Reset: furnished starting scene from the November 26 release.",
+      "alt": "Task 14 — Personalized Whiteboard Reset: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -717,11 +717,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/container_stacking/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/container_stacking/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/container_stacking/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/container_stacking/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-015.webp",
-      "alt": "Task 15 — Personalized Container Stacking: furnished starting scene from the November 26 release.",
+      "alt": "Task 15 — Personalized Container Stacking: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -765,11 +765,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drawer_organizer/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drawer_organizer/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drawer_organizer/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drawer_organizer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-016.webp",
-      "alt": "Task 16 — Personalized Drawer Organizer: furnished starting scene from the November 26 release.",
+      "alt": "Task 16 — Personalized Drawer Organizer: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -809,11 +809,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/breakfast_preparation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/breakfast_preparation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/breakfast_preparation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/breakfast_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-017.webp",
-      "alt": "Task 17 — Personalized Breakfast Selection: furnished starting scene from the November 26 release.",
+      "alt": "Task 17 — Personalized Breakfast Selection: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -853,11 +853,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/beverage_selection/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/beverage_selection/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/beverage_selection/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/beverage_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-018.webp",
-      "alt": "Task 18 — Personalized Beverage Selection: furnished starting scene from the November 26 release.",
+      "alt": "Task 18 — Personalized Beverage Selection: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -930,11 +930,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/product_photography/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/product_photography/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/product_photography/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/product_photography/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-019.webp",
-      "alt": "Task 19 — Personalized Camera Viewpoint: furnished starting scene from the November 26 release.",
+      "alt": "Task 19 — Personalized Camera Viewpoint: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -970,12 +970,12 @@
         "preferences": {}
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/supply_rack/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/supply_rack/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/supply_rack/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/supply_rack/config/personas.json",
     "statusNote": "Imported package; validation differences and incomplete validation are documented in the repository.",
     "preview": {
       "image": "assets/task-scenes/task-020.webp",
-      "alt": "Task 20 — Supply Rack Arrangement: furnished starting scene from the November 26 release.",
+      "alt": "Task 20 — Supply Rack Arrangement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1023,12 +1023,12 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/medication_prep/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/medication_prep/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/medication_prep/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/medication_prep/config/personas.json",
     "statusNote": "Imported package; validation differences and incomplete validation are documented in the repository.",
     "preview": {
       "image": "assets/task-scenes/task-021.webp",
-      "alt": "Task 21 — Morning Medication Preparation: furnished starting scene from the November 26 release.",
+      "alt": "Task 21 — Morning Medication Preparation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1136,11 +1136,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/xylophone_performance/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/xylophone_performance/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/xylophone_performance/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/xylophone_performance/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-022.webp",
-      "alt": "Task 22 — Personalized Xylophone Performance: furnished starting scene from the November 26 release.",
+      "alt": "Task 22 — Personalized Xylophone Performance: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1189,11 +1189,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/walking_companion/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/walking_companion/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/walking_companion/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/walking_companion/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-023.webp",
-      "alt": "Task 23 — Walking Companion: furnished starting scene from the November 26 release.",
+      "alt": "Task 23 — Walking Companion: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1242,11 +1242,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tree_drawing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tree_drawing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tree_drawing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tree_drawing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-024.webp",
-      "alt": "Task 24 — Tree Drawing: furnished starting scene from the November 26 release.",
+      "alt": "Task 24 — Tree Drawing: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1282,11 +1282,11 @@
         "preferences": "Use the oblique camera view with the specimen centered on the mat; leave the page on its source tray."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/document_camera_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/document_camera_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/document_camera_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/document_camera_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-025.webp",
-      "alt": "Task 25 — Document Camera Work Surface: furnished starting scene from the November 26 release.",
+      "alt": "Task 25 — Document Camera Work Surface: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1333,11 +1333,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/serving_tray_loading/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/serving_tray_loading/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/serving_tray_loading/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/serving_tray_loading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-026.webp",
-      "alt": "Task 26 — Personalized Serving Tray Loading: furnished starting scene from the November 26 release.",
+      "alt": "Task 26 — Personalized Serving Tray Loading: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1386,11 +1386,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/object_inspection/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/object_inspection/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/object_inspection/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/object_inspection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-027.webp",
-      "alt": "Task 27 — Object Inspection: furnished starting scene from the November 26 release.",
+      "alt": "Task 27 — Object Inspection: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1439,11 +1439,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/part_retrieval/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/part_retrieval/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/part_retrieval/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/part_retrieval/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-028.webp",
-      "alt": "Task 28 — Part Retrieval: furnished starting scene from the November 26 release.",
+      "alt": "Task 28 — Part Retrieval: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1486,11 +1486,11 @@
         "preferences": "Aim centrally and enable side-to-side oscillation."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/fan_adjustment/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/fan_adjustment/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/fan_adjustment/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/fan_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-029.webp",
-      "alt": "Task 29 — Personalized Fan Adjustment: furnished starting scene from the November 26 release.",
+      "alt": "Task 29 — Personalized Fan Adjustment: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1526,11 +1526,11 @@
         "preferences": "Put the orange-banded 22, 24 and 26 mm sockets upright in the pickup tray and lay the ratchet flat behind them. Leave the blue-banded 12, 14 and 16 mm sockets at their original positions; my large fasteners use the larger set."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/socket_set_preparation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/socket_set_preparation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/socket_set_preparation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/socket_set_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-030.webp",
-      "alt": "Task 30 — Personalized Socket Set Preparation: furnished starting scene from the November 26 release.",
+      "alt": "Task 30 — Personalized Socket Set Preparation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1579,11 +1579,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/object_search/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/object_search/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/object_search/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/object_search/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-031.webp",
-      "alt": "Task 31 — Object Search: furnished starting scene from the November 26 release.",
+      "alt": "Task 31 — Object Search: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1632,11 +1632,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/greeting/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/greeting/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/greeting/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/greeting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-032.webp",
-      "alt": "Task 32 — Greeting: furnished starting scene from the November 26 release.",
+      "alt": "Task 32 — Greeting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1672,11 +1672,11 @@
         "preferences": "For my tall-stock job, stand the orange 190 mm block upright at the centre of the drill table, lower the table to 0.86 m, and leave the blue flat block on the source counter. Keep the spindle off and leave clearance below its tip; do not drill."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drill_press_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drill_press_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drill_press_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drill_press_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-033.webp",
-      "alt": "Task 33 — Personalized Drill Press Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 33 — Personalized Drill Press Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1712,11 +1712,11 @@
         "preferences": "Place the same sensor housing upright at the centre of the turntable, align it with the turntable index, and set the index to minus 90 degrees so the orange side fins face me. I inspect the side cooling feature."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/inspection_turntable_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/inspection_turntable_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/inspection_turntable_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/inspection_turntable_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-034.webp",
-      "alt": "Task 34 — Personalized Inspection Turntable Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 34 — Personalized Inspection Turntable Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1765,11 +1765,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/door_assistance/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/door_assistance/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/door_assistance/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/door_assistance/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-035.webp",
-      "alt": "Task 35 — Door Assistance: furnished starting scene from the November 26 release.",
+      "alt": "Task 35 — Door Assistance: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1809,11 +1809,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tool_handover/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tool_handover/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tool_handover/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tool_handover/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-036.webp",
-      "alt": "Task 36 — Tool Handover: furnished starting scene from the November 26 release.",
+      "alt": "Task 36 — Tool Handover: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1849,11 +1849,11 @@
         "preferences": "I am tired or shorter: place the heavy part near the front edge at normal table height."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/ergonomic_part_delivery/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/ergonomic_part_delivery/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/ergonomic_part_delivery/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/ergonomic_part_delivery/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-037.webp",
-      "alt": "Task 37 — Ergonomic Part Delivery: furnished starting scene from the November 26 release.",
+      "alt": "Task 37 — Ergonomic Part Delivery: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1893,11 +1893,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/workstation_cleanup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/workstation_cleanup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/workstation_cleanup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/workstation_cleanup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-038.webp",
-      "alt": "Task 38 — Workstation Cleanup: furnished starting scene from the November 26 release.",
+      "alt": "Task 38 — Workstation Cleanup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1933,11 +1933,11 @@
         "preferences": "I work in assembly: place the finished part directly in the transport box."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cnc_unloading/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cnc_unloading/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cnc_unloading/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cnc_unloading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-039.webp",
-      "alt": "Task 39 — CNC Part Unloading: furnished starting scene from the November 26 release.",
+      "alt": "Task 39 — CNC Part Unloading: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -1973,11 +1973,11 @@
         "preferences": "Store fruits on the lower shelf and drinks on the upper shelf; group both snacks together at the front."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/fridge_organization/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/fridge_organization/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/fridge_organization/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/fridge_organization/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-040.webp",
-      "alt": "Task 40 — Personalized Fridge Organization: furnished starting scene from the November 26 release.",
+      "alt": "Task 40 — Personalized Fridge Organization: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2013,11 +2013,11 @@
         "preferences": "Put the mat near the window, the bottle to its left, and both dumbbells on the rack."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/workout_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/workout_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/workout_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/workout_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-041.webp",
-      "alt": "Task 41 — Personalized Home Workout Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 41 — Personalized Home Workout Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2053,11 +2053,11 @@
         "preferences": "Place my car keys inside the small storage box in the shoe cabinet."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/car_key_placement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/car_key_placement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/car_key_placement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/car_key_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-042.webp",
-      "alt": "Task 42 — Personalized Car Key Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 42 — Personalized Car Key Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2093,11 +2093,11 @@
         "preferences": "Use all four pillows upright, two per side: a rear pillow at the headboard and one in front of it."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bed_arrangement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bed_arrangement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bed_arrangement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bed_arrangement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-043.webp",
-      "alt": "Task 43 — Personalized Bed Arrangement: furnished starting scene from the November 26 release.",
+      "alt": "Task 43 — Personalized Bed Arrangement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2133,11 +2133,11 @@
         "preferences": "Fully lower the blind and set the slats to the partially open privacy angle."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/window_blind/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/window_blind/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/window_blind/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/window_blind/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-044.webp",
-      "alt": "Task 44 — Personalized Window Blind Adjustment: furnished starting scene from the November 26 release.",
+      "alt": "Task 44 — Personalized Window Blind Adjustment: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2198,11 +2198,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tool_pegboard_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tool_pegboard_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tool_pegboard_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tool_pegboard_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-045.webp",
-      "alt": "Task 45 — Personalized Tool Pegboard Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 45 — Personalized Tool Pegboard Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2242,11 +2242,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/wine_bottle/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/wine_bottle/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/wine_bottle/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/wine_bottle/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-046.webp",
-      "alt": "Task 46 — Personalized Wine Bottle Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 46 — Personalized Wine Bottle Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2293,11 +2293,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/toy_cleanup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/toy_cleanup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/toy_cleanup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/toy_cleanup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-047.webp",
-      "alt": "Task 47 — Personalized Toy Cleanup: furnished starting scene from the November 26 release.",
+      "alt": "Task 47 — Personalized Toy Cleanup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2337,11 +2337,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/plant_placement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/plant_placement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/plant_placement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/plant_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-048.webp",
-      "alt": "Task 48 — Personalized Plant Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 48 — Personalized Plant Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2383,11 +2383,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/phone_placement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/phone_placement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/phone_placement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/phone_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-049.webp",
-      "alt": "Task 49 — Personalized Phone Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 49 — Personalized Phone Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2427,11 +2427,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lamp_dimmer/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lamp_dimmer/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lamp_dimmer/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lamp_dimmer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-050.webp",
-      "alt": "Task 50 — Personalized Lamp Dimmer Setting: furnished starting scene from the November 26 release.",
+      "alt": "Task 50 — Personalized Lamp Dimmer Setting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2487,11 +2487,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/stamp_press_operation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/stamp_press_operation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/stamp_press_operation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/stamp_press_operation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-051.webp",
-      "alt": "Task 51 — Personalized Stamp Press Operation: furnished starting scene from the November 26 release.",
+      "alt": "Task 51 — Personalized Stamp Press Operation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2531,11 +2531,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drawer_selection/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/drawer_selection/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drawer_selection/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/drawer_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-052.webp",
-      "alt": "Task 52 — Personalized Drawer Selection: furnished starting scene from the November 26 release.",
+      "alt": "Task 52 — Personalized Drawer Selection: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2575,11 +2575,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tablet_stand/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tablet_stand/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tablet_stand/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tablet_stand/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-053.webp",
-      "alt": "Task 53 — Personalized Tablet Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 53 — Personalized Tablet Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2621,11 +2621,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/speaker_facing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/speaker_facing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/speaker_facing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/speaker_facing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-054.webp",
-      "alt": "Task 54 — Personalized Speaker Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 54 — Personalized Speaker Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2665,11 +2665,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/magazine_placement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/magazine_placement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/magazine_placement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/magazine_placement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-055.webp",
-      "alt": "Task 55 — Personalized Magazine Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 55 — Personalized Magazine Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2712,11 +2712,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laptop_lid/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laptop_lid/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laptop_lid/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laptop_lid/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-056.webp",
-      "alt": "Task 56 — Personalized Laptop Placement: furnished starting scene from the November 26 release.",
+      "alt": "Task 56 — Personalized Laptop Placement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2760,11 +2760,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/plant_arrangement/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/plant_arrangement/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/plant_arrangement/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/plant_arrangement/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-057.webp",
-      "alt": "Task 57 — Personalized Plant Arrangement: furnished starting scene from the November 26 release.",
+      "alt": "Task 57 — Personalized Plant Arrangement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2810,11 +2810,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bathroom_counter/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bathroom_counter/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bathroom_counter/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bathroom_counter/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-058.webp",
-      "alt": "Task 58 — Personalized Bathroom Counter: furnished starting scene from the November 26 release.",
+      "alt": "Task 58 — Personalized Bathroom Counter: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2858,11 +2858,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mail_sorting/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mail_sorting/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mail_sorting/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mail_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-059.webp",
-      "alt": "Task 59 — Personalized Mail Sorting: furnished starting scene from the November 26 release.",
+      "alt": "Task 59 — Personalized Mail Sorting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2906,11 +2906,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bottle_storage/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/bottle_storage/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bottle_storage/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/bottle_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-060.webp",
-      "alt": "Task 60 — Personalized Bottle Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 60 — Personalized Bottle Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -2955,11 +2955,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/charging_station/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/charging_station/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/charging_station/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/charging_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-061.webp",
-      "alt": "Task 61 — Personalized Charging Station: furnished starting scene from the November 26 release.",
+      "alt": "Task 61 — Personalized Charging Station: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3003,11 +3003,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/entryway_tidy/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/entryway_tidy/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/entryway_tidy/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/entryway_tidy/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-062.webp",
-      "alt": "Task 62 — Personalized Entryway Tidying: furnished starting scene from the November 26 release.",
+      "alt": "Task 62 — Personalized Entryway Tidying: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3055,11 +3055,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dish_putaway/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dish_putaway/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dish_putaway/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dish_putaway/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-063.webp",
-      "alt": "Task 63 — Personalized Dish Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 63 — Personalized Dish Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3107,11 +3107,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cleaning_supplies/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cleaning_supplies/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cleaning_supplies/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cleaning_supplies/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-064.webp",
-      "alt": "Task 64 — Personalized Cleaning Supplies Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 64 — Personalized Cleaning Supplies Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3157,11 +3157,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/reading_corner/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/reading_corner/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/reading_corner/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/reading_corner/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-065.webp",
-      "alt": "Task 65 — Personalized Reading Corner: furnished starting scene from the November 26 release.",
+      "alt": "Task 65 — Personalized Reading Corner: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3201,11 +3201,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tabletop_transfer/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tabletop_transfer/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tabletop_transfer/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tabletop_transfer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-066.webp",
-      "alt": "Task 66 — Tabletop Transfer Route: furnished starting scene from the November 26 release.",
+      "alt": "Task 66 — Tabletop Transfer Route: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3245,11 +3245,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/transport_orientation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/transport_orientation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/transport_orientation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/transport_orientation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-067.webp",
-      "alt": "Task 67 — Object Transport Orientation: furnished starting scene from the November 26 release.",
+      "alt": "Task 67 — Object Transport Orientation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3289,11 +3289,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lifted_transfer/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lifted_transfer/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lifted_transfer/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lifted_transfer/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-068.webp",
-      "alt": "Task 68 — Lifted vs. Pushed Transfer: furnished starting scene from the November 26 release.",
+      "alt": "Task 68 — Lifted vs. Pushed Transfer: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3333,11 +3333,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cup_grasp/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cup_grasp/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cup_grasp/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cup_grasp/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-069.webp",
-      "alt": "Task 69 — Cup Grasp Region: furnished starting scene from the November 26 release.",
+      "alt": "Task 69 — Cup Grasp Region: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3383,11 +3383,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/jar_sorting/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/jar_sorting/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/jar_sorting/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/jar_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-070.webp",
-      "alt": "Task 70 — Personalized Jar Sorting: furnished starting scene from the November 26 release.",
+      "alt": "Task 70 — Personalized Jar Sorting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3449,11 +3449,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/waste_sorting/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/waste_sorting/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/waste_sorting/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/waste_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-071.webp",
-      "alt": "Task 71 — Personalized Waste Sorting: furnished starting scene from the November 26 release.",
+      "alt": "Task 71 — Personalized Waste Sorting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3503,11 +3503,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_sorting/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_sorting/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_sorting/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_sorting/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-072.webp",
-      "alt": "Task 72 — Personalized Laundry Sorting: furnished starting scene from the November 26 release.",
+      "alt": "Task 72 — Personalized Laundry Sorting: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3561,11 +3561,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/child_pet_safety/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/child_pet_safety/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/child_pet_safety/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/child_pet_safety/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-073.webp",
-      "alt": "Task 73 — Personalized Child and Pet Safety Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 73 — Personalized Child and Pet Safety Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3617,11 +3617,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/monitor_height/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/monitor_height/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/monitor_height/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/monitor_height/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-074.webp",
-      "alt": "Task 74 — Personalized Monitor Height: furnished starting scene from the November 26 release.",
+      "alt": "Task 74 — Personalized Monitor Height: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3675,11 +3675,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lunch_packing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/lunch_packing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lunch_packing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/lunch_packing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-075.webp",
-      "alt": "Task 75 — Personalized Lunch Packing: furnished starting scene from the November 26 release.",
+      "alt": "Task 75 — Personalized Lunch Packing: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3732,11 +3732,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dish_separation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/dish_separation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dish_separation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/dish_separation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-076.webp",
-      "alt": "Task 76 — Personalized Dish Separation: furnished starting scene from the November 26 release.",
+      "alt": "Task 76 — Personalized Dish Separation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3784,11 +3784,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cutting_station/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cutting_station/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cutting_station/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cutting_station/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-077.webp",
-      "alt": "Task 77 — Personalized Cutting Station: furnished starting scene from the November 26 release.",
+      "alt": "Task 77 — Personalized Cutting Station: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3841,11 +3841,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/pantry_loading/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/pantry_loading/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/pantry_loading/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/pantry_loading/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-078.webp",
-      "alt": "Task 78 — Personalized Pantry Loading: furnished starting scene from the November 26 release.",
+      "alt": "Task 78 — Personalized Pantry Loading: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3897,11 +3897,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tea_service/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/tea_service/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tea_service/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/tea_service/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-079.webp",
-      "alt": "Task 79 — Personalized Tea Service: furnished starting scene from the November 26 release.",
+      "alt": "Task 79 — Personalized Tea Service: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -3951,11 +3951,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/scent_shelf/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/scent_shelf/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/scent_shelf/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/scent_shelf/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-080.webp",
-      "alt": "Task 80 — Personalized Bathroom Shelf: furnished starting scene from the November 26 release.",
+      "alt": "Task 80 — Personalized Bathroom Shelf: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4014,11 +4014,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/figurine_display/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/figurine_display/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/figurine_display/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/figurine_display/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-081.webp",
-      "alt": "Task 81 — Personalized Shelf Display: furnished starting scene from the November 26 release.",
+      "alt": "Task 81 — Personalized Shelf Display: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4054,11 +4054,11 @@
         "preferences": "Place both tiles flat on the right, the trowel on the left, and the material box at the front."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/masonry_workbench/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/masonry_workbench/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/masonry_workbench/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/masonry_workbench/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-082.webp",
-      "alt": "Task 82 — Personalized Masonry Workbench Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 82 — Personalized Masonry Workbench Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4094,11 +4094,11 @@
         "preferences": "Put the marker and carpenter's square in the tray; leave the pencil and ruler at their original positions."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/marking_tool_preparation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/marking_tool_preparation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/marking_tool_preparation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/marking_tool_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-083.webp",
-      "alt": "Task 83 — Personalized Carpenter Marking Tool Preparation: furnished starting scene from the November 26 release.",
+      "alt": "Task 83 — Personalized Carpenter Marking Tool Preparation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4134,11 +4134,11 @@
         "preferences": "My hardhat size is L: put the L hardhat in the pickup tray and leave S where it started."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/hardhat_selection/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/hardhat_selection/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/hardhat_selection/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/hardhat_selection/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-084.webp",
-      "alt": "Task 84 — Personalized Construction Worker Hardhat Selection: furnished starting scene from the November 26 release.",
+      "alt": "Task 84 — Personalized Construction Worker Hardhat Selection: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4174,11 +4174,11 @@
         "preferences": "Set my auxiliary table to the high 1.04 m preset and keep the wood block supported."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/auxiliary_table/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/auxiliary_table/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/auxiliary_table/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/auxiliary_table/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-085.webp",
-      "alt": "Task 85 — Personalized Woodworking Auxiliary Table Height: furnished starting scene from the November 26 release.",
+      "alt": "Task 85 — Personalized Woodworking Auxiliary Table Height: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4214,11 +4214,11 @@
         "preferences": "Put the wrench flat at the same pickup point with its handle pointing right."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/wrench_orientation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/wrench_orientation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/wrench_orientation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/wrench_orientation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-086.webp",
-      "alt": "Task 86 — Personalized Maintenance Wrench Orientation: furnished starting scene from the November 26 release.",
+      "alt": "Task 86 — Personalized Maintenance Wrench Orientation: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4254,11 +4254,11 @@
         "preferences": {}
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/painter_speaker_volume/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/painter_speaker_volume/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/painter_speaker_volume/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/painter_speaker_volume/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-087.webp",
-      "alt": "Task 87 — Personalized Painter Speaker Volume: furnished starting scene from the November 26 release.",
+      "alt": "Task 87 — Personalized Painter Speaker Volume: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4314,11 +4314,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/table_clearing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/table_clearing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/table_clearing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/table_clearing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-088.webp",
-      "alt": "Task 88 — Personalized Table Clearing Order: furnished starting scene from the November 26 release.",
+      "alt": "Task 88 — Personalized Table Clearing Order: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4354,11 +4354,11 @@
         "preferences": "Put the laser pointer and notebook in the kit; leave the slide remote and cue cards in their source positions."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/presentation_kit_preparation/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/presentation_kit_preparation/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/presentation_kit_preparation/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/presentation_kit_preparation/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-089.webp",
-      "alt": "Task 89 — Presentation Tool Kit: furnished starting scene from the November 26 release.",
+      "alt": "Task 89 — Presentation Tool Kit: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4400,11 +4400,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/approach_side/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/approach_side/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/approach_side/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/approach_side/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-090.webp",
-      "alt": "Task 90 — Personalized Approach Side: furnished starting scene from the November 26 release.",
+      "alt": "Task 90 — Personalized Approach Side: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4448,11 +4448,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cabinet_closing/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/cabinet_closing/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cabinet_closing/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/cabinet_closing/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-091.webp",
-      "alt": "Task 91 — Personalized Cabinet Closing: furnished starting scene from the November 26 release.",
+      "alt": "Task 91 — Personalized Cabinet Closing: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4516,11 +4516,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/hallway_pickup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/hallway_pickup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/hallway_pickup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/hallway_pickup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-092.webp",
-      "alt": "Task 92 — Personalized Shared-Hallway Pickup: furnished starting scene from the November 26 release.",
+      "alt": "Task 92 — Personalized Shared-Hallway Pickup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4575,11 +4575,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/stove_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/stove_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/stove_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/stove_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-093.webp",
-      "alt": "Task 93 — Personalized Stove Setup: furnished starting scene from the November 26 release.",
+      "alt": "Task 93 — Personalized Stove Setup: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4627,11 +4627,11 @@
         }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mug_storage/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mug_storage/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mug_storage/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mug_storage/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-094.webp",
-      "alt": "Task 94 — Personalized Mug Storage: furnished starting scene from the November 26 release.",
+      "alt": "Task 94 — Personalized Mug Storage: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4667,11 +4667,11 @@
         "preferences": "Raise the mirror and keep it vertical for my standing grooming position."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mirror_adjustment/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/mirror_adjustment/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mirror_adjustment/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/mirror_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-095.webp",
-      "alt": "Task 95 — Adjustable Vanity Mirror: furnished starting scene from the November 26 release.",
+      "alt": "Task 95 — Adjustable Vanity Mirror: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4714,11 +4714,11 @@
         "preferences": "Close both panels for privacy."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/curtain_positioning/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/curtain_positioning/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/curtain_positioning/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/curtain_positioning/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-096.webp",
-      "alt": "Task 96 — Sliding Curtain Privacy: furnished starting scene from the November 26 release.",
+      "alt": "Task 96 — Sliding Curtain Privacy: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4754,11 +4754,11 @@
         "preferences": "Use the raised feeder for my larger pet, with water on the left and food on the right."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/pet_feeding_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/pet_feeding_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/pet_feeding_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/pet_feeding_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-097.webp",
-      "alt": "Task 97 — Pet Feeding Station: furnished starting scene from the November 26 release.",
+      "alt": "Task 97 — Pet Feeding Station: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4794,11 +4794,11 @@
         "preferences": "Open both wings horizontally for a large laundry load."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_airer_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/laundry_airer_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_airer_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/laundry_airer_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-098.webp",
-      "alt": "Task 98 — Folding Drying Rack: furnished starting scene from the November 26 release.",
+      "alt": "Task 98 — Folding Drying Rack: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4834,11 +4834,11 @@
         "preferences": "Keep the upper shelf clear as a serving workspace; put both drinks and the snack below."
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/serving_cart_setup/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/serving_cart_setup/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/serving_cart_setup/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/serving_cart_setup/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-099.webp",
-      "alt": "Task 99 — Serving Cart Arrangement: furnished starting scene from the November 26 release.",
+      "alt": "Task 99 — Serving Cart Arrangement: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",
@@ -4866,26 +4866,35 @@
         "id": "A",
         "name": "User A",
         "description": "Face the screen directly toward my seated position with a slight upward tilt.",
-        "preferences": "Face the screen directly toward my seated position with a slight upward tilt."
+        "preferences": {
+          "screen_faces": "seated position",
+          "tilt": "slight upward"
+        }
       },
       {
         "id": "B",
         "name": "User B",
         "description": "Turn the screen toward the collaborator on my right, keeping a slight upward tilt.",
-        "preferences": "Turn the screen toward the collaborator on my right, keeping a slight upward tilt."
+        "preferences": {
+          "screen_faces": "collaborator on the right",
+          "tilt": "slight upward"
+        }
       },
       {
         "id": "C",
         "name": "User C",
         "description": "Face the screen forward and tilt it farther upward for my standing review.",
-        "preferences": "Face the screen forward and tilt it farther upward for my standing review."
+        "preferences": {
+          "screen_faces": "forward",
+          "tilt": "farther upward"
+        }
       }
     ],
-    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/monitor_adjustment/README.md",
-    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/a38c2925e04f179dd936de0d317f107e76753493/tasks/monitor_adjustment/config/personas.json",
+    "sourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/monitor_adjustment/README.md",
+    "personaSourceUrl": "https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/bcdd273156f19592138563d3dae6949a805b9037/tasks/monitor_adjustment/config/personas.json",
     "preview": {
       "image": "assets/task-scenes/task-100.webp",
-      "alt": "Task 100 — Articulated Monitor Viewing: furnished starting scene from the November 26 release.",
+      "alt": "Task 100 — Articulated Monitor Viewing: furnished v2 starting scene.",
       "width": 960,
       "height": 540,
       "kind": "static_initial_scene",

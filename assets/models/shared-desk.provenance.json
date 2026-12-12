@@ -1,6 +1,9 @@
 {
   "sourceRepository": "MatrAIx-ai/PersonaRobotBench-release",
   "sourceRevision": "a38c2925e04f179dd936de0d317f107e76753493",
+  "publishedReleaseRevision": "bcdd273156f19592138563d3dae6949a805b9037",
+  "authoredSceneVersion": "v1",
+  "renderVersion": "v2",
   "entryLayer": "tasks/shared_desk/scenes/shared_desk_g1.usda",
   "role": "Static initial scene for web viewing. Unitree G1 and task objects retain the authored transforms.",
   "supplementarySources": [

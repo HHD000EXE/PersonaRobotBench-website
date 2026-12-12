@@ -5,10 +5,10 @@ The public research website for the **100-task / 217-persona** benchmark.
 - **Live website:** https://hhd000exe.github.io/PersonaRobotBench-website/
 - **Contribute:** fork this repository and open a pull request targeting **`website`**.
 - **Contribution guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
-The benchmark repositories are currently private. The public site does not link to their code or documentation.
+The benchmark code and tasks are available in the [public Task100 release](https://github.com/MatrAIx-ai/PersonaRobotBench-release).
 
 This public repository contains the website, its complete task catalog,
-100 task-specific scene previews, and the policy leaderboard. Task collection previews show the November 26 release scenes. The rollout gallery archives recordings from before the room update. Its Astra +
+100 task-specific scene previews, and the policy leaderboard. The task collection shows v2 previews. The rollout gallery archives recordings from pre-v1 scenes. Its Astra +
 scripted group contains 34 curated task groups (71 persona videos), with Task 1 listed first.
 Thirty-nine featured Astra high videos use display-only walking animation along
 their unchanged recorded base paths; each affected player links the original evidence.
@@ -140,7 +140,7 @@ checks every entry's video and poster hashes. Import-script tests:
 | `tools/build_concept_figure.py` | Rebuild both concept figures from a symmetric grid and the shared Task 1 initial layout |
 | `app.js` | Search, category filters, task details, tabs and video playback |
 | `data/tasks.json` | All 100 task descriptions and 217 task-local persona cases |
-| `assets/task-scenes/` | One initial-scene preview per task from the November 26 release |
+| `assets/task-scenes/` | One v2 initial-scene preview per task |
 | `data/task-preview-provenance.json` | Per-task source revision, scene layers, textures, renderer and image hashes |
 | `data/leaderboard.json` | Paper leaderboard points, policy settings, metric and coverage |
 | `data/leaderboard-results.json` | Downloadable result provenance and archived per-persona counts |
@@ -167,7 +167,7 @@ exporter refuses to overwrite this complete preview catalog.
 
 Normal website edits and deployments do not need the private benchmark checkout.
 
-The Task 1 overview shows two selected Astra High executions on the November 26 release. The policy receives the target preferences. The [demo record](assets/overview/task001-astra-evidence.json) gives the trial limits, native results and media hashes. The rollout gallery retains its historical recordings.
+The Task 1 overview shows two selected Astra High executions on the v1 scene, replayed with v2 materials. The policy receives the target preferences. The [demo record](assets/overview/task001-astra-evidence.json) gives the trial limits, native results and media hashes. The rollout gallery retains its historical recordings.
 
 The overview figure is rendered from `CVPR 2027/figures/Figure1_PersonaRobotBench.pdf`
 in the paper repository (`pdftoppm -r 300`, then WebP quality 92). The earlier
@@ -197,8 +197,12 @@ The broader preference dimensions are described in the figure caption.
 
 ## Policy leaderboard
 
-The leaderboard combines the CVPR 2027 paper snapshot with completed execution cohorts from the November 26 benchmark release. It displays each evaluated
-policy configuration separately. Its metric is task-balanced strict success:
+The leaderboard combines the CVPR 2027 paper snapshot with historical execution cohorts on pre-v1 scenes. It displays each evaluated
+policy configuration separately. Stage 1 measures persona inference from profiles and
+interaction history. Stage 2 supplies the target persona, structured simulator state
+and reference goals to skill planners. Assisted controllers execute their skill
+choices in Isaac Sim. For a separate integration path that accepts RGB and joint
+observations and returns joint targets, see the [public policy interface](https://github.com/MatrAIx-ai/PersonaRobotBench-release/blob/main/docs/persona_policy_interface.md). Its metric is task-balanced strict success:
 average scored trials within each observed persona, then personas within each
 task, then all 100 tasks equally. Infrastructure outcomes remain unscored.
 Coverage and trial budgets are recorded in the result data because the

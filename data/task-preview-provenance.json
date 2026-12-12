@@ -3,7 +3,10 @@
   "updated": "2026-12-10",
   "sourceRepository": "MatrAIx-ai/PersonaRobotBench-release",
   "sourceRevision": "a38c2925e04f179dd936de0d317f107e76753493",
-  "scope": "One static initial-scene illustration per task using the furnished November 26, 2026 release scenes.",
+  "publishedReleaseRevision": "bcdd273156f19592138563d3dae6949a805b9037",
+  "scope": "One v2 initial-scene preview per task, using v1 authored scene layers and restored source textures.",
+  "authoredSceneVersion": "v1",
+  "renderVersion": "v2",
   "freshCaptures": 100,
   "verifiedExistingCaptures": 0,
   "notes": [

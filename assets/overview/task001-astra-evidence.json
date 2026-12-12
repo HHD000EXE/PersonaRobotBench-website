@@ -3,6 +3,8 @@
   "releaseScene": "tasks/shared_desk/scenes/shared_desk_g1.usda",
   "sceneSha256": "4a11130d48ee29a7b3b3b6a3d3f2b61dae54a6b48675439999fed105e49335bf",
   "sceneRelease": "2026-11-26",
+  "simulationSceneVersion": "v1",
+  "renderVersion": "v2",
   "model": "gpt-6-astra",
   "reasoningEffort": "high",
   "conditioning": "Structured ground-truth persona supplied to the execution policy.",
