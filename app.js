@@ -519,6 +519,23 @@
 
   }
 
+  function renderReleaseTrial(trial) {
+    const panel = $("#astra63");
+    if (!trial) return;
+    const complete = trial.status === "complete" && trial.scored === 217 &&
+      Number.isFinite(trial.scorePercent) && trial.scorePercent >= 0 && trial.scorePercent <= 100;
+    if (trial.model !== "gpt-6.3-astra" || trial.seed !== 100 || trial.planned !== 217 ||
+        !(complete || (trial.status === "pending" && trial.scored === null && trial.scorePercent === null))) return;
+    if (complete) {
+      $("#astra63-status").textContent = trial.scorePercent.toFixed(1) + "%";
+      $("#astra63-score").value = trial.scorePercent;
+      $("#astra63-score").hidden = false;
+      $("#astra63-count").textContent = "217 / 217 rollouts";
+      $("#astra63-details").hidden = false;
+    }
+    panel.hidden = false;
+  }
+
   function renderLeaderboard(data) {
     if (data.schema !== "personarobotbench.website-leaderboard/1" || !Array.isArray(data.boards) || !data.boards.length) {
       throw new Error("Invalid leaderboard snapshot");
@@ -575,6 +592,7 @@
         '<span class="visually-hidden">. Scale: 0 to ' + axisMax + (unit === "%" ? " percent" : " " + escape(unit)) + '.</span></figcaption><div class="leaderboard-chart-axis" aria-hidden="true"><div class="leaderboard-axis-track">' + tickMarkup + '</div></div><ol class="leaderboard-bars" role="list" aria-label="Policies ' + (lowerIsBetter ? 'ordered by ' + escape(board.metric) + ', lowest first' : 'ranked by ' + escape(board.metric)) + '">' + chartRows +
         '</ol></figure>' + notesBlock + '</section>';
     }).join("");
+    renderReleaseTrial(data.stage2V2);
     $("#leaderboard-status").textContent = data.snapshotLabel || "";
   }
 

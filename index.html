@@ -13,9 +13,9 @@
   <title>PersonaRobotBench — A Benchmark for Personalized Robotics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=astra-studies">
+  <link rel="stylesheet" href="styles.css?v=astra-studies-63">
   <link rel="stylesheet" href="assets/v2d/section.css?v=20261119c">
-  <script src="app.js?v=astra-studies" defer></script>
+  <script src="app.js?v=astra-studies-63" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -93,6 +93,20 @@
       <div class="section-heading"><div><h2 id="leaderboard-title">Policy leaderboard</h2></div><a class="leaderboard-source" href="data/leaderboard.json" download>Leaderboard data (JSON)</a></div>
       <p id="leaderboard-status" class="leaderboard-status mono" role="status">Loading evaluation results…</p>
       <div id="leaderboard-boards" class="leaderboard-boards" aria-live="polite"></div>
+      <section id="astra63" class="release-trial" aria-labelledby="astra63-title" hidden>
+        <div><h3 id="astra63-title">GPT-6.3 Astra <span>Task100 v2</span></h3>
+          <p>Stage 2 · High · 1 run per persona · Seed&nbsp;100</p></div>
+        <div class="release-score">
+          <span id="astra63-count">217 planned rollouts</span>
+          <meter id="astra63-score" max="100" aria-label="Task-balanced strict success, percent" hidden></meter>
+          <strong id="astra63-status">In progress</strong>
+        </div>
+        <details>
+          <summary>How we score this run</summary>
+          <p>The earlier Stage 2 scores use pre-v1 scenes. Here, Astra uses high reasoning effort on all 100 v2 tasks with their native time limits. Given simulator state and the target preference, it selects up to 64 skill actions in at most five calls. Isaac Sim executes the actions with CPU PhysX.</p>
+          <p>Strict success requires the intended user’s goal and valid, faithful execution. Timeouts and policy errors count as failures. We average across personas within each task, then equally across tasks. We publish the score after verifying all 217 runs. <a id="astra63-details" href="data/leaderboard-results.json" hidden>Per-persona scores (JSON)</a></p>
+        </details>
+      </section>
       <noscript><p>Enable JavaScript to view the policy leaderboard.</p></noscript>
     </section>
     <section id="diagnostics" class="diagnostics wrap" aria-label="Two controlled studies with Astra">

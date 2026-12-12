@@ -10968,5 +10968,13 @@
       },
       "note": "Gemini Carbon/CLI records the smallest hard-tier recall gap with near-perfect easy-tier filtering."
     }
-  ]
+  ],
+  "stage2V2": {
+    "model": "gpt-6.3-astra",
+    "revision": "bcdd273156f19592138563d3dae6949a805b9037",
+    "seed": 100,
+    "status": "pending",
+    "observations": [],
+    "successes": null
+  }
 }

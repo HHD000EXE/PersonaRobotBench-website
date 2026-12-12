@@ -1006,6 +1006,24 @@ body{background:var(--paper)}
 .overview-context:has([data-overview-view="A"][aria-pressed="true"]) [data-setup="A"],
 .overview-context:has([data-overview-view="B"][aria-pressed="true"]) [data-setup="B"]{background:#fff;box-shadow:-3px 0 var(--green)}
 
+/* The single-seed v2 run is separate from the historical comparison. */
+.release-trial{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:20px;padding:20px 22px 14px;border:1px solid var(--line);border-radius:16px;background:var(--white)}
+.release-trial h3{font-size:19px;letter-spacing:-.025em;font-weight:600}
+.release-trial h3 span{display:inline-block;vertical-align:middle;padding:3px 9px;border-radius:12px;font:500 11px/1.45 var(--mono);letter-spacing:0;color:var(--green);background:var(--green-pale)}
+.release-trial p,.release-score span{margin-top:6px;font-size:12px;line-height:1.65;color:var(--muted)}
+.release-score{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.release-score span{margin-top:0}
+.release-score strong{color:var(--green);font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.release-score meter{flex:1;min-width:0;height:18px;accent-color:var(--green)}
+.release-trial details{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.release-trial summary{font:600 11px/1.6 var(--mono);cursor:pointer;color:var(--green)}
+.release-trial a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){
+  .release-trial{grid-template-columns:1fr;padding:16px}
+  .release-score{flex-wrap:wrap;gap:6px}
+  .release-score meter{min-width:40px}
+}
+
 /* Complement the two leaderboard metrics with controlled Astra comparisons. */
 .leaderboard-section{padding-bottom:0}
 .leaderboard-source{align-self:center}

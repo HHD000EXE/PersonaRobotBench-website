@@ -645,6 +645,31 @@ test('leaderboard policy labels and board descriptions are escaped before render
 });
 
 
+test('the v2 single-seed study stays separate from historical rankings and withholds partial scores', async () => {
+  const scores = structuredClone(shippedLeaderboard);
+  const trial = scores.stage2V2;
+  assert.equal(trial.model, 'gpt-6.3-astra');
+  assert.equal(trial.seed, 100);
+  assert.equal(trial.planned, 217);
+  assert.equal(scores.boards.some(board => board.rows.some(row => row.id === 'astra63')), false);
+  for (const [status, scored, value, hidden, label] of [
+    ['pending', null, null, false, 'In progress'],
+    ['pending', 1, null, true, 'In progress'],
+    ['complete', 216, 40, true, 'In progress'],
+    ['complete', 217, 0, false, '0.0%'],
+    ['complete', 217, 37.25, false, '37.3%']
+  ]) {
+    Object.assign(trial, {status, scored, scorePercent: value});
+    const ctx = await boot({ leaderboard: scores });
+    assert.equal(ctx.$('#astra63').hidden, hidden);
+    assert.equal(ctx.$('#astra63-status').textContent, label);
+    assert.equal(ctx.$('#astra63-score').hidden, scored !== 217);
+    assert.equal(ctx.$('#astra63-details').hidden, scored !== 217);
+    assert.equal(ctx.$$('.leaderboard-board').length, 2);
+    ctx.window.close();
+  }
+});
+
 test('published policy snapshot renders reported scores without settings panels or special Astra labeling', async () => {
   const ctx = await boot({ leaderboard: shippedLeaderboard });
   assert.equal(ctx.leaderboardReady, true);

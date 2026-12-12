@@ -212,6 +212,16 @@ The broader preference dimensions are described in the figure caption.
 
 ## Policy leaderboard
 
+The Task100 v2 entry tracks GPT-6.3 Astra High on one fixed simulation seed
+(100) per persona in the train split. The two leaderboard JSON files store this separate cohort
+under `stage2V2`. Its task-balanced strict score is withheld until all 217
+results are verified. The primary rule checks native personalized success,
+process validity and faithful execution. Timeouts and policy errors count
+as failures. In the evidence file, `success` records this primary rule and
+`processSuccess` additionally requires that no process preference explicitly
+failed. The model name identifies the CLI configuration. The results describe
+a single seed per persona.
+
 The leaderboard combines the CVPR 2027 paper snapshot with historical execution cohorts on pre-v1 scenes. It displays each evaluated
 policy configuration separately. Stage 1 measures persona inference from profiles and
 interaction history. Stage 2 supplies the target persona, structured simulator state

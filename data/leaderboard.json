@@ -238,5 +238,16 @@
     "resultsUrl": "data/leaderboard-results.json",
     "sourceDescription": "CVPR 2027 Stage 2 strict-success leaderboard (Astra 30.23, Gemini Argon 32.49, Opus CLI 31.20, Fable 32.89, DeepSeek 14.85) plus the Stage 1 persona recall gap. The private source is identified by its immutable revision and table; archived trial counts retain their own provenance.",
     "overleafImportCommit": "900d67282cb2833ce9185b69b9f213c2cb6589a8"
+  },
+  "stage2V2": {
+    "model": "gpt-6.3-astra",
+    "revision": "bcdd273156f19592138563d3dae6949a805b9037",
+    "seed": 100,
+    "status": "pending",
+    "planned": 217,
+    "scored": null,
+    "scorePercent": null,
+    "effort": "high",
+    "protocol": "Task100 v2. Stage 2, structured oracle preferences, CPU PhysX, native time limits. Up to five Codex CLI requests and 64 assisted skills. One simulation seed per persona on the train split. Equal task weights."
   }
 }

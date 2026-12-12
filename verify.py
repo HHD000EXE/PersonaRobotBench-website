@@ -62,6 +62,34 @@ def verify_previews(root: Path, tasks: list[dict]) -> int:
     return len(records)
 
 
+def verify_v2_trial(data, evidence, cases):
+    """Check one fixed seed per task persona, with an equal vote per task."""
+    trial, bundle = data["stage2V2"], evidence["stage2V2"]
+    assert trial["model"] == bundle["model"] == "gpt-6.3-astra"
+    assert trial["revision"] == bundle["revision"] == "bcdd273156f19592138563d3dae6949a805b9037"
+    assert trial["seed"] == bundle["seed"] == 100
+    assert trial["planned"] == len(cases) == 217 and trial["effort"] == "high"
+    assert trial["status"] == bundle["status"]
+    rows = bundle["observations"]
+    if trial["status"] == "pending":
+        assert trial["scorePercent"] is None and trial["scored"] is None and rows == []
+        assert bundle["successes"] is None
+        return
+    assert trial["status"] == "complete" and len(rows) == trial["scored"] == 217
+    assert {(r["task"], r["persona"]) for r in rows} == cases
+    grouped = defaultdict(list)
+    for row in rows:
+        assert type(row["success"]) is bool and type(row["processSuccess"]) is bool
+        assert not row["processSuccess"] or row["success"]
+        assert type(row["calls"]) is int and 1 <= row["calls"] <= 5
+        assert all(re.fullmatch(r"[a-f0-9]{64}", row[key]) for key in ("episodeSha256", "resultSha256"))
+        grouped[row["task"]].append(row["success"])
+    assert len(grouped) == 100
+    percent = sum(Fraction(sum(flags), len(flags)) for flags in grouped.values())
+    assert abs(trial["scorePercent"] - float(percent)) < 1e-9
+    assert bundle["successes"] == sum(r["success"] for r in rows)
+
+
 def verify_leaderboard(root: Path, tasks: list[dict]) -> int:
     data = json.loads((root / "data/leaderboard.json").read_text())
     evidence = json.loads((root / "data/leaderboard-results.json").read_text())
@@ -84,6 +112,7 @@ def verify_leaderboard(root: Path, tasks: list[dict]) -> int:
             assert score is None or (type(score) in (int, float) and 0 <= score <= 100), row["id"]
             assert row["policy"] and row["protocol"] and row["coverage"], row["id"]
     expected_cases = {(task["id"], persona) for task in tasks for persona in task["personaIds"]}
+    verify_v2_trial(data, evidence, expected_cases)
     configs = evidence["configurations"]
     assert {row["id"] for row in configs} == set(ids), "Evidence and display policy IDs differ"
     for config in configs:
