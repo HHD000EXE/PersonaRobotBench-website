@@ -243,10 +243,10 @@
     "model": "gpt-6.3-astra",
     "revision": "bcdd273156f19592138563d3dae6949a805b9037",
     "seed": 100,
-    "status": "pending",
+    "status": "complete",
     "planned": 217,
-    "scored": null,
-    "scorePercent": null,
+    "scored": 217,
+    "scorePercent": 63.5,
     "effort": "high",
     "protocol": "Task100 v2. Stage 2, structured oracle preferences, CPU PhysX, native time limits. Up to five Codex CLI requests and 64 assisted skills. One simulation seed per persona on the train split. Equal task weights."
   }
