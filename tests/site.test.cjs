@@ -670,6 +670,36 @@ test('the v2 single-seed study stays separate from historical rankings and withh
   }
 });
 
+test('the Gemini Robotics-ER 2 Preview Task100 v2 entry reports its covered-subset score and bounds', async () => {
+  const scores = structuredClone(shippedLeaderboard);
+  const trial = scores.stage2V2Er2;
+  assert.equal(trial.model, 'gemini-robotics-er-2-preview');
+  assert.equal(trial.seed, 100);
+  assert.equal(trial.planned, 217);
+  assert.equal(trial.scored, 216);
+  assert.equal(trial.coveredTasks, 99);
+  assert.equal(scores.boards.some(board => board.rows.some(row => row.id === 'gemini-er2')), false);
+  let ctx = await boot({ leaderboard: scores });
+  assert.equal(ctx.$('#gemini-er2').hidden, false);
+  assert.equal(ctx.$('#gemini-er2-status').textContent, '40.99%');
+  assert.equal(ctx.$('#gemini-er2-count').textContent, '216 / 217 rollouts');
+  assert.equal(ctx.$('#gemini-er2-score').hidden, false);
+  assert.equal(ctx.$('#gemini-er2-details').hidden, false);
+  ctx.window.close();
+  for (const [status, scored, coveredTasks, value] of [
+    ['partial', 215, 99, 40.99],
+    ['partial', 216, 98, 40.99],
+    ['complete', 216, 99, 40.99],
+    ['partial', 216, 99, null]
+  ]) {
+    Object.assign(trial, {status, scored, coveredTasks, scorePercent: value});
+    ctx = await boot({ leaderboard: scores });
+    assert.equal(ctx.$('#gemini-er2').hidden, true);
+    assert.equal(ctx.$('#gemini-er2-status').textContent, 'In progress');
+    ctx.window.close();
+  }
+});
+
 test('published policy snapshot renders reported scores without settings panels or special Astra labeling', async () => {
   const ctx = await boot({ leaderboard: shippedLeaderboard });
   assert.equal(ctx.leaderboardReady, true);

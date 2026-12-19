@@ -90,6 +90,51 @@ def verify_v2_trial(data, evidence, cases):
     assert bundle["successes"] == sum(r["success"] for r in rows)
 
 
+def verify_v2_er2_trial(data, evidence, cases):
+    """Check the aggregate Task100 v2 entry for Gemini Robotics-ER 2 Preview."""
+    trial, bundle = data["stage2V2Er2"], evidence["stage2V2Er2"]
+    assert trial["model"] == bundle["model"] == "gemini-robotics-er-2-preview"
+    assert trial["seed"] == bundle["seed"] == 100
+    assert trial["planned"] == len(cases) == 217 and trial["effort"] == "high"
+    assert trial["status"] == bundle["status"] == "partial"
+    assert trial["scored"] == bundle["scored"] == 216
+    assert trial["coveredTasks"] == bundle["coveredTasks"] == 99
+    unscored = bundle["unscored"]
+    assert len(unscored) == trial["planned"] - trial["scored"] == 1
+    slot = unscored[0]
+    assert (slot["task"], slot["persona"]) == (24, "C")
+    assert (slot["task"], slot["persona"]) in cases
+    by_task = defaultdict(set)
+    for task, persona in cases:
+        by_task[task].add(persona)
+    unscored_by_task = defaultdict(set)
+    for item in unscored:
+        unscored_by_task[item["task"]].add(item["persona"])
+    covered = sum(1 for task, personas in by_task.items() if not (unscored_by_task.get(task, set()) & personas))
+    assert covered == trial["coveredTasks"] == 99
+    assert bundle["completed"] == 209 and bundle["policyErrors"] == 7 and bundle["infraErrors"] == 1
+    assert bundle["completed"] + bundle["policyErrors"] == trial["scored"]
+    assert bundle["infraErrors"] == len(unscored)
+    assert bundle["strictSuccesses"] == 90
+    assert len(bundle["policyErrorEpisodes"]) == bundle["policyErrors"]
+    assert abs(bundle["strictSuccesses"] / trial["scored"] * 100 - bundle["trialMicroPercent"]) < 0.005
+    assert abs(bundle["strictSuccesses"] / trial["planned"] * 100 - bundle["trialMicroAllPercent"]) < 0.005
+    dist = bundle["taskDistribution"]
+    assert dist["allPersonasPassed"] + dist["partial"] + dist["none"] == trial["coveredTasks"]
+    tokens = bundle["tokens"]
+    assert tokens["prompt"] + tokens["thinking"] + tokens["output"] == tokens["total"]
+    assert trial["scorePercent"] == bundle["taskBalancedCoveredPercent"]
+    assert trial["scorePercentLowerBound"] == bundle["taskBalancedLowerBoundPercent"]
+    assert trial["scorePercentUpperBound"] == bundle["taskBalancedUpperBoundPercent"]
+    assert trial["trialMicroPercent"] == bundle["trialMicroPercent"]
+    assert 0 <= trial["scorePercentLowerBound"] < trial["scorePercentUpperBound"] <= 100
+    # 100-task bounds derived from the 99-task covered-subset macro: counting the
+    # unscored slot as a failure (lower) or as a pass (upper, +1/3 for task 24's
+    # three personas).
+    assert abs(trial["scorePercentLowerBound"] - trial["scorePercent"] * 99 / 100) < 0.01
+    assert abs(trial["scorePercentUpperBound"] - (trial["scorePercent"] * 99 + 100 / 3) / 100) < 0.02
+
+
 def verify_leaderboard(root: Path, tasks: list[dict]) -> int:
     data = json.loads((root / "data/leaderboard.json").read_text())
     evidence = json.loads((root / "data/leaderboard-results.json").read_text())
@@ -113,6 +158,7 @@ def verify_leaderboard(root: Path, tasks: list[dict]) -> int:
             assert row["policy"] and row["protocol"] and row["coverage"], row["id"]
     expected_cases = {(task["id"], persona) for task in tasks for persona in task["personaIds"]}
     verify_v2_trial(data, evidence, expected_cases)
+    verify_v2_er2_trial(data, evidence, expected_cases)
     configs = evidence["configurations"]
     assert {row["id"] for row in configs} == set(ids), "Evidence and display policy IDs differ"
     for config in configs:

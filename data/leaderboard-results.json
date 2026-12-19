@@ -12933,5 +12933,52 @@
     "unscoredMemoryInterruptions": 4,
     "unscoredLaunches": 15,
     "accounting": "One scored rollout per persona. A host memory stop without a simulator result is archived and may be retried at the same seed. Scored failures are retained. Task 100 A has a complete verified native trajectory and model receipts, but its parent process exited before the final resource log."
+  },
+  "stage2V2Er2": {
+    "model": "gemini-robotics-er-2-preview",
+    "seed": 100,
+    "status": "partial",
+    "planned": 217,
+    "scored": 216,
+    "coveredTasks": 99,
+    "strictSuccesses": 90,
+    "completed": 209,
+    "policyErrors": 7,
+    "infraErrors": 1,
+    "trialMicroPercent": 41.67,
+    "trialMicroAllPercent": 41.47,
+    "taskBalancedCoveredPercent": 40.99,
+    "taskBalancedLowerBoundPercent": 40.58,
+    "taskBalancedUpperBoundPercent": 40.92,
+    "unscored": [
+      {
+        "task": 24,
+        "persona": "C",
+        "reason": "context_limit",
+        "detail": "Three independent attempts returned HTTP 400 INVALID_ARGUMENT: the multi-turn skill_history + last_skill_result payload (~685 KB / ~283k tokens) exceeded the model's fixed 131,072-token input context window."
+      }
+    ],
+    "policyErrorEpisodes": [
+      "task012_A",
+      "task021_A",
+      "task035_B",
+      "task038_B",
+      "task043_B",
+      "task091_A",
+      "task100_A"
+    ],
+    "taskDistribution": {
+      "allPersonasPassed": 23,
+      "partial": 33,
+      "none": 43
+    },
+    "apiCalls": 734,
+    "tokens": {
+      "prompt": 11138001,
+      "thinking": 2890149,
+      "output": 683709,
+      "total": 14711859
+    },
+    "accounting": "One scored rollout per persona. 216 of 217 persona cases are scored across 99 of 100 tasks. task024_C is unscored after three independent HTTP 400 INVALID_ARGUMENT responses: the multi-turn request exceeded gemini-robotics-er-2-preview's fixed 131,072-token input context window. Infrastructure outcomes remain unscored; the covered-subset macro is over the 99 fully scored tasks, and the 100-task lower bound counts task024_C as a failure."
   }
 }

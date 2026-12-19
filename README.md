@@ -222,6 +222,12 @@ as failures. In the evidence file, `success` records this primary rule and
 failed. The model name identifies the CLI configuration. The results describe
 a single seed per persona.
 
+A second Task100 v2 entry for Gemini Robotics-ER 2 Preview is stored under
+`stage2V2Er2`. It is a partial aggregate entry: 216 of 217 persona cases are
+scored across 99 of 100 tasks, and task024_C is unscored because the request
+exceeded the model's 131,072-token input context window. Its reported 40.99%
+is the 99-task covered-subset macro; the 100-task bounds are 40.58%–40.92%.
+
 The leaderboard combines the CVPR 2027 paper snapshot with historical execution cohorts on pre-v1 scenes. It displays each evaluated
 policy configuration separately. Stage 1 measures persona inference from profiles and
 interaction history. Stage 2 supplies the target persona, structured simulator state

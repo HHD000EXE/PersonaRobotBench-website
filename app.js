@@ -536,6 +536,20 @@
     panel.hidden = false;
   }
 
+  function renderReleaseTrialEr2(trial) {
+    const panel = $("#gemini-er2");
+    if (!trial) return;
+    const partial = trial.status === "partial" && trial.scored === 216 && trial.coveredTasks === 99 &&
+      Number.isFinite(trial.scorePercent) && trial.scorePercent >= 0 && trial.scorePercent <= 100;
+    if (trial.model !== "gemini-robotics-er-2-preview" || trial.seed !== 100 || trial.planned !== 217 || !partial) return;
+    $("#gemini-er2-status").textContent = trial.scorePercent.toFixed(2) + "%";
+    $("#gemini-er2-score").value = trial.scorePercent;
+    $("#gemini-er2-score").hidden = false;
+    $("#gemini-er2-count").textContent = "216 / 217 rollouts";
+    $("#gemini-er2-details").hidden = false;
+    panel.hidden = false;
+  }
+
   function renderLeaderboard(data) {
     if (data.schema !== "personarobotbench.website-leaderboard/1" || !Array.isArray(data.boards) || !data.boards.length) {
       throw new Error("Invalid leaderboard snapshot");
@@ -593,6 +607,7 @@
         '</ol></figure>' + notesBlock + '</section>';
     }).join("");
     renderReleaseTrial(data.stage2V2);
+    renderReleaseTrialEr2(data.stage2V2Er2);
     $("#leaderboard-status").textContent = data.snapshotLabel || "";
   }
 
